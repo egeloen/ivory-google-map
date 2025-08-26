@@ -58,7 +58,7 @@ abstract class AbstractPlaceSearchRequest implements PlaceSearchRequestInterface
      */
     public function hasLocation()
     {
-        return $this->location !== null;
+        return null !== $this->location;
     }
 
     /**
@@ -68,9 +68,8 @@ abstract class AbstractPlaceSearchRequest implements PlaceSearchRequestInterface
     {
         return $this->location;
     }
-
     /**
-     * @param Coordinate|null $location
+     * @return void
      */
     public function setLocation(Coordinate $location = null)
     {
@@ -82,7 +81,7 @@ abstract class AbstractPlaceSearchRequest implements PlaceSearchRequestInterface
      */
     public function hasRadius()
     {
-        return $this->radius !== null;
+        return null !== $this->radius;
     }
 
     /**
@@ -95,6 +94,7 @@ abstract class AbstractPlaceSearchRequest implements PlaceSearchRequestInterface
 
     /**
      * @param float $radius
+     * @return void
      */
     public function setRadius($radius)
     {
@@ -106,7 +106,7 @@ abstract class AbstractPlaceSearchRequest implements PlaceSearchRequestInterface
      */
     public function hasMinPrice()
     {
-        return $this->minPrice !== null;
+        return null !== $this->minPrice;
     }
 
     /**
@@ -119,6 +119,7 @@ abstract class AbstractPlaceSearchRequest implements PlaceSearchRequestInterface
 
     /**
      * @param int|null $minPrice
+     * @return void
      */
     public function setMinPrice($minPrice)
     {
@@ -130,7 +131,7 @@ abstract class AbstractPlaceSearchRequest implements PlaceSearchRequestInterface
      */
     public function hasMaxPrice()
     {
-        return $this->maxPrice !== null;
+        return null !== $this->maxPrice;
     }
 
     /**
@@ -143,6 +144,7 @@ abstract class AbstractPlaceSearchRequest implements PlaceSearchRequestInterface
 
     /**
      * @param int|null $maxPrice
+     * @return void
      */
     public function setMaxPrice($maxPrice)
     {
@@ -154,7 +156,7 @@ abstract class AbstractPlaceSearchRequest implements PlaceSearchRequestInterface
      */
     public function hasOpenNow()
     {
-        return $this->openNow !== null;
+        return null !== $this->openNow;
     }
 
     /**
@@ -167,6 +169,7 @@ abstract class AbstractPlaceSearchRequest implements PlaceSearchRequestInterface
 
     /**
      * @param bool|null $openNow
+     * @return void
      */
     public function setOpenNow($openNow)
     {
@@ -178,7 +181,7 @@ abstract class AbstractPlaceSearchRequest implements PlaceSearchRequestInterface
      */
     public function hasType()
     {
-        return $this->type !== null;
+        return null !== $this->type;
     }
 
     /**
@@ -191,6 +194,7 @@ abstract class AbstractPlaceSearchRequest implements PlaceSearchRequestInterface
 
     /**
      * @param string|null $type
+     * @return void
      */
     public function setType($type)
     {
@@ -202,7 +206,7 @@ abstract class AbstractPlaceSearchRequest implements PlaceSearchRequestInterface
      */
     public function hasLanguage()
     {
-        return $this->language !== null;
+        return null !== $this->language;
     }
 
     /**
@@ -215,6 +219,7 @@ abstract class AbstractPlaceSearchRequest implements PlaceSearchRequestInterface
 
     /**
      * @param string|null $language
+     * @return void
      */
     public function setLanguage($language)
     {
@@ -260,8 +265,6 @@ abstract class AbstractPlaceSearchRequest implements PlaceSearchRequestInterface
     }
 
     /**
-     * @param Coordinate $place
-     *
      * @return string
      */
     private function buildCoordinate(Coordinate $place)

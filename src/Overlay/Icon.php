@@ -53,24 +53,27 @@ class Icon implements VariableAwareInterface
     private $size;
 
     /**
-     * @param string     $url
-     * @param Point|null $anchor
-     * @param Point|null $origin
-     * @param Size|null  $scaledSize
-     * @param Size|null  $size
+     * @var Point|null
+     */
+    private $labelOrigin;
+
+    /**
+     * @param string $url
      */
     public function __construct(
         $url = self::DEFAULT_URL,
-        Point $anchor = null,
-        Point $origin = null,
-        Size $scaledSize = null,
-        Size $size = null
+        ?Point $anchor = null,
+        ?Point $origin = null,
+        ?Size $scaledSize = null,
+        ?Size $size = null,
+        ?Point $labelOrigin = null
     ) {
         $this->setUrl($url);
         $this->setAnchor($anchor);
         $this->setOrigin($origin);
         $this->setScaledSize($scaledSize);
         $this->setSize($size);
+        $this->setLabelOrigin($labelOrigin);
     }
 
     /**
@@ -83,6 +86,7 @@ class Icon implements VariableAwareInterface
 
     /**
      * @param string $url
+     * @return void
      */
     public function setUrl($url)
     {
@@ -94,7 +98,7 @@ class Icon implements VariableAwareInterface
      */
     public function hasAnchor()
     {
-        return $this->anchor !== null;
+        return null !== $this->anchor;
     }
 
     /**
@@ -104,11 +108,10 @@ class Icon implements VariableAwareInterface
     {
         return $this->anchor;
     }
-
     /**
-     * @param Point|null $anchor
+     * @return void
      */
-    public function setAnchor(Point $anchor = null)
+    public function setAnchor(?Point $anchor = null)
     {
         $this->anchor = $anchor;
     }
@@ -118,7 +121,7 @@ class Icon implements VariableAwareInterface
      */
     public function hasOrigin()
     {
-        return $this->origin !== null;
+        return null !== $this->origin;
     }
 
     /**
@@ -128,11 +131,10 @@ class Icon implements VariableAwareInterface
     {
         return $this->origin;
     }
-
     /**
-     * @param Point|null $origin
+     * @return void
      */
-    public function setOrigin(Point $origin = null)
+    public function setOrigin(?Point $origin = null)
     {
         $this->origin = $origin;
     }
@@ -142,7 +144,7 @@ class Icon implements VariableAwareInterface
      */
     public function hasScaledSize()
     {
-        return $this->scaledSize !== null;
+        return null !== $this->scaledSize;
     }
 
     /**
@@ -152,11 +154,10 @@ class Icon implements VariableAwareInterface
     {
         return $this->scaledSize;
     }
-
     /**
-     * @param Size|null $scaledSize
+     * @return void
      */
-    public function setScaledSize(Size $scaledSize = null)
+    public function setScaledSize(?Size $scaledSize = null)
     {
         $this->scaledSize = $scaledSize;
     }
@@ -166,7 +167,7 @@ class Icon implements VariableAwareInterface
      */
     public function hasSize()
     {
-        return $this->size !== null;
+        return null !== $this->size;
     }
 
     /**
@@ -176,12 +177,35 @@ class Icon implements VariableAwareInterface
     {
         return $this->size;
     }
-
     /**
-     * @param Size|null $size
+     * @return void
      */
     public function setSize(Size $size = null)
     {
         $this->size = $size;
     }
+
+    /**
+     * @return bool
+     */
+    public function hasLabelOrigin()
+    {
+        return null !== $this->labelOrigin;
+    }
+
+    /**
+     * @return Point|null
+     */
+    public function getLabelOrigin()
+    {
+        return $this->labelOrigin;
+    }
+    /**
+     * @return void
+     */
+    public function setLabelOrigin(Point $labelOrigin = null)
+    {
+        $this->labelOrigin = $labelOrigin;
+    }
+
 }

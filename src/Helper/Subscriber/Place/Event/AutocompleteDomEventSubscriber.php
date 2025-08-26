@@ -33,11 +33,6 @@ class AutocompleteDomEventSubscriber extends AbstractSubscriber
      */
     private $domEventRenderer;
 
-    /**
-     * @param Formatter                     $formatter
-     * @param AutocompleteDomEventCollector $domEventCollector
-     * @param DomEventRenderer              $domEventRenderer
-     */
     public function __construct(
         Formatter $formatter,
         AutocompleteDomEventCollector $domEventCollector,
@@ -56,9 +51,8 @@ class AutocompleteDomEventSubscriber extends AbstractSubscriber
     {
         return $this->domEventCollector;
     }
-
     /**
-     * @param AutocompleteDomEventCollector $domEventCollector
+     * @return void
      */
     public function setDomEventCollector(AutocompleteDomEventCollector $domEventCollector)
     {
@@ -72,17 +66,15 @@ class AutocompleteDomEventSubscriber extends AbstractSubscriber
     {
         return $this->domEventRenderer;
     }
-
     /**
-     * @param DomEventRenderer $domEventRenderer
+     * @return void
      */
     public function setDomEventRenderer(DomEventRenderer $domEventRenderer)
     {
         $this->domEventRenderer = $domEventRenderer;
     }
-
     /**
-     * @param PlaceAutocompleteEvent $event
+     * @return void
      */
     public function handleAutocomplete(PlaceAutocompleteEvent $event)
     {
@@ -101,6 +93,7 @@ class AutocompleteDomEventSubscriber extends AbstractSubscriber
 
     /**
      * {@inheritdoc}
+     * @return array<string,string>
      */
     public static function getSubscribedEvents()
     {

@@ -27,11 +27,6 @@ class InfoWindowCloseSubscriber extends AbstractInfoWindowSubscriber
      */
     private $infoWindowCloseRenderer;
 
-    /**
-     * @param Formatter               $formatter
-     * @param InfoWindowCollector     $infoWindowCollector
-     * @param InfoWindowCloseRenderer $infoWindowCloseRenderer
-     */
     public function __construct(
         Formatter $formatter,
         InfoWindowCollector $infoWindowCollector,
@@ -49,17 +44,15 @@ class InfoWindowCloseSubscriber extends AbstractInfoWindowSubscriber
     {
         return $this->infoWindowCloseRenderer;
     }
-
     /**
-     * @param InfoWindowCloseRenderer $infoWindowCloseRenderer
+     * @return void
      */
     public function setInfoWindowCloseRenderer(InfoWindowCloseRenderer $infoWindowCloseRenderer)
     {
         $this->infoWindowCloseRenderer = $infoWindowCloseRenderer;
     }
-
     /**
-     * @param MapEvent $event
+     * @return void
      */
     public function handleMap(MapEvent $event)
     {
@@ -82,6 +75,7 @@ class InfoWindowCloseSubscriber extends AbstractInfoWindowSubscriber
 
     /**
      * {@inheritdoc}
+     * @return array<string,string>
      */
     public static function getSubscribedEvents()
     {

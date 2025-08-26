@@ -13,38 +13,31 @@ namespace Ivory\GoogleMap\Service\Base;
 
 use Ivory\GoogleMap\Base\Bound;
 use Ivory\GoogleMap\Base\Coordinate;
+use Symfony\Component\Serializer\Annotation\SerializedName;
 
 /**
  * @author GeLo <geloen.eric@gmail.com>
  */
 class Geometry
 {
-    /**
-     * @var Coordinate|null
-     */
-    private $location;
+    #[SerializedName('location')]
+    private ?Coordinate $location = null;
 
-    /**
-     * @var string|null
-     */
-    private $locationType;
+    #[SerializedName('location_type')]
+    private ?string $locationType = null;
 
-    /**
-     * @var Bound|null
-     */
-    private $viewport;
+    #[SerializedName('viewport')]
+    private ?Bound $viewport = null;
 
-    /**
-     * @var Bound|null
-     */
-    private $bound;
+    #[SerializedName('bounds')]
+    private ?Bound $bound = null;
 
     /**
      * @return bool
      */
     public function hasLocation()
     {
-        return $this->location !== null;
+        return null !== $this->location;
     }
 
     /**
@@ -54,9 +47,8 @@ class Geometry
     {
         return $this->location;
     }
-
     /**
-     * @param Coordinate|null $location
+     * @return void
      */
     public function setLocation(Coordinate $location = null)
     {
@@ -68,7 +60,7 @@ class Geometry
      */
     public function hasLocationType()
     {
-        return $this->locationType !== null;
+        return null !== $this->locationType;
     }
 
     /**
@@ -81,6 +73,7 @@ class Geometry
 
     /**
      * @param string|null $locationType
+     * @return void
      */
     public function setLocationType($locationType = null)
     {
@@ -92,7 +85,7 @@ class Geometry
      */
     public function hasViewport()
     {
-        return $this->viewport !== null;
+        return null !== $this->viewport;
     }
 
     /**
@@ -102,9 +95,8 @@ class Geometry
     {
         return $this->viewport;
     }
-
     /**
-     * @param Bound|null $viewport
+     * @return void
      */
     public function setViewport(Bound $viewport = null)
     {
@@ -116,7 +108,7 @@ class Geometry
      */
     public function hasBound()
     {
-        return $this->bound !== null;
+        return null !== $this->bound;
     }
 
     /**
@@ -126,11 +118,10 @@ class Geometry
     {
         return $this->bound;
     }
-
     /**
-     * @param Bound|null $bound
+     * @return void
      */
-    public function setBound(Bound $bound = null)
+    public function setBound(?Bound $bound = null)
     {
         $this->bound = $bound;
     }

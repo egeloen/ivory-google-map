@@ -13,7 +13,7 @@ namespace Ivory\GoogleMap\Helper\Renderer\Overlay;
 
 use Ivory\GoogleMap\Helper\Formatter\Formatter;
 use Ivory\GoogleMap\Helper\Renderer\Utility\RequirementRenderer;
-use Ivory\JsonBuilder\JsonBuilder;
+use Ivory\GoogleMap\Helper\Builder\JsonBuilder;
 
 /**
  * @author GeLo <geloen.eric@gmail.com>
@@ -25,11 +25,6 @@ class InfoBoxRenderer extends AbstractInfoWindowRenderer
      */
     private $requirementRenderer;
 
-    /**
-     * @param Formatter           $formatter
-     * @param JsonBuilder         $jsonBuilder
-     * @param RequirementRenderer $requirementRenderer
-     */
     public function __construct(
         Formatter $formatter,
         JsonBuilder $jsonBuilder,
@@ -47,9 +42,8 @@ class InfoBoxRenderer extends AbstractInfoWindowRenderer
     {
         return $this->requirementRenderer;
     }
-
     /**
-     * @param RequirementRenderer $requirementRenderer
+     * @return void
      */
     public function setRequirementRenderer(RequirementRenderer $requirementRenderer)
     {

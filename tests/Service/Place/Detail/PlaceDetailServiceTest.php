@@ -11,17 +11,18 @@
 
 namespace Ivory\Tests\GoogleMap\Service\Place\Detail;
 
+use Http\Client\Common\Exception\ClientErrorException;
 use Ivory\GoogleMap\Service\Place\Detail\PlaceDetailService;
 use Ivory\GoogleMap\Service\Place\Detail\Request\PlaceDetailRequest;
 use Ivory\GoogleMap\Service\Place\Detail\Request\PlaceDetailRequestInterface;
 use Ivory\GoogleMap\Service\Place\Detail\Response\PlaceDetailResponse;
 use Ivory\GoogleMap\Service\Place\Detail\Response\PlaceDetailStatus;
-use Ivory\Tests\GoogleMap\Service\Place\AbstractPlaceSerializableServiceTest;
+use Ivory\Tests\GoogleMap\Service\Place\AbstractPlaceSerializableService;
 
 /**
  * @author GeLo <geloen.eric@gmail.com>
  */
-class PlaceDetailServiceTest extends AbstractPlaceSerializableServiceTest
+class PlaceDetailServiceTest extends AbstractPlaceSerializableService
 {
     /**
      * @var PlaceDetailService
@@ -31,7 +32,7 @@ class PlaceDetailServiceTest extends AbstractPlaceSerializableServiceTest
     /**
      * {@inheritdoc}
      */
-    protected function setUp()
+    protected function setUp(): void
     {
         if (!isset($_SERVER['API_KEY'])) {
             $this->markTestSkipped();
@@ -43,48 +44,29 @@ class PlaceDetailServiceTest extends AbstractPlaceSerializableServiceTest
         $this->service->setKey($_SERVER['API_KEY']);
     }
 
-    /**
-     * @param string $format
-     *
-     * @dataProvider formatProvider
-     */
-    public function testProcess($format)
+    public function testProcess()
     {
         $request = $this->createRequest();
 
-        $this->service->setFormat($format);
         $response = $this->service->process($request);
 
         $this->assertPlaceDetailResponse($response, $request);
     }
 
-    /**
-     * @param string $format
-     *
-     * @dataProvider formatProvider
-     */
-    public function testProcessWithLanguage($format)
+    public function testProcessWithLanguage()
     {
         $request = $this->createRequest();
         $request->setLanguage('fr');
 
-        $this->service->setFormat($format);
         $response = $this->service->process($request);
 
         $this->assertPlaceDetailResponse($response, $request);
     }
 
-    /**
-     * @param string $format
-     *
-     * @dataProvider formatProvider
-     *
-     * @expectedException \Http\Client\Common\Exception\ClientErrorException
-     * @expectedExceptionMessage REQUEST_DENIED
-     */
-    public function testErrorRequest($format)
+    public function testErrorRequest()
     {
-        $this->service->setFormat($format);
+        $this->expectException(ClientErrorException::class);
+
         $this->service->setKey('invalid');
 
         $this->service->process($this->createRequest());

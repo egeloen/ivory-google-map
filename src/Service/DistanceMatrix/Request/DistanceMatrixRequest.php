@@ -11,6 +11,7 @@
 
 namespace Ivory\GoogleMap\Service\DistanceMatrix\Request;
 
+use DateTime;
 use Ivory\GoogleMap\Service\Base\Location\EncodedPolylineLocation;
 use Ivory\GoogleMap\Service\Base\Location\LocationInterface;
 
@@ -109,6 +110,7 @@ class DistanceMatrixRequest implements DistanceMatrixRequestInterface
 
     /**
      * @param LocationInterface[] $origins
+     * @return void
      */
     public function setOrigins(array $origins)
     {
@@ -118,6 +120,7 @@ class DistanceMatrixRequest implements DistanceMatrixRequestInterface
 
     /**
      * @param LocationInterface[] $origins
+     * @return void
      */
     public function addOrigins(array $origins)
     {
@@ -127,17 +130,14 @@ class DistanceMatrixRequest implements DistanceMatrixRequestInterface
     }
 
     /**
-     * @param LocationInterface $origin
-     *
      * @return bool
      */
     public function hasOrigin(LocationInterface $origin)
     {
         return in_array($origin, $this->origins, true);
     }
-
     /**
-     * @param LocationInterface $origin
+     * @return void
      */
     public function addOrigin(LocationInterface $origin)
     {
@@ -145,9 +145,8 @@ class DistanceMatrixRequest implements DistanceMatrixRequestInterface
             $this->origins[] = $origin;
         }
     }
-
     /**
-     * @param LocationInterface $origin
+     * @return void
      */
     public function removeOrigin(LocationInterface $origin)
     {
@@ -173,6 +172,7 @@ class DistanceMatrixRequest implements DistanceMatrixRequestInterface
 
     /**
      * @param LocationInterface[] $destinations
+     * @return void
      */
     public function setDestinations(array $destinations)
     {
@@ -182,6 +182,7 @@ class DistanceMatrixRequest implements DistanceMatrixRequestInterface
 
     /**
      * @param LocationInterface[] $destinations
+     * @return void
      */
     public function addDestinations(array $destinations)
     {
@@ -191,17 +192,14 @@ class DistanceMatrixRequest implements DistanceMatrixRequestInterface
     }
 
     /**
-     * @param LocationInterface $destination
-     *
      * @return bool
      */
     public function hasDestination(LocationInterface $destination)
     {
         return in_array($destination, $this->destinations, true);
     }
-
     /**
-     * @param LocationInterface $destination
+     * @return void
      */
     public function addDestination(LocationInterface $destination)
     {
@@ -209,9 +207,8 @@ class DistanceMatrixRequest implements DistanceMatrixRequestInterface
             $this->destinations[] = $destination;
         }
     }
-
     /**
-     * @param LocationInterface $destination
+     * @return void
      */
     public function removeDestination(LocationInterface $destination)
     {
@@ -224,7 +221,7 @@ class DistanceMatrixRequest implements DistanceMatrixRequestInterface
      */
     public function hasDepartureTime()
     {
-        return $this->departureTime !== null;
+        return null !== $this->departureTime;
     }
 
     /**
@@ -234,9 +231,8 @@ class DistanceMatrixRequest implements DistanceMatrixRequestInterface
     {
         return $this->departureTime;
     }
-
     /**
-     * @param \DateTime|null $departureTime
+     * @return void
      */
     public function setDepartureTime(\DateTime $departureTime = null)
     {
@@ -248,7 +244,7 @@ class DistanceMatrixRequest implements DistanceMatrixRequestInterface
      */
     public function hasArrivalTime()
     {
-        return $this->arrivalTime !== null;
+        return null !== $this->arrivalTime;
     }
 
     /**
@@ -258,9 +254,8 @@ class DistanceMatrixRequest implements DistanceMatrixRequestInterface
     {
         return $this->arrivalTime;
     }
-
     /**
-     * @param \DateTime|null $arrivalTime
+     * @return void
      */
     public function setArrivalTime(\DateTime $arrivalTime = null)
     {
@@ -272,7 +267,7 @@ class DistanceMatrixRequest implements DistanceMatrixRequestInterface
      */
     public function hasTravelMode()
     {
-        return $this->travelMode !== null;
+        return null !== $this->travelMode;
     }
 
     /**
@@ -285,6 +280,7 @@ class DistanceMatrixRequest implements DistanceMatrixRequestInterface
 
     /**
      * @param string|null $travelMode
+     * @return void
      */
     public function setTravelMode($travelMode = null)
     {
@@ -296,7 +292,7 @@ class DistanceMatrixRequest implements DistanceMatrixRequestInterface
      */
     public function hasAvoid()
     {
-        return $this->avoid !== null;
+        return null !== $this->avoid;
     }
 
     /**
@@ -309,6 +305,7 @@ class DistanceMatrixRequest implements DistanceMatrixRequestInterface
 
     /**
      * @param string|null $avoid
+     * @return void
      */
     public function setAvoid($avoid = null)
     {
@@ -320,7 +317,7 @@ class DistanceMatrixRequest implements DistanceMatrixRequestInterface
      */
     public function hasTrafficModel()
     {
-        return $this->trafficModel !== null;
+        return null !== $this->trafficModel;
     }
 
     /**
@@ -333,6 +330,7 @@ class DistanceMatrixRequest implements DistanceMatrixRequestInterface
 
     /**
      * @param string|null $trafficModel
+     * @return void
      */
     public function setTrafficModel($trafficModel)
     {
@@ -357,6 +355,7 @@ class DistanceMatrixRequest implements DistanceMatrixRequestInterface
 
     /**
      * @param string[] $transitModes
+     * @return void
      */
     public function setTransitModes(array $transitModes)
     {
@@ -366,6 +365,7 @@ class DistanceMatrixRequest implements DistanceMatrixRequestInterface
 
     /**
      * @param string[] $transitModes
+     * @return void
      */
     public function addTransitModes(array $transitModes)
     {
@@ -386,6 +386,7 @@ class DistanceMatrixRequest implements DistanceMatrixRequestInterface
 
     /**
      * @param string $transitMode
+     * @return void
      */
     public function addTransitMode($transitMode)
     {
@@ -396,6 +397,7 @@ class DistanceMatrixRequest implements DistanceMatrixRequestInterface
 
     /**
      * @param string $transitMode
+     * @return void
      */
     public function removeTransitMode($transitMode)
     {
@@ -408,7 +410,7 @@ class DistanceMatrixRequest implements DistanceMatrixRequestInterface
      */
     public function hasTransitRoutingPreference()
     {
-        return $this->transitRoutingPreference !== null;
+        return null !== $this->transitRoutingPreference;
     }
 
     /**
@@ -421,6 +423,7 @@ class DistanceMatrixRequest implements DistanceMatrixRequestInterface
 
     /**
      * @param string|null $transitRoutingPreference
+     * @return void
      */
     public function setTransitRoutingPreference($transitRoutingPreference)
     {
@@ -432,7 +435,7 @@ class DistanceMatrixRequest implements DistanceMatrixRequestInterface
      */
     public function hasRegion()
     {
-        return $this->region !== null;
+        return null !== $this->region;
     }
 
     /**
@@ -445,6 +448,7 @@ class DistanceMatrixRequest implements DistanceMatrixRequestInterface
 
     /**
      * @param string|null $region
+     * @return void
      */
     public function setRegion($region = null)
     {
@@ -456,7 +460,7 @@ class DistanceMatrixRequest implements DistanceMatrixRequestInterface
      */
     public function hasUnitSystem()
     {
-        return $this->unitSystem !== null;
+        return null !== $this->unitSystem;
     }
 
     /**
@@ -469,6 +473,7 @@ class DistanceMatrixRequest implements DistanceMatrixRequestInterface
 
     /**
      * @param string|null $unitSystem
+     * @return void
      */
     public function setUnitSystem($unitSystem = null)
     {
@@ -480,7 +485,7 @@ class DistanceMatrixRequest implements DistanceMatrixRequestInterface
      */
     public function hasLanguage()
     {
-        return $this->language !== null;
+        return null !== $this->language;
     }
 
     /**
@@ -493,6 +498,7 @@ class DistanceMatrixRequest implements DistanceMatrixRequestInterface
 
     /**
      * @param string|null $language
+     * @return void
      */
     public function setLanguage($language = null)
     {

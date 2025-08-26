@@ -36,7 +36,7 @@ class DirectionTransitAgency
      */
     public function hasName()
     {
-        return $this->name !== null;
+        return null !== $this->name;
     }
 
     /**
@@ -49,6 +49,7 @@ class DirectionTransitAgency
 
     /**
      * @param string|null $name
+     * @return void
      */
     public function setName($name)
     {
@@ -60,7 +61,7 @@ class DirectionTransitAgency
      */
     public function hasPhone()
     {
-        return $this->phone !== null;
+        return null !== $this->phone;
     }
 
     /**
@@ -73,6 +74,7 @@ class DirectionTransitAgency
 
     /**
      * @param string|null $phone
+     * @return void
      */
     public function setPhone($phone)
     {
@@ -84,7 +86,7 @@ class DirectionTransitAgency
      */
     public function hasUrl()
     {
-        return $this->url !== null;
+        return null !== $this->url;
     }
 
     /**
@@ -97,6 +99,7 @@ class DirectionTransitAgency
 
     /**
      * @param string|null $url
+     * @return void
      */
     public function setUrl($url)
     {

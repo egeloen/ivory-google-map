@@ -58,6 +58,7 @@ class HeatmapLayer implements ExtendableInterface, OptionsAwareInterface
 
     /**
      * @param Coordinate[] $coordinates
+     * @return void
      */
     public function setCoordinates(array $coordinates)
     {
@@ -67,6 +68,7 @@ class HeatmapLayer implements ExtendableInterface, OptionsAwareInterface
 
     /**
      * @param Coordinate[] $coordinates
+     * @return void
      */
     public function addCoordinates(array $coordinates)
     {
@@ -76,17 +78,14 @@ class HeatmapLayer implements ExtendableInterface, OptionsAwareInterface
     }
 
     /**
-     * @param Coordinate $coordinate
-     *
      * @return bool
      */
     public function hasCoordinate(Coordinate $coordinate)
     {
         return in_array($coordinate, $this->coordinates, true);
     }
-
     /**
-     * @param Coordinate $coordinate
+     * @return void
      */
     public function addCoordinate(Coordinate $coordinate)
     {
@@ -94,9 +93,8 @@ class HeatmapLayer implements ExtendableInterface, OptionsAwareInterface
             $this->coordinates[] = $coordinate;
         }
     }
-
     /**
-     * @param Coordinate $coordinate
+     * @return void
      */
     public function removeCoordinate(Coordinate $coordinate)
     {

@@ -30,11 +30,6 @@ class DefaultInfoWindowSubscriber extends AbstractInfoWindowSubscriber
      */
     private $infoWindowRenderer;
 
-    /**
-     * @param Formatter                  $formatter
-     * @param DefaultInfoWindowCollector $infoWindowCollector
-     * @param DefaultInfoWindowRenderer  $infoWindowRenderer
-     */
     public function __construct(
         Formatter $formatter,
         DefaultInfoWindowCollector $infoWindowCollector,
@@ -52,17 +47,15 @@ class DefaultInfoWindowSubscriber extends AbstractInfoWindowSubscriber
     {
         return $this->infoWindowRenderer;
     }
-
     /**
-     * @param DefaultInfoWindowRenderer $infoWindowRenderer
+     * @return void
      */
     public function setInfoWindowRenderer(DefaultInfoWindowRenderer $infoWindowRenderer)
     {
         $this->infoWindowRenderer = $infoWindowRenderer;
     }
-
     /**
-     * @param MapEvent $event
+     * @return void
      */
     public function handleMap(MapEvent $event)
     {
@@ -80,6 +73,7 @@ class DefaultInfoWindowSubscriber extends AbstractInfoWindowSubscriber
 
     /**
      * {@inheritdoc}
+     * @return array<string,string>
      */
     public static function getSubscribedEvents()
     {
@@ -87,9 +81,7 @@ class DefaultInfoWindowSubscriber extends AbstractInfoWindowSubscriber
     }
 
     /**
-     * @param Map        $map
-     * @param InfoWindow $infoWindow
-     * @param bool       $position
+     * @param bool $position
      *
      * @return string
      */

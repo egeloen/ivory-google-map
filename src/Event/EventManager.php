@@ -56,6 +56,7 @@ class EventManager
 
     /**
      * @param Event[] $domEvents
+     * @return void
      */
     public function setDomEvents(array $domEvents)
     {
@@ -65,6 +66,7 @@ class EventManager
 
     /**
      * @param Event[] $domEvents
+     * @return void
      */
     public function addDomEvents(array $domEvents)
     {
@@ -74,17 +76,14 @@ class EventManager
     }
 
     /**
-     * @param Event $domEvent
-     *
      * @return bool
      */
     public function hasDomEvent(Event $domEvent)
     {
         return in_array($domEvent, $this->domEvents, true);
     }
-
     /**
-     * @param Event $domEvent
+     * @return void
      */
     public function addDomEvent(Event $domEvent)
     {
@@ -92,9 +91,8 @@ class EventManager
             $this->domEvents[] = $domEvent;
         }
     }
-
     /**
-     * @param Event $domEvent
+     * @return void
      */
     public function removeDomEvent(Event $domEvent)
     {
@@ -120,6 +118,7 @@ class EventManager
 
     /**
      * @param Event[] $domEventsOnce
+     * @return void
      */
     public function setDomEventsOnce(array $domEventsOnce)
     {
@@ -129,6 +128,7 @@ class EventManager
 
     /**
      * @param Event[] $domEventsOnce
+     * @return void
      */
     public function addDomEventsOnce(array $domEventsOnce)
     {
@@ -138,17 +138,14 @@ class EventManager
     }
 
     /**
-     * @param Event $domEventOnce
-     *
      * @return bool
      */
     public function hasDomEventOnce(Event $domEventOnce)
     {
         return in_array($domEventOnce, $this->domEventsOnce, true);
     }
-
     /**
-     * @param Event $domEventOnce
+     * @return void
      */
     public function addDomEventOnce(Event $domEventOnce)
     {
@@ -156,9 +153,8 @@ class EventManager
             $this->domEventsOnce[] = $domEventOnce;
         }
     }
-
     /**
-     * @param Event $domEventOnce
+     * @return void
      */
     public function removeDomEventOnce(Event $domEventOnce)
     {
@@ -184,6 +180,7 @@ class EventManager
 
     /**
      * @param Event[] $events
+     * @return void
      */
     public function setEvents(array $events)
     {
@@ -193,6 +190,7 @@ class EventManager
 
     /**
      * @param Event[] $events
+     * @return void
      */
     public function addEvents(array $events)
     {
@@ -202,17 +200,14 @@ class EventManager
     }
 
     /**
-     * @param Event $event
-     *
      * @return bool
      */
     public function hasEvent(Event $event)
     {
         return in_array($event, $this->events, true);
     }
-
     /**
-     * @param Event $event
+     * @return void
      */
     public function addEvent(Event $event)
     {
@@ -220,9 +215,8 @@ class EventManager
             $this->events[] = $event;
         }
     }
-
     /**
-     * @param Event $event
+     * @return void
      */
     public function removeEvent(Event $event)
     {
@@ -248,6 +242,7 @@ class EventManager
 
     /**
      * @param Event[] $eventsOnce
+     * @return void
      */
     public function setEventsOnce(array $eventsOnce)
     {
@@ -257,6 +252,7 @@ class EventManager
 
     /**
      * @param Event[] $eventsOnce
+     * @return void
      */
     public function addEventsOnce(array $eventsOnce)
     {
@@ -266,25 +262,21 @@ class EventManager
     }
 
     /**
-     * @param Event $eventOnce
-     *
      * @return bool
      */
     public function hasEventOnce(Event $eventOnce)
     {
         return in_array($eventOnce, $this->eventsOnce, true);
     }
-
     /**
-     * @param Event $eventOnce
+     * @return void
      */
     public function addEventOnce(Event $eventOnce)
     {
         $this->eventsOnce[] = $eventOnce;
     }
-
     /**
-     * @param Event $eventOnce
+     * @return void
      */
     public function removeEventOnce(Event $eventOnce)
     {

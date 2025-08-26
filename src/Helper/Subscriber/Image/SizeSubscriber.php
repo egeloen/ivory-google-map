@@ -26,16 +26,12 @@ class SizeSubscriber implements EventSubscriberInterface
      */
     private $sizeRenderer;
 
-    /**
-     * @param SizeRenderer $sizeRenderer
-     */
     public function __construct(SizeRenderer $sizeRenderer)
     {
         $this->sizeRenderer = $sizeRenderer;
     }
-
     /**
-     * @param StaticMapEvent $event
+     * @return void
      */
     public function handleMap(StaticMapEvent $event)
     {
@@ -44,6 +40,7 @@ class SizeSubscriber implements EventSubscriberInterface
 
     /**
      * {@inheritdoc}
+     * @return array<string,string>
      */
     public static function getSubscribedEvents()
     {

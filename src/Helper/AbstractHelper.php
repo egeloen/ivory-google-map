@@ -23,9 +23,6 @@ abstract class AbstractHelper
      */
     private $eventDispatcher;
 
-    /**
-     * @param EventDispatcherInterface $eventDispatcher
-     */
     public function __construct(EventDispatcherInterface $eventDispatcher)
     {
         $this->setEventDispatcher($eventDispatcher);
@@ -41,8 +38,9 @@ abstract class AbstractHelper
 
     /**
      * @param EventDispatcherInterface $eventDispatcher
+     * @return void
      */
-    public function setEventDispatcher($eventDispatcher)
+    public function setEventDispatcher(EventDispatcherInterface $eventDispatcher)
     {
         $this->eventDispatcher = $eventDispatcher;
     }

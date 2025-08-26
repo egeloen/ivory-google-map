@@ -38,10 +38,9 @@ class StaticMapHelper extends AbstractHelper
     private $channel;
 
     /**
-     * @param EventDispatcherInterface $eventDispatcher
-     * @param string|null              $secret
-     * @param string|null              $clientId
-     * @param string|null              $channel
+     * @param string|null $secret
+     * @param string|null $clientId
+     * @param string|null $channel
      */
     public function __construct(
         EventDispatcherInterface $eventDispatcher,
@@ -61,7 +60,7 @@ class StaticMapHelper extends AbstractHelper
      */
     public function hasSecret()
     {
-        return $this->secret !== null;
+        return null !== $this->secret;
     }
 
     /**
@@ -74,6 +73,7 @@ class StaticMapHelper extends AbstractHelper
 
     /**
      * @param string|null $secret
+     * @return void
      */
     public function setSecret($secret)
     {
@@ -85,7 +85,7 @@ class StaticMapHelper extends AbstractHelper
      */
     public function hasClientId()
     {
-        return $this->clientId !== null;
+        return null !== $this->clientId;
     }
 
     /**
@@ -98,6 +98,7 @@ class StaticMapHelper extends AbstractHelper
 
     /**
      * @param string|null $clientId
+     * @return void
      */
     public function setClientId($clientId)
     {
@@ -109,7 +110,7 @@ class StaticMapHelper extends AbstractHelper
      */
     public function hasChannel()
     {
-        return $this->channel !== null;
+        return null !== $this->channel;
     }
 
     /**
@@ -122,6 +123,7 @@ class StaticMapHelper extends AbstractHelper
 
     /**
      * @param string|null $channel
+     * @return void
      */
     public function setChannel($channel)
     {
@@ -129,13 +131,11 @@ class StaticMapHelper extends AbstractHelper
     }
 
     /**
-     * @param Map $map
-     *
      * @return string
      */
     public function render(Map $map)
     {
-        $this->getEventDispatcher()->dispatch(StaticMapEvents::HTML, $event = new StaticMapEvent($map));
+        $this->getEventDispatcher()->dispatch($event = new StaticMapEvent($map), StaticMapEvents::HTML);
 
         $query = preg_replace('/(%5B[0-9]+%5D)+=/', '=', http_build_query($event->getParameters(), '', '&'));
         $url = 'https://maps.googleapis.com/maps/api/staticmap?'.$query;

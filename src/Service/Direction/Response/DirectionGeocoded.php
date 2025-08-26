@@ -11,162 +11,110 @@
 
 namespace Ivory\GoogleMap\Service\Direction\Response;
 
+use Symfony\Component\Serializer\Annotation\SerializedName;
+
 /**
  * @author GeLo <geloen.eric@gmail.com>
  */
 class DirectionGeocoded
 {
-    /**
-     * @var string|null
-     */
-    private $status;
+    #[SerializedName('geocoder_status')]
+    private ?string $status = null;
 
-    /**
-     * @var bool|null
-     */
-    private $partialMatch;
+    #[SerializedName('partial_match')]
+    private ?bool $partialMatch = null;
 
-    /**
-     * @var string|null
-     */
-    private $placeId;
+    #[SerializedName('place_id')]
+    private ?string $placeId = null;
 
-    /**
-     * @var string[]
-     */
-    private $types = [];
+    /** @var string[] */
+    #[SerializedName('types')]
+    private array $types = [];
 
-    /**
-     * @return bool
-     */
-    public function hasStatus()
+    public function hasStatus(): bool
     {
-        return $this->status !== null;
+        return null !== $this->status;
     }
 
-    /**
-     * @return string|null
-     */
-    public function getStatus()
+    public function getStatus(): ?string
     {
         return $this->status;
     }
 
-    /**
-     * @param string|null $status
-     */
-    public function setStatus($status)
+    public function setStatus(?string $status): void
     {
         $this->status = $status;
     }
 
-    /**
-     * @return bool
-     */
-    public function hasPartialMatch()
+    public function hasPartialMatch(): bool
     {
-        return $this->partialMatch !== null;
+        return null !== $this->partialMatch;
     }
 
-    /**
-     * @return bool|null
-     */
-    public function isPartialMatch()
+    public function isPartialMatch(): ?bool
     {
         return $this->partialMatch;
     }
 
-    /**
-     * @param bool|null $partialMatch
-     */
-    public function setPartialMatch($partialMatch)
+    public function setPartialMatch(?bool $partialMatch): void
     {
         $this->partialMatch = $partialMatch;
     }
 
-    /**
-     * @return bool
-     */
-    public function hasPlaceId()
+    public function hasPlaceId(): bool
     {
-        return $this->placeId !== null;
+        return null !== $this->placeId;
     }
 
-    /**
-     * @return string|null
-     */
-    public function getPlaceId()
+    public function getPlaceId(): ?string
     {
         return $this->placeId;
     }
 
-    /**
-     * @param string|null $placeId
-     */
-    public function setPlaceId($placeId)
+    public function setPlaceId(?string $placeId): void
     {
         $this->placeId = $placeId;
     }
 
-    /**
-     * @return bool
-     */
-    public function hasTypes()
+    public function hasTypes(): bool
     {
         return !empty($this->types);
     }
 
-    /**
-     * @return string[]
-     */
-    public function getTypes()
+    /** @return string[] */
+    public function getTypes(): array
     {
         return $this->types;
     }
 
-    /**
-     * @param string[] $types
-     */
-    public function setTypes(array $types)
+    /** @param string[] $types */
+    public function setTypes(array $types): void
     {
         $this->types = [];
         $this->addTypes($types);
     }
 
-    /**
-     * @param string[] $types
-     */
-    public function addTypes(array $types)
+    /** @param string[] $types */
+    public function addTypes(array $types): void
     {
         foreach ($types as $type) {
             $this->addType($type);
         }
     }
 
-    /**
-     * @param string $type
-     *
-     * @return bool
-     */
-    public function hasType($type)
+    public function hasType(string $type): bool
     {
         return in_array($type, $this->types, true);
     }
 
-    /**
-     * @param string $type
-     */
-    public function addType($type)
+    public function addType(string $type): void
     {
         if (!$this->hasType($type)) {
             $this->types[] = $type;
         }
     }
 
-    /**
-     * @param string $type
-     */
-    public function removeType($type)
+    public function removeType(string $type): void
     {
         unset($this->types[array_search($type, $this->types, true)]);
         $this->types = empty($this->types) ? [] : array_values($this->types);

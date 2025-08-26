@@ -32,10 +32,6 @@ class EncodedPolylineSubscriber implements EventSubscriberInterface
      */
     private $encodedPolylineRenderer;
 
-    /**
-     * @param EncodedPolylineCollector $encodedPolylineCollector
-     * @param EncodedPolylineRenderer  $encodedPolylineRenderer
-     */
     public function __construct(
         EncodedPolylineCollector $encodedPolylineCollector,
         EncodedPolylineRenderer $encodedPolylineRenderer
@@ -43,9 +39,8 @@ class EncodedPolylineSubscriber implements EventSubscriberInterface
         $this->encodedPolylineCollector = $encodedPolylineCollector;
         $this->encodedPolylineRenderer = $encodedPolylineRenderer;
     }
-
     /**
-     * @param StaticMapEvent $event
+     * @return void
      */
     public function handleMap(StaticMapEvent $event)
     {
@@ -56,6 +51,7 @@ class EncodedPolylineSubscriber implements EventSubscriberInterface
 
     /**
      * {@inheritdoc}
+     * @return array<string,string>
      */
     public static function getSubscribedEvents()
     {

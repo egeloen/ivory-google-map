@@ -33,7 +33,7 @@ class DirectionTransitStop
      */
     public function hasName()
     {
-        return $this->name !== null;
+        return null !== $this->name;
     }
 
     /**
@@ -46,6 +46,7 @@ class DirectionTransitStop
 
     /**
      * @param string|null $name
+     * @return void
      */
     public function setName($name)
     {
@@ -57,7 +58,7 @@ class DirectionTransitStop
      */
     public function hasLocation()
     {
-        return $this->location !== null;
+        return null !== $this->location;
     }
 
     /**
@@ -67,9 +68,8 @@ class DirectionTransitStop
     {
         return $this->location;
     }
-
     /**
-     * @param Coordinate|null $location
+     * @return void
      */
     public function setLocation(Coordinate $location = null)
     {

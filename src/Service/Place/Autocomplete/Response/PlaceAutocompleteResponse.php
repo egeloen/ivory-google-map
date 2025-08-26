@@ -12,134 +12,91 @@
 namespace Ivory\GoogleMap\Service\Place\Autocomplete\Response;
 
 use Ivory\GoogleMap\Service\Place\Autocomplete\Request\PlaceAutocompleteRequestInterface;
+use Symfony\Component\Serializer\Annotation\SerializedName;
 
 /**
  * @author GeLo <geloen.eric@gmail.com>
  */
 class PlaceAutocompleteResponse
 {
-    /**
-     * @var string|null
-     */
-    private $status;
+    private ?PlaceAutocompleteRequestInterface $request = null;
 
-    /**
-     * @var PlaceAutocompleteRequestInterface|null
-     */
-    private $request;
+    #[SerializedName('status')]
+    private ?string $status = null;
 
-    /**
-     * @var PlaceAutocompletePrediction[]
-     */
-    private $predictions = [];
+    /** @var PlaceAutocompletePrediction[] */
+    #[SerializedName('predictions')]
+    private array $predictions = [];
 
-    /**
-     * @return bool
-     */
-    public function hasStatus()
+    public function hasStatus(): bool
     {
-        return $this->status !== null;
+        return null !== $this->status;
     }
 
-    /**
-     * @return string|null
-     */
-    public function getStatus()
+    public function getStatus(): ?string
     {
         return $this->status;
     }
 
-    /**
-     * @param string|null $status
-     */
-    public function setStatus($status)
+    public function setStatus(?string $status): void
     {
         $this->status = $status;
     }
 
-    /**
-     * @return bool
-     */
-    public function hasRequest()
+    public function hasRequest(): bool
     {
-        return $this->request !== null;
+        return null !== $this->request;
     }
 
-    /**
-     * @return PlaceAutocompleteRequestInterface|null
-     */
-    public function getRequest()
+    public function getRequest(): ?PlaceAutocompleteRequestInterface
     {
         return $this->request;
     }
 
-    /**
-     * @param PlaceAutocompleteRequestInterface|null $request
-     */
-    public function setRequest(PlaceAutocompleteRequestInterface $request = null)
+    public function setRequest(PlaceAutocompleteRequestInterface $request = null): void
     {
         $this->request = $request;
     }
 
-    /**
-     * @return bool
-     */
-    public function hasPredictions()
+    public function hasPredictions(): bool
     {
         return !empty($this->predictions);
     }
 
-    /**
-     * @return PlaceAutocompletePrediction[]
-     */
-    public function getPredictions()
+    /** @return PlaceAutocompletePrediction[] */
+    public function getPredictions(): array
     {
         return $this->predictions;
     }
 
-    /**
-     * @param PlaceAutocompletePrediction[] $predictions
-     */
-    public function setPredictions(array $predictions)
+    /** @param PlaceAutocompletePrediction[] $predictions */
+    public function setPredictions(array $predictions): void
     {
         $this->predictions = [];
         $this->addPredictions($predictions);
     }
 
-    /**
-     * @param PlaceAutocompletePrediction[] $predictions
-     */
-    public function addPredictions(array $predictions)
+    /** @param PlaceAutocompletePrediction[] $predictions */
+    public function addPredictions(array $predictions): void
     {
         foreach ($predictions as $prediction) {
             $this->addPrediction($prediction);
         }
     }
 
-    /**
-     * @param PlaceAutocompletePrediction $prediction
-     *
-     * @return bool
-     */
-    public function hasPrediction(PlaceAutocompletePrediction $prediction)
+    public function hasPrediction(PlaceAutocompletePrediction $prediction): bool
     {
         return in_array($prediction, $this->predictions, true);
     }
 
-    /**
-     * @param PlaceAutocompletePrediction $prediction
-     */
-    public function addPrediction(PlaceAutocompletePrediction $prediction)
+    public function addPrediction(PlaceAutocompletePrediction $prediction): void
     {
         if (!$this->hasPrediction($prediction)) {
             $this->predictions[] = $prediction;
         }
     }
 
-    /**
-     * @param PlaceAutocompletePrediction $prediction
-     */
-    public function removePrediction(PlaceAutocompletePrediction $prediction)
+    public function removePrediction(PlaceAutocompletePrediction $prediction): void
     {
         unset($this->predictions[array_search($prediction, $this->predictions, true)]);
         $this->predictions = empty($this->predictions) ? [] : array_values($this->predictions);

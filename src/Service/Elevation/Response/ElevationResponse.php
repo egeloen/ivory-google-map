@@ -38,7 +38,7 @@ class ElevationResponse
      */
     public function hasStatus()
     {
-        return $this->status !== null;
+        return null !== $this->status;
     }
 
     /**
@@ -51,6 +51,7 @@ class ElevationResponse
 
     /**
      * @param string|null $status
+     * @return void
      */
     public function setStatus($status)
     {
@@ -62,7 +63,7 @@ class ElevationResponse
      */
     public function hasRequest()
     {
-        return $this->request !== null;
+        return null !== $this->request;
     }
 
     /**
@@ -72,9 +73,8 @@ class ElevationResponse
     {
         return $this->request;
     }
-
     /**
-     * @param ElevationRequestInterface|null $request
+     * @return void
      */
     public function setRequest(ElevationRequestInterface $request = null)
     {
@@ -99,6 +99,7 @@ class ElevationResponse
 
     /**
      * @param ElevationResult[] $results
+     * @return void
      */
     public function setResults(array $results)
     {
@@ -108,6 +109,7 @@ class ElevationResponse
 
     /**
      * @param ElevationResult[] $results
+     * @return void
      */
     public function addResults(array $results)
     {
@@ -117,17 +119,14 @@ class ElevationResponse
     }
 
     /**
-     * @param ElevationResult $result
-     *
      * @return bool
      */
     public function hasResult(ElevationResult $result)
     {
         return in_array($result, $this->results, true);
     }
-
     /**
-     * @param ElevationResult $result
+     * @return void
      */
     public function addResult(ElevationResult $result)
     {
@@ -135,9 +134,8 @@ class ElevationResponse
             $this->results[] = $result;
         }
     }
-
     /**
-     * @param ElevationResult $result
+     * @return void
      */
     public function removeResult(ElevationResult $result)
     {

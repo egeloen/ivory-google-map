@@ -33,11 +33,6 @@ class SimpleEventSubscriber extends AbstractSubscriber
      */
     private $eventRenderer;
 
-    /**
-     * @param Formatter      $formatter
-     * @param EventCollector $eventCollector
-     * @param EventRenderer  $eventRenderer
-     */
     public function __construct(
         Formatter $formatter,
         EventCollector $eventCollector,
@@ -56,9 +51,8 @@ class SimpleEventSubscriber extends AbstractSubscriber
     {
         return $this->eventCollector;
     }
-
     /**
-     * @param EventCollector $eventCollector
+     * @return void
      */
     public function setEventCollector(EventCollector $eventCollector)
     {
@@ -72,17 +66,15 @@ class SimpleEventSubscriber extends AbstractSubscriber
     {
         return $this->eventRenderer;
     }
-
     /**
-     * @param EventRenderer $eventRenderer
+     * @return void
      */
     public function setEventRenderer(EventRenderer $eventRenderer)
     {
         $this->eventRenderer = $eventRenderer;
     }
-
     /**
-     * @param MapEvent $event
+     * @return void
      */
     public function handleMap(MapEvent $event)
     {
@@ -101,6 +93,7 @@ class SimpleEventSubscriber extends AbstractSubscriber
 
     /**
      * {@inheritdoc}
+     * @return array<string,string>
      */
     public static function getSubscribedEvents()
     {

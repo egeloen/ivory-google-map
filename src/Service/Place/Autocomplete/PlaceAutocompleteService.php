@@ -14,28 +14,20 @@ namespace Ivory\GoogleMap\Service\Place\Autocomplete;
 use Ivory\GoogleMap\Service\Place\AbstractPlaceSerializableService;
 use Ivory\GoogleMap\Service\Place\Autocomplete\Request\PlaceAutocompleteRequestInterface;
 use Ivory\GoogleMap\Service\Place\Autocomplete\Response\PlaceAutocompleteResponse;
-use Ivory\Serializer\Context\Context;
-use Ivory\Serializer\Naming\SnakeCaseNamingStrategy;
 
 /**
  * @author GeLo <geloen.eric@gmail.com>
  */
 class PlaceAutocompleteService extends AbstractPlaceSerializableService
 {
-    /**
-     * @param PlaceAutocompleteRequestInterface $request
-     *
-     * @return PlaceAutocompleteResponse
-     */
-    public function process(PlaceAutocompleteRequestInterface $request)
+    public function process(PlaceAutocompleteRequestInterface $request): PlaceAutocompleteResponse
     {
         $httpRequest = $this->createRequest($request);
         $httpResponse = $this->getClient()->sendRequest($httpRequest);
 
         $response = $this->deserialize(
             $httpResponse,
-            PlaceAutocompleteResponse::class,
-            (new Context())->setNamingStrategy(new SnakeCaseNamingStrategy())
+            PlaceAutocompleteResponse::class
         );
 
         $response->setRequest($request);

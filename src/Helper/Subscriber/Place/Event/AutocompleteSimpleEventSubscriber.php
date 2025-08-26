@@ -33,11 +33,6 @@ class AutocompleteSimpleEventSubscriber extends AbstractSubscriber
      */
     private $eventRenderer;
 
-    /**
-     * @param Formatter                  $formatter
-     * @param AutocompleteEventCollector $eventCollector
-     * @param EventRenderer              $eventRenderer
-     */
     public function __construct(
         Formatter $formatter,
         AutocompleteEventCollector $eventCollector,
@@ -56,9 +51,8 @@ class AutocompleteSimpleEventSubscriber extends AbstractSubscriber
     {
         return $this->eventCollector;
     }
-
     /**
-     * @param AutocompleteEventCollector $eventCollector
+     * @return void
      */
     public function setEventCollector(AutocompleteEventCollector $eventCollector)
     {
@@ -72,17 +66,15 @@ class AutocompleteSimpleEventSubscriber extends AbstractSubscriber
     {
         return $this->eventRenderer;
     }
-
     /**
-     * @param EventRenderer $eventRenderer
+     * @return void
      */
     public function setEventRenderer(EventRenderer $eventRenderer)
     {
         $this->eventRenderer = $eventRenderer;
     }
-
     /**
-     * @param PlaceAutocompleteEvent $event
+     * @return void
      */
     public function handleAutocomplete(PlaceAutocompleteEvent $event)
     {
@@ -101,6 +93,7 @@ class AutocompleteSimpleEventSubscriber extends AbstractSubscriber
 
     /**
      * {@inheritdoc}
+     * @return array<string,string>
      */
     public static function getSubscribedEvents()
     {

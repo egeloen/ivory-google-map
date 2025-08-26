@@ -32,11 +32,6 @@ class InfoBoxSubscriber extends AbstractInfoWindowSubscriber
      */
     private $infoBoxRenderer;
 
-    /**
-     * @param Formatter        $formatter
-     * @param InfoBoxCollector $infoBoxCollector
-     * @param InfoBoxRenderer  $infoBoxRenderer
-     */
     public function __construct(
         Formatter $formatter,
         InfoBoxCollector $infoBoxCollector,
@@ -54,17 +49,15 @@ class InfoBoxSubscriber extends AbstractInfoWindowSubscriber
     {
         return $this->infoBoxRenderer;
     }
-
     /**
-     * @param InfoBoxRenderer $infoBoxRenderer
+     * @return void
      */
     public function setInfoBoxRenderer(InfoBoxRenderer $infoBoxRenderer)
     {
         $this->infoBoxRenderer = $infoBoxRenderer;
     }
-
     /**
-     * @param ApiEvent $event
+     * @return void
      */
     public function handleApi(ApiEvent $event)
     {
@@ -79,9 +72,8 @@ class InfoBoxSubscriber extends AbstractInfoWindowSubscriber
             }
         }
     }
-
     /**
-     * @param MapEvent $event
+     * @return void
      */
     public function handleMap(MapEvent $event)
     {
@@ -99,6 +91,7 @@ class InfoBoxSubscriber extends AbstractInfoWindowSubscriber
 
     /**
      * {@inheritdoc}
+     * @return array<string,string>
      */
     public static function getSubscribedEvents()
     {
@@ -109,9 +102,7 @@ class InfoBoxSubscriber extends AbstractInfoWindowSubscriber
     }
 
     /**
-     * @param Map        $map
-     * @param InfoWindow $infoWindow
-     * @param bool       $position
+     * @param bool $position
      *
      * @return string
      */

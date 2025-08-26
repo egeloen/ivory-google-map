@@ -27,10 +27,6 @@ class AutocompleteSubscriber extends AbstractSubscriber
      */
     private $autocompleteRenderer;
 
-    /**
-     * @param Formatter            $formatter
-     * @param AutocompleteRenderer $autocompleteRenderer
-     */
     public function __construct(Formatter $formatter, AutocompleteRenderer $autocompleteRenderer)
     {
         parent::__construct($formatter);
@@ -45,17 +41,15 @@ class AutocompleteSubscriber extends AbstractSubscriber
     {
         return $this->autocompleteRenderer;
     }
-
     /**
-     * @param AutocompleteRenderer $autocompleteRenderer
+     * @return void
      */
     public function setAutocompleteRenderer(AutocompleteRenderer $autocompleteRenderer)
     {
         $this->autocompleteRenderer = $autocompleteRenderer;
     }
-
     /**
-     * @param PlaceAutocompleteEvent $event
+     * @return void
      */
     public function handleAutocomplete(PlaceAutocompleteEvent $event)
     {
@@ -70,6 +64,7 @@ class AutocompleteSubscriber extends AbstractSubscriber
 
     /**
      * {@inheritdoc}
+     * @return array<string,string>
      */
     public static function getSubscribedEvents()
     {

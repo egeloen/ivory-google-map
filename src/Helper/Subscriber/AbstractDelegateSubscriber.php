@@ -11,8 +11,8 @@
 
 namespace Ivory\GoogleMap\Helper\Subscriber;
 
-use Symfony\Component\EventDispatcher\Event;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
+use Symfony\Contracts\EventDispatcher\Event;
 
 /**
  * @author GeLo <geloen.eric@gmail.com>
@@ -20,9 +20,8 @@ use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 abstract class AbstractDelegateSubscriber extends AbstractSubscriber implements DelegateSubscriberInterface
 {
     /**
-     * @param Event                    $event
-     * @param string                   $eventName
-     * @param EventDispatcherInterface $eventDispatcher
+     * @param string $eventName
+     * @return void
      */
     public function handle(Event $event, $eventName, EventDispatcherInterface $eventDispatcher)
     {
@@ -30,13 +29,14 @@ abstract class AbstractDelegateSubscriber extends AbstractSubscriber implements 
 
         if (isset($delegates[$eventName])) {
             foreach ($delegates[$eventName] as $delegate) {
-                $eventDispatcher->dispatch($delegate, $event);
+                $eventDispatcher->dispatch($event, $delegate);
             }
         }
     }
 
     /**
      * {@inheritdoc}
+     * @return array<<missing>,string>
      */
     public static function getSubscribedEvents()
     {

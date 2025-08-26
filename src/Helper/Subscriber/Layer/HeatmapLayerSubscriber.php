@@ -36,11 +36,6 @@ class HeatmapLayerSubscriber extends AbstractSubscriber
      */
     private $heatmapLayerRenderer;
 
-    /**
-     * @param Formatter             $formatter
-     * @param HeatmapLayerCollector $heatmapLayerCollector
-     * @param HeatmapLayerRenderer  $heatmapLayerRenderer
-     */
     public function __construct(
         Formatter $formatter,
         HeatmapLayerCollector $heatmapLayerCollector,
@@ -59,9 +54,8 @@ class HeatmapLayerSubscriber extends AbstractSubscriber
     {
         return $this->heatmapLayerCollector;
     }
-
     /**
-     * @param HeatmapLayerCollector $heatmapLayerCollector
+     * @return void
      */
     public function setHeatmapLayerCollector(HeatmapLayerCollector $heatmapLayerCollector)
     {
@@ -75,17 +69,15 @@ class HeatmapLayerSubscriber extends AbstractSubscriber
     {
         return $this->heatmapLayerRenderer;
     }
-
     /**
-     * @param HeatmapLayerRenderer $heatmapLayerRenderer
+     * @return void
      */
     public function setHeatmapLayerRenderer(HeatmapLayerRenderer $heatmapLayerRenderer)
     {
         $this->heatmapLayerRenderer = $heatmapLayerRenderer;
     }
-
     /**
-     * @param ApiEvent $event
+     * @return void
      */
     public function handleApi(ApiEvent $event)
     {
@@ -99,9 +91,8 @@ class HeatmapLayerSubscriber extends AbstractSubscriber
             }
         }
     }
-
     /**
-     * @param MapEvent $event
+     * @return void
      */
     public function handleMap(MapEvent $event)
     {
@@ -120,6 +111,7 @@ class HeatmapLayerSubscriber extends AbstractSubscriber
 
     /**
      * {@inheritdoc}
+     * @return array<string,string>
      */
     public static function getSubscribedEvents()
     {

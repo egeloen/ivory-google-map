@@ -49,6 +49,7 @@ class PlacePhotoRequest implements PlacePhotoRequestInterface
 
     /**
      * @param string $reference
+     * @return void
      */
     public function setReference($reference)
     {
@@ -60,7 +61,7 @@ class PlacePhotoRequest implements PlacePhotoRequestInterface
      */
     public function hasMaxWidth()
     {
-        return $this->maxWidth !== null;
+        return null !== $this->maxWidth;
     }
 
     /**
@@ -73,6 +74,7 @@ class PlacePhotoRequest implements PlacePhotoRequestInterface
 
     /**
      * @param int|null $maxWidth
+     * @return void
      */
     public function setMaxWidth($maxWidth)
     {
@@ -84,7 +86,7 @@ class PlacePhotoRequest implements PlacePhotoRequestInterface
      */
     public function hasMaxHeight()
     {
-        return $this->maxHeight !== null;
+        return null !== $this->maxHeight;
     }
 
     /**
@@ -97,6 +99,7 @@ class PlacePhotoRequest implements PlacePhotoRequestInterface
 
     /**
      * @param int|null $maxHeight
+     * @return void
      */
     public function setMaxHeight($maxHeight)
     {

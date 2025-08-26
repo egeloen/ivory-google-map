@@ -32,10 +32,6 @@ class SizeCollector extends AbstractCollector
      */
     private $iconCollector;
 
-    /**
-     * @param InfoWindowCollector $infoWindowCollector
-     * @param IconCollector       $iconCollector
-     */
     public function __construct(InfoWindowCollector $infoWindowCollector, IconCollector $iconCollector)
     {
         $this->setInfoWindowCollector($infoWindowCollector);
@@ -49,9 +45,8 @@ class SizeCollector extends AbstractCollector
     {
         return $this->infoWindowCollector;
     }
-
     /**
-     * @param InfoWindowCollector $infoWindowCollector
+     * @return void
      */
     public function setInfoWindowCollector(InfoWindowCollector $infoWindowCollector)
     {
@@ -65,9 +60,8 @@ class SizeCollector extends AbstractCollector
     {
         return $this->iconCollector;
     }
-
     /**
-     * @param IconCollector $iconCollector
+     * @return void
      */
     public function setIconCollector(IconCollector $iconCollector)
     {
@@ -75,7 +69,6 @@ class SizeCollector extends AbstractCollector
     }
 
     /**
-     * @param Map    $map
      * @param Size[] $sizes
      *
      * @return Size[]

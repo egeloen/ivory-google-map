@@ -33,11 +33,6 @@ class SymbolSubscriber extends AbstractSubscriber
      */
     private $symbolRenderer;
 
-    /**
-     * @param Formatter       $formatter
-     * @param SymbolCollector $symbolCollector
-     * @param SymbolRenderer  $symbolRenderer
-     */
     public function __construct(
         Formatter $formatter,
         SymbolCollector $symbolCollector,
@@ -56,9 +51,8 @@ class SymbolSubscriber extends AbstractSubscriber
     {
         return $this->symbolCollector;
     }
-
     /**
-     * @param SymbolCollector $symbolCollector
+     * @return void
      */
     public function setSymbolCollector(SymbolCollector $symbolCollector)
     {
@@ -72,17 +66,15 @@ class SymbolSubscriber extends AbstractSubscriber
     {
         return $this->symbolRenderer;
     }
-
     /**
-     * @param SymbolRenderer $symbolRenderer
+     * @return void
      */
     public function setSymbolRenderer(SymbolRenderer $symbolRenderer)
     {
         $this->symbolRenderer = $symbolRenderer;
     }
-
     /**
-     * @param MapEvent $event
+     * @return void
      */
     public function handleMap(MapEvent $event)
     {
@@ -101,6 +93,7 @@ class SymbolSubscriber extends AbstractSubscriber
 
     /**
      * {@inheritdoc}
+     * @return array<string,string>
      */
     public static function getSubscribedEvents()
     {

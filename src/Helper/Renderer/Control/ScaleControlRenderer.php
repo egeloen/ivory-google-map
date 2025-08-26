@@ -14,7 +14,7 @@ namespace Ivory\GoogleMap\Helper\Renderer\Control;
 use Ivory\GoogleMap\Control\ScaleControl;
 use Ivory\GoogleMap\Helper\Formatter\Formatter;
 use Ivory\GoogleMap\Helper\Renderer\AbstractJsonRenderer;
-use Ivory\JsonBuilder\JsonBuilder;
+use Ivory\GoogleMap\Helper\Builder\JsonBuilder;
 
 /**
  * @author GeLo <geloen.eric@gmail.com>
@@ -31,12 +31,6 @@ class ScaleControlRenderer extends AbstractJsonRenderer implements ControlRender
      */
     private $scaleControlStyleRenderer;
 
-    /**
-     * @param Formatter                 $formatter
-     * @param JsonBuilder               $jsonBuilder
-     * @param ControlPositionRenderer   $controlPositionRenderer
-     * @param ScaleControlStyleRenderer $scaleControlStyleRenderer
-     */
     public function __construct(
         Formatter $formatter,
         JsonBuilder $jsonBuilder,
@@ -56,9 +50,8 @@ class ScaleControlRenderer extends AbstractJsonRenderer implements ControlRender
     {
         return $this->controlPositionRenderer;
     }
-
     /**
-     * @param ControlPositionRenderer $controlPositionRenderer
+     * @return void
      */
     public function setControlPositionRenderer(ControlPositionRenderer $controlPositionRenderer)
     {
@@ -72,9 +65,8 @@ class ScaleControlRenderer extends AbstractJsonRenderer implements ControlRender
     {
         return $this->scaleControlStyleRenderer;
     }
-
     /**
-     * @param ScaleControlStyleRenderer $scaleControlStyleRenderer
+     * @return void
      */
     public function setScaleControlStyleRenderer(ScaleControlStyleRenderer $scaleControlStyleRenderer)
     {
@@ -89,11 +81,7 @@ class ScaleControlRenderer extends AbstractJsonRenderer implements ControlRender
     public function render($control)
     {
         if (!$control instanceof ScaleControl) {
-            throw new \InvalidArgumentException(sprintf(
-                'Expected a "%s", got "%s".',
-                ScaleControl::class,
-                is_object($control) ? get_class($control) : gettype($control)
-            ));
+            throw new \InvalidArgumentException(sprintf('Expected a "%s", got "%s".', ScaleControl::class, is_object($control) ? get_class($control) : gettype($control)));
         }
 
         return $this->getJsonBuilder()

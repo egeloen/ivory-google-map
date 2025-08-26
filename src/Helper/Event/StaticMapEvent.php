@@ -12,7 +12,7 @@
 namespace Ivory\GoogleMap\Helper\Event;
 
 use Ivory\GoogleMap\Map;
-use Symfony\Component\EventDispatcher\Event;
+use Symfony\Contracts\EventDispatcher\Event;
 
 /**
  * @author GeLo <geloen.eric@gmail.com>
@@ -30,7 +30,6 @@ class StaticMapEvent extends Event
     private $parameters = [];
 
     /**
-     * @param Map     $map
      * @param mixed[] $parameters
      */
     public function __construct(Map $map, array $parameters = [])
@@ -65,6 +64,7 @@ class StaticMapEvent extends Event
 
     /**
      * @param mixed[] $parameters
+     * @return void
      */
     public function setParameters(array $parameters)
     {
@@ -74,6 +74,7 @@ class StaticMapEvent extends Event
 
     /**
      * @param mixed[] $parameters
+     * @return void
      */
     public function addParameters(array $parameters)
     {
@@ -105,6 +106,7 @@ class StaticMapEvent extends Event
     /**
      * @param string $parameter
      * @param mixed  $value
+     * @return void
      */
     public function setParameter($parameter, $value)
     {
@@ -113,6 +115,7 @@ class StaticMapEvent extends Event
 
     /**
      * @param string $parameter
+     * @return void
      */
     public function removeParameter($parameter)
     {

@@ -11,6 +11,7 @@
 
 namespace Ivory\GoogleMap\Service\TimeZone\Request;
 
+use DateTime;
 use Ivory\GoogleMap\Base\Coordinate;
 
 /**
@@ -33,10 +34,6 @@ class TimeZoneRequest implements TimeZoneRequestInterface
      */
     private $language;
 
-    /**
-     * @param Coordinate     $location
-     * @param \DateTime|null $date
-     */
     public function __construct(Coordinate $location, \DateTime $date = null)
     {
         $this->setLocation($location);
@@ -50,9 +47,8 @@ class TimeZoneRequest implements TimeZoneRequestInterface
     {
         return $this->location;
     }
-
     /**
-     * @param Coordinate $location
+     * @return void
      */
     public function setLocation(Coordinate $location)
     {
@@ -66,9 +62,8 @@ class TimeZoneRequest implements TimeZoneRequestInterface
     {
         return $this->date;
     }
-
     /**
-     * @param \DateTime $date
+     * @return void
      */
     public function setDate(\DateTime $date)
     {
@@ -80,7 +75,7 @@ class TimeZoneRequest implements TimeZoneRequestInterface
      */
     public function hasLanguage()
     {
-        return $this->language !== null;
+        return null !== $this->language;
     }
 
     /**
@@ -93,6 +88,7 @@ class TimeZoneRequest implements TimeZoneRequestInterface
 
     /**
      * @param string|null $language
+     * @return void
      */
     public function setLanguage($language)
     {
@@ -117,8 +113,6 @@ class TimeZoneRequest implements TimeZoneRequestInterface
     }
 
     /**
-     * @param Coordinate $coordinate
-     *
      * @return string
      */
     private function buildCoordinate(Coordinate $coordinate)

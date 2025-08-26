@@ -49,6 +49,7 @@ abstract class AbstractService
 
     /**
      * @param string $url
+     * @return void
      */
     public function setUrl($url)
     {
@@ -60,7 +61,7 @@ abstract class AbstractService
      */
     public function hasKey()
     {
-        return $this->key !== null;
+        return null !== $this->key;
     }
 
     /**
@@ -73,6 +74,7 @@ abstract class AbstractService
 
     /**
      * @param string|null $key
+     * @return void
      */
     public function setKey($key)
     {
@@ -84,11 +86,11 @@ abstract class AbstractService
      */
     public function hasBusinessAccount()
     {
-        return $this->businessAccount !== null;
+        return null !== $this->businessAccount;
     }
 
     /**
-     * @return BusinessAccount
+     * @return ?BusinessAccount
      */
     public function getBusinessAccount()
     {
@@ -96,16 +98,15 @@ abstract class AbstractService
     }
 
     /**
-     * @param BusinessAccount $businessAccount
+     * @param ?BusinessAccount $businessAccount
+     * @return void
      */
-    public function setBusinessAccount(BusinessAccount $businessAccount = null)
+    public function setBusinessAccount(?BusinessAccount $businessAccount = null)
     {
         $this->businessAccount = $businessAccount;
     }
 
     /**
-     * @param RequestInterface $request
-     *
      * @return string
      */
     protected function createUrl(RequestInterface $request)
@@ -126,8 +127,6 @@ abstract class AbstractService
     }
 
     /**
-     * @param RequestInterface $request
-     *
      * @return string
      */
     protected function createBaseUrl(RequestInterface $request)

@@ -16,7 +16,7 @@ use Ivory\GoogleMap\Helper\Renderer\Control\ControlManagerRenderer;
 use Ivory\GoogleMap\Helper\Renderer\Utility\RequirementRenderer;
 use Ivory\GoogleMap\Map;
 use Ivory\GoogleMap\MapTypeId;
-use Ivory\JsonBuilder\JsonBuilder;
+use Ivory\GoogleMap\Helper\Builder\JsonBuilder;
 
 /**
  * @author GeLo <geloen.eric@gmail.com>
@@ -38,13 +38,6 @@ class MapRenderer extends AbstractJsonRenderer
      */
     private $requirementRenderer;
 
-    /**
-     * @param Formatter              $formatter
-     * @param JsonBuilder            $jsonBuilder
-     * @param MapTypeIdRenderer      $mapTypeIdRenderer
-     * @param ControlManagerRenderer $controlManagerRenderer
-     * @param RequirementRenderer    $requirementRenderer
-     */
     public function __construct(
         Formatter $formatter,
         JsonBuilder $jsonBuilder,
@@ -66,9 +59,8 @@ class MapRenderer extends AbstractJsonRenderer
     {
         return $this->mapTypeIdRenderer;
     }
-
     /**
-     * @param MapTypeIdRenderer $mapTypeIdRenderer
+     * @return void
      */
     public function setMapTypeIdRenderer(MapTypeIdRenderer $mapTypeIdRenderer)
     {
@@ -82,9 +74,8 @@ class MapRenderer extends AbstractJsonRenderer
     {
         return $this->controlManagerRenderer;
     }
-
     /**
-     * @param ControlManagerRenderer $controlManagerRenderer
+     * @return void
      */
     public function setControlManagerRenderer(ControlManagerRenderer $controlManagerRenderer)
     {
@@ -101,6 +92,7 @@ class MapRenderer extends AbstractJsonRenderer
 
     /**
      * @param RequirementRenderer $requirementRenderer
+     * @return void
      */
     public function setRequirementRenderer($requirementRenderer)
     {
@@ -108,8 +100,6 @@ class MapRenderer extends AbstractJsonRenderer
     }
 
     /**
-     * @param Map $map
-     *
      * @return string
      */
     public function render(Map $map)

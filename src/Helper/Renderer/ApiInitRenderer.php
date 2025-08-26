@@ -11,19 +11,20 @@
 
 namespace Ivory\GoogleMap\Helper\Renderer;
 
+use SplObjectStorage;
+
+
 /**
  * @author GeLo <geloen.eric@gmail.com>
  */
 class ApiInitRenderer extends AbstractRenderer
 {
     /**
-     * @param string            $name
-     * @param \SplObjectStorage $callbacks
-     * @param \SplObjectStorage $requirements
-     * @param string[]          $sources
-     * @param string            $sourceCallback
-     * @param string            $requirementCallback
-     * @param bool              $newLine
+     * @param string   $name
+     * @param string[] $sources
+     * @param string   $sourceCallback
+     * @param string   $requirementCallback
+     * @param bool     $newLine
      *
      * @return string
      */

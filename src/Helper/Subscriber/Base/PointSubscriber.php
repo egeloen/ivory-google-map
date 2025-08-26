@@ -33,11 +33,6 @@ class PointSubscriber extends AbstractSubscriber
      */
     private $pointRenderer;
 
-    /**
-     * @param Formatter      $formatter
-     * @param PointCollector $pointCollector
-     * @param PointRenderer  $pointRenderer
-     */
     public function __construct(
         Formatter $formatter,
         PointCollector $pointCollector,
@@ -56,9 +51,8 @@ class PointSubscriber extends AbstractSubscriber
     {
         return $this->pointCollector;
     }
-
     /**
-     * @param PointCollector $pointCollector
+     * @return void
      */
     public function setPointCollector(PointCollector $pointCollector)
     {
@@ -72,9 +66,8 @@ class PointSubscriber extends AbstractSubscriber
     {
         return $this->pointRenderer;
     }
-
     /**
-     * @param PointRenderer $pointRenderer
+     * @return void
      */
     public function setPointRenderer(PointRenderer $pointRenderer)
     {
@@ -83,6 +76,7 @@ class PointSubscriber extends AbstractSubscriber
 
     /***
      * @param MapEvent $event
+     * @return void
      */
     public function handleMap(MapEvent $event)
     {
@@ -101,6 +95,7 @@ class PointSubscriber extends AbstractSubscriber
 
     /**
      * {@inheritdoc}
+     * @return array<string,string>
      */
     public static function getSubscribedEvents()
     {

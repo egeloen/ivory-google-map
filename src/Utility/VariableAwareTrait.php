@@ -26,9 +26,9 @@ trait VariableAwareTrait
      */
     public function getVariable()
     {
-        if ($this->variable === null) {
+        if (null === $this->variable) {
             $prefix = strtolower(substr(strrchr(get_class($this), '\\'), 1));
-            $this->variable = $prefix.substr_replace(uniqid(null, true), '', 14, 1);
+            $this->variable = $prefix . substr_replace(uniqid('', true), '', 14, 1);
         }
 
         return $this->variable;
@@ -36,6 +36,7 @@ trait VariableAwareTrait
 
     /**
      * @param string $variable
+     * @return void
      */
     public function setVariable($variable)
     {

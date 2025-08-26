@@ -23,11 +23,6 @@ class StylesheetTagRenderer extends AbstractTagRenderer
      */
     private $stylesheetRenderer;
 
-    /**
-     * @param Formatter          $formatter
-     * @param TagRenderer        $tagRenderer
-     * @param StylesheetRenderer $stylesheetRenderer
-     */
     public function __construct(Formatter $formatter, TagRenderer $tagRenderer, StylesheetRenderer $stylesheetRenderer)
     {
         parent::__construct($formatter, $tagRenderer);
@@ -42,9 +37,8 @@ class StylesheetTagRenderer extends AbstractTagRenderer
     {
         return $this->stylesheetRenderer;
     }
-
     /**
-     * @param StylesheetRenderer $stylesheetRenderer
+     * @return void
      */
     public function setStylesheetRenderer(StylesheetRenderer $stylesheetRenderer)
     {
@@ -75,7 +69,7 @@ class StylesheetTagRenderer extends AbstractTagRenderer
                 $formatter->renderIndentation($formatter->renderLines($tagStylesheets, true, false)),
                 '}',
             ], !empty($tagStylesheets), false),
-            array_merge(['type' => 'test/css'], $attributes),
+            array_merge(['type' => 'text/css'], $attributes),
             $newLine
         );
     }

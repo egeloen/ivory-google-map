@@ -16,7 +16,7 @@ use Ivory\GoogleMap\Helper\Renderer\AbstractJsonRenderer;
 use Ivory\GoogleMap\Helper\Renderer\Utility\RequirementRenderer;
 use Ivory\GoogleMap\Map;
 use Ivory\GoogleMap\Overlay\MarkerCluster;
-use Ivory\JsonBuilder\JsonBuilder;
+use Ivory\GoogleMap\Helper\Builder\JsonBuilder;
 
 /**
  * @author GeLo <geloen.eric@gmail.com>
@@ -28,11 +28,6 @@ class MarkerClustererRenderer extends AbstractJsonRenderer
      */
     private $requirementRenderer;
 
-    /**
-     * @param Formatter           $formatter
-     * @param JsonBuilder         $jsonBuilder
-     * @param RequirementRenderer $requirementRenderer
-     */
     public function __construct(
         Formatter $formatter,
         JsonBuilder $jsonBuilder,
@@ -50,9 +45,8 @@ class MarkerClustererRenderer extends AbstractJsonRenderer
     {
         return $this->requirementRenderer;
     }
-
     /**
-     * @param RequirementRenderer $requirementRenderer
+     * @return void
      */
     public function setRequirementRenderer(RequirementRenderer $requirementRenderer)
     {
@@ -60,9 +54,7 @@ class MarkerClustererRenderer extends AbstractJsonRenderer
     }
 
     /**
-     * @param MarkerCluster $markerCluster
-     * @param Map           $map
-     * @param string        $markers
+     * @param string $markers
      *
      * @return string
      */

@@ -14,7 +14,7 @@ namespace Ivory\GoogleMap\Helper\Renderer\Overlay;
 use Ivory\GoogleMap\Helper\Formatter\Formatter;
 use Ivory\GoogleMap\Helper\Renderer\AbstractJsonRenderer;
 use Ivory\GoogleMap\Overlay\Symbol;
-use Ivory\JsonBuilder\JsonBuilder;
+use Ivory\GoogleMap\Helper\Builder\JsonBuilder;
 
 /**
  * @author GeLo <geloen.eric@gmail.com>
@@ -26,11 +26,6 @@ class SymbolRenderer extends AbstractJsonRenderer
      */
     private $symbolPathRenderer;
 
-    /**
-     * @param Formatter          $formatter
-     * @param JsonBuilder        $jsonBuilder
-     * @param SymbolPathRenderer $symbolPathRenderer
-     */
     public function __construct(Formatter $formatter, JsonBuilder $jsonBuilder, SymbolPathRenderer $symbolPathRenderer)
     {
         parent::__construct($formatter, $jsonBuilder);
@@ -45,9 +40,8 @@ class SymbolRenderer extends AbstractJsonRenderer
     {
         return $this->symbolPathRenderer;
     }
-
     /**
-     * @param SymbolPathRenderer $symbolPathRenderer
+     * @return void
      */
     public function setSymbolPathRenderer(SymbolPathRenderer $symbolPathRenderer)
     {
@@ -55,8 +49,6 @@ class SymbolRenderer extends AbstractJsonRenderer
     }
 
     /**
-     * @param Symbol $symbol
-     *
      * @return string
      */
     public function render(Symbol $symbol)

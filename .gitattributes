@@ -1,14 +1,10 @@
 /docker export-ignore
-/tests export-ignore
-/travis export-ignore
+/tests/.cache export-ignore
 .env.dist export-ignore
 .gitattributes export-ignore
 .gitignore export-ignore
 .php_cs export-ignore
-.scrutinizer.yml export-ignore
-.travis.yml export-ignore
 CONTRIBUTING.md export-ignore
-appveyor.yml export-ignore
 docker-compose.yml export-ignore
-phpunit.travis.xml export-ignore
+phpunit.ci.xml export-ignore
 phpunit.xml.dist export-ignore

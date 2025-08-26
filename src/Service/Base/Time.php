@@ -11,82 +11,57 @@
 
 namespace Ivory\GoogleMap\Service\Base;
 
+use DateTime;
+use DateTimeZone;
+use Symfony\Component\Serializer\Annotation\SerializedName;
+
 /**
  * @author GeLo <geloen.eric@gmail.com>
  */
 class Time
 {
-    /**
-     * @var \DateTime
-     */
-    private $value;
+    #[SerializedName('value')]
+    private DateTime $value;
 
-    /**
-     * @var string
-     */
-    private $timeZone;
+    #[SerializedName('time_zone')]
+    private string $timeZone;
 
-    /**
-     * @var string
-     */
-    private $text;
+    #[SerializedName('text')]
+    private string $text;
 
-    /**
-     * @param \DateTime $value
-     * @param string    $timeZone
-     * @param string    $text
-     */
-    public function __construct(\DateTime $value, $timeZone, $text)
+    public function __construct(DateTime $value, string $timeZone, string $text)
     {
         $this->setValue($value);
         $this->setTimeZone($timeZone);
         $this->setText($text);
     }
 
-    /**
-     * @return \DateTime
-     */
-    public function getValue()
+    public function getValue(): DateTime
     {
         return $this->value;
     }
 
-    /**
-     * @param \DateTime $value
-     */
-    public function setValue(\DateTime $value)
+    public function setValue(DateTime $value): void
     {
         $this->value = $value;
     }
 
-    /**
-     * @return string
-     */
-    public function getTimeZone()
+    public function getTimeZone(): string
     {
         return $this->timeZone;
     }
 
-    /**
-     * @param string $timeZone
-     */
-    public function setTimeZone($timeZone)
+    public function setTimeZone(string $timeZone): void
     {
         $this->timeZone = $timeZone;
     }
 
-    /**
-     * @return string
-     */
-    public function getText()
+    public function getText(): string
     {
         return $this->text;
     }
 
-    /**
-     * @param string $text
-     */
-    public function setText($text)
+    public function setText(string $text): void
     {
         $this->text = $text;
     }

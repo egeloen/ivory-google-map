@@ -11,133 +11,92 @@
 
 namespace Ivory\GoogleMap\Service\Base;
 
+use Symfony\Component\Serializer\Annotation\SerializedName;
+
 /**
  * @author GeLo <geloen.eric@gmail.com>
  */
 class AddressComponent
 {
-    /**
-     * @var string|null
-     */
-    private $longName;
+    #[SerializedName('long_name')]
+    private ?string $longName = null;
 
-    /**
-     * @var string|null
-     */
-    private $shortName;
+    #[SerializedName('short_name')]
+    private ?string $shortName = null;
 
-    /**
-     * @var string[]
-     */
-    private $types = [];
+    /** @var string[] */
+    #[SerializedName('types')]
+    private array $types = [];
 
-    /**
-     * @return bool
-     */
-    public function hasLongName()
+    public function hasLongName(): bool
     {
-        return $this->longName !== null;
+        return null !== $this->longName;
     }
 
-    /**
-     * @return string|null
-     */
-    public function getLongName()
+    public function getLongName(): ?string
     {
         return $this->longName;
     }
 
-    /**
-     * @param string|null $longName
-     */
-    public function setLongName($longName = null)
+    public function setLongName(?string $longName = null): void
     {
         $this->longName = $longName;
     }
 
-    /**
-     * @return bool
-     */
-    public function hasShortName()
+    public function hasShortName(): bool
     {
-        return $this->shortName !== null;
+        return null !== $this->shortName;
     }
 
-    /**
-     * @return string|null
-     */
-    public function getShortName()
+    public function getShortName(): ?string
     {
         return $this->shortName;
     }
 
-    /**
-     * @param string|null $shortName
-     */
-    public function setShortName($shortName = null)
+    public function setShortName(?string $shortName = null): void
     {
         $this->shortName = $shortName;
     }
 
-    /**
-     * @return bool
-     */
-    public function hasTypes()
+    public function hasTypes(): bool
     {
         return !empty($this->types);
     }
 
-    /**
-     * @return string[]
-     */
-    public function getTypes()
+    /** @return string[] */
+    public function getTypes(): array
     {
         return $this->types;
     }
 
-    /**
-     * @param string[] $types
-     */
-    public function setTypes(array $types)
+    /** @param string[] $types */
+    public function setTypes(array $types): void
     {
         $this->types = [];
         $this->addTypes($types);
     }
 
-    /**
-     * @param string[] $types
-     */
-    public function addTypes(array $types)
+    /** @param string[] $types */
+    public function addTypes(array $types): void
     {
         foreach ($types as $type) {
             $this->addType($type);
         }
     }
 
-    /**
-     * @param string $type
-     *
-     * @return bool
-     */
-    public function hasType($type)
+    public function hasType(string $type): bool
     {
         return in_array($type, $this->types, true);
     }
 
-    /**
-     * @param string $type
-     */
-    public function addType($type)
+    public function addType(string $type): void
     {
         if (!$this->hasType($type)) {
             $this->types[] = $type;
         }
     }
 
-    /**
-     * @param string $type
-     */
-    public function removeType($type)
+    public function removeType(string $type): void
     {
         unset($this->types[array_search($type, $this->types, true)]);
         $this->types = empty($this->types) ? [] : array_values($this->types);

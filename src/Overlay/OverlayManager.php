@@ -73,7 +73,7 @@ class OverlayManager
      */
     public function hasMap()
     {
-        return $this->map !== null;
+        return null !== $this->map;
     }
 
     /**
@@ -83,9 +83,8 @@ class OverlayManager
     {
         return $this->map;
     }
-
     /**
-     * @param Map $map
+     * @return void
      */
     public function setMap(Map $map)
     {
@@ -103,9 +102,8 @@ class OverlayManager
     {
         return $this->markerCluster;
     }
-
     /**
-     * @param MarkerCluster $markerCluster
+     * @return void
      */
     public function setMarkerCluster(MarkerCluster $markerCluster)
     {
@@ -134,6 +132,7 @@ class OverlayManager
 
     /**
      * @param Marker[] $markers
+     * @return void
      */
     public function setMarkers(array $markers)
     {
@@ -142,6 +141,7 @@ class OverlayManager
 
     /**
      * @param Marker[] $markers
+     * @return void
      */
     public function addMarkers(array $markers)
     {
@@ -149,25 +149,21 @@ class OverlayManager
     }
 
     /**
-     * @param Marker $marker
-     *
      * @return bool
      */
     public function hasMarker(Marker $marker)
     {
         return $this->markerCluster->hasMarker($marker);
     }
-
     /**
-     * @param Marker $marker
+     * @return void
      */
     public function addMarker(Marker $marker)
     {
         $this->markerCluster->addMarker($marker);
     }
-
     /**
-     * @param Marker $marker
+     * @return void
      */
     public function removeMarker(Marker $marker)
     {
@@ -192,6 +188,7 @@ class OverlayManager
 
     /**
      * @param InfoWindow[] $infoWindows
+     * @return void
      */
     public function setInfoWindows(array $infoWindows)
     {
@@ -204,6 +201,7 @@ class OverlayManager
 
     /**
      * @param InfoWindow[] $infoWindows
+     * @return void
      */
     public function addInfoWindows(array $infoWindows)
     {
@@ -213,17 +211,14 @@ class OverlayManager
     }
 
     /**
-     * @param InfoWindow $infoWindow
-     *
      * @return bool
      */
     public function hasInfoWindow(InfoWindow $infoWindow)
     {
         return in_array($infoWindow, $this->infoWindows, true);
     }
-
     /**
-     * @param InfoWindow $infoWindow
+     * @return void
      */
     public function addInfoWindow(InfoWindow $infoWindow)
     {
@@ -233,9 +228,8 @@ class OverlayManager
 
         $this->addExtendable($infoWindow);
     }
-
     /**
-     * @param InfoWindow $infoWindow
+     * @return void
      */
     public function removeInfoWindow(InfoWindow $infoWindow)
     {
@@ -262,6 +256,7 @@ class OverlayManager
 
     /**
      * @param Polyline[] $polylines
+     * @return void
      */
     public function setPolylines(array $polylines)
     {
@@ -274,6 +269,7 @@ class OverlayManager
 
     /**
      * @param Polyline[] $polylines
+     * @return void
      */
     public function addPolylines(array $polylines)
     {
@@ -283,17 +279,14 @@ class OverlayManager
     }
 
     /**
-     * @param Polyline $polyline
-     *
      * @return bool
      */
     public function hasPolyline(Polyline $polyline)
     {
         return in_array($polyline, $this->polylines, true);
     }
-
     /**
-     * @param Polyline $polyline
+     * @return void
      */
     public function addPolyline(Polyline $polyline)
     {
@@ -303,9 +296,8 @@ class OverlayManager
 
         $this->addExtendable($polyline);
     }
-
     /**
-     * @param Polyline $polyline
+     * @return void
      */
     public function removePolyline(Polyline $polyline)
     {
@@ -332,6 +324,7 @@ class OverlayManager
 
     /**
      * @param EncodedPolyline[] $encodedPolylines
+     * @return void
      */
     public function setEncodedPolylines(array $encodedPolylines)
     {
@@ -344,6 +337,7 @@ class OverlayManager
 
     /**
      * @param EncodedPolyline[] $encodedPolylines
+     * @return void
      */
     public function addEncodedPolylines(array $encodedPolylines)
     {
@@ -353,17 +347,14 @@ class OverlayManager
     }
 
     /**
-     * @param EncodedPolyline $encodedPolyline
-     *
      * @return bool
      */
     public function hasEncodedPolyline(EncodedPolyline $encodedPolyline)
     {
         return in_array($encodedPolyline, $this->encodedPolylines, true);
     }
-
     /**
-     * @param EncodedPolyline $encodedPolyline
+     * @return void
      */
     public function addEncodedPolyline(EncodedPolyline $encodedPolyline)
     {
@@ -373,9 +364,8 @@ class OverlayManager
 
         $this->addExtendable($encodedPolyline);
     }
-
     /**
-     * @param EncodedPolyline $encodedPolyline
+     * @return void
      */
     public function removeEncodedPolyline(EncodedPolyline $encodedPolyline)
     {
@@ -402,6 +392,7 @@ class OverlayManager
 
     /**
      * @param Polygon[] $polygons
+     * @return void
      */
     public function setPolygons(array $polygons)
     {
@@ -414,6 +405,7 @@ class OverlayManager
 
     /**
      * @param Polygon[] $polygons
+     * @return void
      */
     public function addPolygons(array $polygons)
     {
@@ -423,17 +415,14 @@ class OverlayManager
     }
 
     /**
-     * @param Polygon $polygon
-     *
      * @return bool
      */
     public function hasPolygon(Polygon $polygon)
     {
         return in_array($polygon, $this->polygons, true);
     }
-
     /**
-     * @param Polygon $polygon
+     * @return void
      */
     public function addPolygon(Polygon $polygon)
     {
@@ -443,9 +432,8 @@ class OverlayManager
 
         $this->addExtendable($polygon);
     }
-
     /**
-     * @param Polygon $polygon
+     * @return void
      */
     public function removePolygon(Polygon $polygon)
     {
@@ -472,6 +460,7 @@ class OverlayManager
 
     /**
      * @param Rectangle[] $rectangles
+     * @return void
      */
     public function setRectangles(array $rectangles)
     {
@@ -484,6 +473,7 @@ class OverlayManager
 
     /**
      * @param Rectangle[] $rectangles
+     * @return void
      */
     public function addRectangles(array $rectangles)
     {
@@ -493,17 +483,14 @@ class OverlayManager
     }
 
     /**
-     * @param Rectangle $rectangle
-     *
      * @return bool
      */
     public function hasRectangle(Rectangle $rectangle)
     {
         return in_array($rectangle, $this->rectangles, true);
     }
-
     /**
-     * @param Rectangle $rectangle
+     * @return void
      */
     public function addRectangle(Rectangle $rectangle)
     {
@@ -513,9 +500,8 @@ class OverlayManager
 
         $this->addExtendable($rectangle);
     }
-
     /**
-     * @param Rectangle $rectangle
+     * @return void
      */
     public function removeRectangle(Rectangle $rectangle)
     {
@@ -542,6 +528,7 @@ class OverlayManager
 
     /**
      * @param Circle[] $circles
+     * @return void
      */
     public function setCircles(array $circles)
     {
@@ -554,6 +541,7 @@ class OverlayManager
 
     /**
      * @param Circle[] $circles
+     * @return void
      */
     public function addCircles(array $circles)
     {
@@ -563,17 +551,14 @@ class OverlayManager
     }
 
     /**
-     * @param Circle $circle
-     *
      * @return bool
      */
     public function hasCircle(Circle $circle)
     {
         return in_array($circle, $this->circles, true);
     }
-
     /**
-     * @param Circle $circle
+     * @return void
      */
     public function addCircle(Circle $circle)
     {
@@ -583,9 +568,8 @@ class OverlayManager
 
         $this->addExtendable($circle);
     }
-
     /**
-     * @param Circle $circle
+     * @return void
      */
     public function removeCircle(Circle $circle)
     {
@@ -612,6 +596,7 @@ class OverlayManager
 
     /**
      * @param GroundOverlay[] $groundOverlays
+     * @return void
      */
     public function setGroundOverlays(array $groundOverlays)
     {
@@ -624,6 +609,7 @@ class OverlayManager
 
     /**
      * @param GroundOverlay[] $groundOverlays
+     * @return void
      */
     public function addGroundOverlays(array $groundOverlays)
     {
@@ -633,17 +619,14 @@ class OverlayManager
     }
 
     /**
-     * @param GroundOverlay $groundOverlay
-     *
      * @return bool
      */
     public function hasGroundOverlay(GroundOverlay $groundOverlay)
     {
         return in_array($groundOverlay, $this->groundOverlays, true);
     }
-
     /**
-     * @param GroundOverlay $groundOverlay
+     * @return void
      */
     public function addGroundOverlay(GroundOverlay $groundOverlay)
     {
@@ -653,9 +636,8 @@ class OverlayManager
 
         $this->addExtendable($groundOverlay);
     }
-
     /**
-     * @param GroundOverlay $groundOverlay
+     * @return void
      */
     public function removeGroundOverlay(GroundOverlay $groundOverlay)
     {
@@ -663,9 +645,8 @@ class OverlayManager
         $this->groundOverlays = empty($this->groundOverlays) ? [] : array_values($this->groundOverlays);
         $this->removeExtendable($groundOverlay);
     }
-
     /**
-     * @param ExtendableInterface $extendable
+     * @return void
      */
     private function addExtendable(ExtendableInterface $extendable)
     {
@@ -673,9 +654,8 @@ class OverlayManager
             $this->getMap()->getBound()->addExtendable($extendable);
         }
     }
-
     /**
-     * @param ExtendableInterface $extendable
+     * @return void
      */
     private function removeExtendable(ExtendableInterface $extendable)
     {

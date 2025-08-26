@@ -61,15 +61,6 @@ class CoordinateCollector extends AbstractCollector
      */
     private $heatmapLayerCollector;
 
-    /**
-     * @param BoundCollector        $boundCollector
-     * @param CircleCollector       $circleCollector
-     * @param InfoWindowCollector   $infoWindowCollector
-     * @param MarkerCollector       $markerCollector
-     * @param PolygonCollector      $polygonCollector
-     * @param PolylineCollector     $polylineCollector
-     * @param HeatmapLayerCollector $heatmapLayerCollector
-     */
     public function __construct(
         BoundCollector $boundCollector,
         CircleCollector $circleCollector,
@@ -95,9 +86,8 @@ class CoordinateCollector extends AbstractCollector
     {
         return $this->boundCollector;
     }
-
     /**
-     * @param BoundCollector $boundCollector
+     * @return void
      */
     public function setBoundCollector(BoundCollector $boundCollector)
     {
@@ -111,9 +101,8 @@ class CoordinateCollector extends AbstractCollector
     {
         return $this->circleCollector;
     }
-
     /**
-     * @param CircleCollector $circleCollector
+     * @return void
      */
     public function setCircleCollector(CircleCollector $circleCollector)
     {
@@ -127,9 +116,8 @@ class CoordinateCollector extends AbstractCollector
     {
         return $this->infoWindowCollector;
     }
-
     /**
-     * @param InfoWindowCollector $infoWindowCollector
+     * @return void
      */
     public function setInfoWindowCollector(InfoWindowCollector $infoWindowCollector)
     {
@@ -143,9 +131,8 @@ class CoordinateCollector extends AbstractCollector
     {
         return $this->markerCollector;
     }
-
     /**
-     * @param MarkerCollector $markerCollector
+     * @return void
      */
     public function setMarkerCollector(MarkerCollector $markerCollector)
     {
@@ -159,9 +146,8 @@ class CoordinateCollector extends AbstractCollector
     {
         return $this->polygonCollector;
     }
-
     /**
-     * @param PolygonCollector $polygonCollector
+     * @return void
      */
     public function setPolygonCollector(PolygonCollector $polygonCollector)
     {
@@ -175,9 +161,8 @@ class CoordinateCollector extends AbstractCollector
     {
         return $this->polylineCollector;
     }
-
     /**
-     * @param PolylineCollector $polylineCollector
+     * @return void
      */
     public function setPolylineCollector(PolylineCollector $polylineCollector)
     {
@@ -191,9 +176,8 @@ class CoordinateCollector extends AbstractCollector
     {
         return $this->heatmapLayerCollector;
     }
-
     /**
-     * @param HeatmapLayerCollector $heatmapLayerCollector
+     * @return void
      */
     public function setHeatmapLayerCollector(HeatmapLayerCollector $heatmapLayerCollector)
     {
@@ -201,7 +185,6 @@ class CoordinateCollector extends AbstractCollector
     }
 
     /**
-     * @param Map          $map
      * @param Coordinate[] $coordinates
      *
      * @return Coordinate[]

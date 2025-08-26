@@ -36,11 +36,6 @@ class EncodedPolylineSubscriber extends AbstractSubscriber
      */
     private $encodedPolylineRenderer;
 
-    /**
-     * @param Formatter                $formatter
-     * @param EncodedPolylineCollector $encodedPolylineCollector
-     * @param EncodedPolylineRenderer  $encodedPolylineRenderer
-     */
     public function __construct(
         Formatter $formatter,
         EncodedPolylineCollector $encodedPolylineCollector,
@@ -59,9 +54,8 @@ class EncodedPolylineSubscriber extends AbstractSubscriber
     {
         return $this->encodedPolylineCollector;
     }
-
     /**
-     * @param EncodedPolylineCollector $encodedPolylineCollector
+     * @return void
      */
     public function setEncodedPolylineCollector(EncodedPolylineCollector $encodedPolylineCollector)
     {
@@ -75,17 +69,15 @@ class EncodedPolylineSubscriber extends AbstractSubscriber
     {
         return $this->encodedPolylineRenderer;
     }
-
     /**
-     * @param EncodedPolylineRenderer $encodedPolylineRenderer
+     * @return void
      */
     public function setEncodedPolylineRenderer(EncodedPolylineRenderer $encodedPolylineRenderer)
     {
         $this->encodedPolylineRenderer = $encodedPolylineRenderer;
     }
-
     /**
-     * @param ApiEvent $event
+     * @return void
      */
     public function handleApi(ApiEvent $event)
     {
@@ -99,9 +91,8 @@ class EncodedPolylineSubscriber extends AbstractSubscriber
             }
         }
     }
-
     /**
-     * @param MapEvent $event
+     * @return void
      */
     public function handleMap(MapEvent $event)
     {
@@ -120,6 +111,7 @@ class EncodedPolylineSubscriber extends AbstractSubscriber
 
     /**
      * {@inheritdoc}
+     * @return array<string,string>
      */
     public static function getSubscribedEvents()
     {

@@ -16,7 +16,7 @@ use Ivory\GoogleMap\Helper\Renderer\AbstractJsonRenderer;
 use Ivory\GoogleMap\Helper\Renderer\Geometry\EncodingRenderer;
 use Ivory\GoogleMap\Map;
 use Ivory\GoogleMap\Overlay\EncodedPolyline;
-use Ivory\JsonBuilder\JsonBuilder;
+use Ivory\GoogleMap\Helper\Builder\JsonBuilder;
 
 /**
  * @author GeLo <geloen.eric@gmail.com>
@@ -28,11 +28,6 @@ class EncodedPolylineRenderer extends AbstractJsonRenderer
      */
     private $encodingRenderer;
 
-    /**
-     * @param Formatter        $formatter
-     * @param JsonBuilder      $jsonBuilder
-     * @param EncodingRenderer $encodingRenderer
-     */
     public function __construct(
         Formatter $formatter,
         JsonBuilder $jsonBuilder,
@@ -50,9 +45,8 @@ class EncodedPolylineRenderer extends AbstractJsonRenderer
     {
         return $this->encodingRenderer;
     }
-
     /**
-     * @param EncodingRenderer $encodingRenderer
+     * @return void
      */
     public function setEncodingRenderer(EncodingRenderer $encodingRenderer)
     {
@@ -60,9 +54,6 @@ class EncodedPolylineRenderer extends AbstractJsonRenderer
     }
 
     /**
-     * @param EncodedPolyline $encodedPolyline
-     * @param Map             $map
-     *
      * @return string
      */
     public function render(EncodedPolyline $encodedPolyline, Map $map)

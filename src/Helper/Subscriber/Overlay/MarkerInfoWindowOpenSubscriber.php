@@ -36,12 +36,6 @@ class MarkerInfoWindowOpenSubscriber extends AbstractMarkerSubscriber
      */
     private $eventRenderer;
 
-    /**
-     * @param Formatter              $formatter
-     * @param MarkerCollector        $markerCollector
-     * @param InfoWindowOpenRenderer $infoWindowOpenRenderer
-     * @param EventRenderer          $eventRenderer
-     */
     public function __construct(
         Formatter $formatter,
         MarkerCollector $markerCollector,
@@ -61,9 +55,8 @@ class MarkerInfoWindowOpenSubscriber extends AbstractMarkerSubscriber
     {
         return $this->infoWindowOpenRenderer;
     }
-
     /**
-     * @param InfoWindowOpenRenderer $infoWindowOpenRenderer
+     * @return void
      */
     public function setInfoWindowOpenRenderer(InfoWindowOpenRenderer $infoWindowOpenRenderer)
     {
@@ -77,17 +70,15 @@ class MarkerInfoWindowOpenSubscriber extends AbstractMarkerSubscriber
     {
         return $this->eventRenderer;
     }
-
     /**
-     * @param EventRenderer $eventRenderer
+     * @return void
      */
     public function setEventRenderer(EventRenderer $eventRenderer)
     {
         $this->eventRenderer = $eventRenderer;
     }
-
     /**
-     * @param MapEvent $event
+     * @return void
      */
     public function handleMap(MapEvent $event)
     {
@@ -103,11 +94,16 @@ class MarkerInfoWindowOpenSubscriber extends AbstractMarkerSubscriber
                     $rawEvent
                 ));
             }
+            if ($marker->hasInfoWindow() && $marker->getInfoWindow()->isOpen()) {
+                $event->addCode($formatter->renderCode($this->infoWindowOpenRenderer->render($marker->getInfoWindow(), $map, $marker)));
+                $marker->getInfoWindow()->setOpen(false);
+            }
         }
     }
 
     /**
      * {@inheritdoc}
+     * @return array<string,string>
      */
     public static function getSubscribedEvents()
     {
@@ -115,9 +111,6 @@ class MarkerInfoWindowOpenSubscriber extends AbstractMarkerSubscriber
     }
 
     /**
-     * @param Map    $map
-     * @param Marker $marker
-     *
      * @return Event
      */
     private function createEvent(Map $map, Marker $marker)

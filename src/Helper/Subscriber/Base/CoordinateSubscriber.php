@@ -33,11 +33,6 @@ class CoordinateSubscriber extends AbstractSubscriber
      */
     private $coordinateRenderer;
 
-    /**
-     * @param Formatter           $formatter
-     * @param CoordinateCollector $coordinateCollector
-     * @param CoordinateRenderer  $coordinateRenderer
-     */
     public function __construct(
         Formatter $formatter,
         CoordinateCollector $coordinateCollector,
@@ -56,9 +51,8 @@ class CoordinateSubscriber extends AbstractSubscriber
     {
         return $this->coordinateCollector;
     }
-
     /**
-     * @param CoordinateCollector $coordinateCollector
+     * @return void
      */
     public function setCoordinateCollector(CoordinateCollector $coordinateCollector)
     {
@@ -72,17 +66,15 @@ class CoordinateSubscriber extends AbstractSubscriber
     {
         return $this->coordinateRenderer;
     }
-
     /**
-     * @param CoordinateRenderer $coordinateRenderer
+     * @return void
      */
     public function setCoordinateRenderer(CoordinateRenderer $coordinateRenderer)
     {
         $this->coordinateRenderer = $coordinateRenderer;
     }
-
     /**
-     * @param MapEvent $event
+     * @return void
      */
     public function handleMap(MapEvent $event)
     {
@@ -101,6 +93,7 @@ class CoordinateSubscriber extends AbstractSubscriber
 
     /**
      * {@inheritdoc}
+     * @return array<string,string>
      */
     public static function getSubscribedEvents()
     {

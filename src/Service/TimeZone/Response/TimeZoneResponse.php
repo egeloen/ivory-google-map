@@ -53,7 +53,7 @@ class TimeZoneResponse
      */
     public function hasStatus()
     {
-        return $this->status !== null;
+        return null !== $this->status;
     }
 
     /**
@@ -66,6 +66,7 @@ class TimeZoneResponse
 
     /**
      * @param string|null $status
+     * @return void
      */
     public function setStatus($status)
     {
@@ -77,7 +78,7 @@ class TimeZoneResponse
      */
     public function hasRequest()
     {
-        return $this->request !== null;
+        return null !== $this->request;
     }
 
     /**
@@ -87,9 +88,8 @@ class TimeZoneResponse
     {
         return $this->request;
     }
-
     /**
-     * @param TimeZoneRequestInterface|null $request
+     * @return void
      */
     public function setRequest(TimeZoneRequestInterface $request = null)
     {
@@ -101,7 +101,7 @@ class TimeZoneResponse
      */
     public function hasDstOffset()
     {
-        return $this->dstOffset !== null;
+        return null !== $this->dstOffset;
     }
 
     /**
@@ -114,6 +114,7 @@ class TimeZoneResponse
 
     /**
      * @param int|null $dstOffset
+     * @return void
      */
     public function setDstOffset($dstOffset)
     {
@@ -125,7 +126,7 @@ class TimeZoneResponse
      */
     public function hasRawOffset()
     {
-        return $this->rawOffset !== null;
+        return null !== $this->rawOffset;
     }
 
     /**
@@ -138,6 +139,7 @@ class TimeZoneResponse
 
     /**
      * @param int|null $rawOffset
+     * @return void
      */
     public function setRawOffset($rawOffset)
     {
@@ -149,7 +151,7 @@ class TimeZoneResponse
      */
     public function hasTimeZoneId()
     {
-        return $this->timeZoneId !== null;
+        return null !== $this->timeZoneId;
     }
 
     /**
@@ -162,6 +164,7 @@ class TimeZoneResponse
 
     /**
      * @param string|null $timeZoneId
+     * @return void
      */
     public function setTimeZoneId($timeZoneId)
     {
@@ -173,7 +176,7 @@ class TimeZoneResponse
      */
     public function hasTimeZoneName()
     {
-        return $this->timeZoneName !== null;
+        return null !== $this->timeZoneName;
     }
 
     /**
@@ -186,6 +189,7 @@ class TimeZoneResponse
 
     /**
      * @param string|null $timeZoneName
+     * @return void
      */
     public function setTimeZoneName($timeZoneName)
     {

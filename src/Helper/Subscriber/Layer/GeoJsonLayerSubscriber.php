@@ -33,11 +33,6 @@ class GeoJsonLayerSubscriber extends AbstractSubscriber
      */
     private $geoJsonLayerRenderer;
 
-    /**
-     * @param Formatter             $formatter
-     * @param GeoJsonLayerCollector $geoJsonLayerCollector
-     * @param GeoJsonLayerRenderer  $geoJsonLayerRenderer
-     */
     public function __construct(
         Formatter $formatter,
         GeoJsonLayerCollector $geoJsonLayerCollector,
@@ -56,9 +51,8 @@ class GeoJsonLayerSubscriber extends AbstractSubscriber
     {
         return $this->geoJsonLayerCollector;
     }
-
     /**
-     * @param GeoJsonLayerCollector $geoJsonLayerCollector
+     * @return void
      */
     public function setGeoJsonLayerCollector(GeoJsonLayerCollector $geoJsonLayerCollector)
     {
@@ -72,17 +66,15 @@ class GeoJsonLayerSubscriber extends AbstractSubscriber
     {
         return $this->geoJsonLayerRenderer;
     }
-
     /**
-     * @param GeoJsonLayerRenderer $geoJsonLayerRenderer
+     * @return void
      */
     public function setGeoJsonLayerRenderer(GeoJsonLayerRenderer $geoJsonLayerRenderer)
     {
         $this->geoJsonLayerRenderer = $geoJsonLayerRenderer;
     }
-
     /**
-     * @param MapEvent $event
+     * @return void
      */
     public function handleMap(MapEvent $event)
     {
@@ -96,6 +88,7 @@ class GeoJsonLayerSubscriber extends AbstractSubscriber
 
     /**
      * {@inheritdoc}
+     * @return array<string,string>
      */
     public static function getSubscribedEvents()
     {

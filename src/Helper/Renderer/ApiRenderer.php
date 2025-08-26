@@ -14,6 +14,7 @@ namespace Ivory\GoogleMap\Helper\Renderer;
 use Ivory\GoogleMap\Helper\Formatter\Formatter;
 use Ivory\GoogleMap\Helper\Renderer\Utility\RequirementLoaderRenderer;
 use Ivory\GoogleMap\Helper\Renderer\Utility\SourceRenderer;
+use SplObjectStorage;
 
 /**
  * @author GeLo <geloen.eric@gmail.com>
@@ -40,13 +41,6 @@ class ApiRenderer extends AbstractRenderer
      */
     private $sourceRenderer;
 
-    /**
-     * @param Formatter                 $formatter
-     * @param ApiInitRenderer           $apiInitRenderer
-     * @param LoaderRenderer            $loaderRenderer
-     * @param RequirementLoaderRenderer $requirementLoaderRenderer
-     * @param SourceRenderer            $sourceRenderer
-     */
     public function __construct(
         Formatter $formatter,
         ApiInitRenderer $apiInitRenderer,
@@ -69,9 +63,8 @@ class ApiRenderer extends AbstractRenderer
     {
         return $this->apiInitRenderer;
     }
-
     /**
-     * @param ApiInitRenderer $apiInitRenderer
+     * @return void
      */
     public function setApiInitRenderer(ApiInitRenderer $apiInitRenderer)
     {
@@ -85,9 +78,8 @@ class ApiRenderer extends AbstractRenderer
     {
         return $this->loaderRenderer;
     }
-
     /**
-     * @param LoaderRenderer $loaderRenderer
+     * @return void
      */
     public function setLoaderRenderer(LoaderRenderer $loaderRenderer)
     {
@@ -101,9 +93,8 @@ class ApiRenderer extends AbstractRenderer
     {
         return $this->requirementLoaderRenderer;
     }
-
     /**
-     * @param RequirementLoaderRenderer $requirementLoaderRenderer
+     * @return void
      */
     public function setRequirementLoaderRenderer(RequirementLoaderRenderer $requirementLoaderRenderer)
     {
@@ -117,9 +108,8 @@ class ApiRenderer extends AbstractRenderer
     {
         return $this->sourceRenderer;
     }
-
     /**
-     * @param SourceRenderer $sourceRenderer
+     * @return void
      */
     public function setSourceRenderer(SourceRenderer $sourceRenderer)
     {
@@ -127,10 +117,8 @@ class ApiRenderer extends AbstractRenderer
     }
 
     /**
-     * @param \SplObjectStorage $callbacks
-     * @param \SplObjectStorage $requirements
-     * @param string[]          $sources
-     * @param string[]          $libraries
+     * @param string[] $sources
+     * @param string[] $libraries
      *
      * @return string
      */
@@ -161,7 +149,7 @@ class ApiRenderer extends AbstractRenderer
                 false
             ),
             $formatter->renderCall($initSourceCallback, [
-                $formatter->renderEscape($this->loaderRenderer->renderSource($loadCallback)),
+                $formatter->renderEscape($this->loaderRenderer->renderSource($initCallback, $libraries)),
             ], true),
         ], true, false);
     }

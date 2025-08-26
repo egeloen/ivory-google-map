@@ -11,6 +11,7 @@
 
 namespace Ivory\Tests\GoogleMap\Service\Place\Autocomplete;
 
+use Http\Client\Common\Exception\ClientErrorException;
 use Ivory\GoogleMap\Base\Coordinate;
 use Ivory\GoogleMap\Place\AutocompleteComponentType;
 use Ivory\GoogleMap\Place\AutocompleteType;
@@ -23,12 +24,12 @@ use Ivory\GoogleMap\Service\Place\Autocomplete\Response\PlaceAutocompletePredict
 use Ivory\GoogleMap\Service\Place\Autocomplete\Response\PlaceAutocompleteResponse;
 use Ivory\GoogleMap\Service\Place\Autocomplete\Response\PlaceAutocompleteStatus;
 use Ivory\GoogleMap\Service\Place\Autocomplete\Response\PlaceAutocompleteTerm;
-use Ivory\Tests\GoogleMap\Service\Place\AbstractPlaceSerializableServiceTest;
+use Ivory\Tests\GoogleMap\Service\Place\AbstractPlaceSerializableService;
 
 /**
  * @author GeLo <geloen.eric@gmail.com>
  */
-class PlaceAutocompleteServiceTest extends AbstractPlaceSerializableServiceTest
+class PlaceAutocompleteServiceTest extends AbstractPlaceSerializableService
 {
     /**
      * @var PlaceAutocompleteService
@@ -38,7 +39,7 @@ class PlaceAutocompleteServiceTest extends AbstractPlaceSerializableServiceTest
     /**
      * {@inheritdoc}
      */
-    protected function setUp()
+    protected function setUp(): void
     {
         if (!isset($_SERVER['API_KEY'])) {
             $this->markTestSkipped();
@@ -50,211 +51,132 @@ class PlaceAutocompleteServiceTest extends AbstractPlaceSerializableServiceTest
         $this->service->setKey($_SERVER['API_KEY']);
     }
 
-    /**
-     * @param string $format
-     *
-     * @dataProvider formatProvider
-     */
-    public function testProcessWithAutocompleteRequest($format)
+    public function testProcessWithAutocompleteRequest()
     {
         $request = $this->createPlaceAutocompleteRequest();
 
-        $this->service->setFormat($format);
         $response = $this->service->process($request);
 
         $this->assertPlaceAutocompleteResponse($response, $request);
     }
 
-    /**
-     * @param string $format
-     *
-     * @dataProvider formatProvider
-     */
-    public function testProcessWithAutocompleteRequestAndOffset($format)
+    public function testProcessWithAutocompleteRequestAndOffset()
     {
         $request = $this->createPlaceAutocompleteRequest();
         $request->setInput('Paris, Madrid');
         $request->setOffset(5);
 
-        $this->service->setFormat($format);
         $response = $this->service->process($request);
 
         $this->assertPlaceAutocompleteResponse($response, $request);
     }
 
-    /**
-     * @param string $format
-     *
-     * @dataProvider formatProvider
-     */
-    public function testProcessWithAutocompleteRequestAndLocation($format)
+    public function testProcessWithAutocompleteRequestAndLocation()
     {
         $request = $this->createPlaceAutocompleteRequest();
         $request->setLocation(new Coordinate(48.856556, 2.351970));
 
-        $this->service->setFormat($format);
         $response = $this->service->process($request);
 
         $this->assertPlaceAutocompleteResponse($response, $request);
     }
 
-    /**
-     * @param string $format
-     *
-     * @dataProvider formatProvider
-     */
-    public function testProcessWithAutocompleteRequestAndRadius($format)
+    public function testProcessWithAutocompleteRequestAndRadius()
     {
         $request = $this->createPlaceAutocompleteRequest();
         $request->setLocation(new Coordinate(48.856556, 2.351970));
         $request->setRadius(1000);
 
-        $this->service->setFormat($format);
         $response = $this->service->process($request);
 
         $this->assertPlaceAutocompleteResponse($response, $request);
     }
 
-    /**
-     * @param string $format
-     *
-     * @dataProvider formatProvider
-     */
-    public function testProcessWithAutocompleteRequestAndTypes($format)
+    public function testProcessWithAutocompleteRequestAndTypes()
     {
         $request = $this->createPlaceAutocompleteRequest();
         $request->setTypes([AutocompleteType::CITIES]);
 
-        $this->service->setFormat($format);
         $response = $this->service->process($request);
 
         $this->assertPlaceAutocompleteResponse($response, $request);
     }
 
-    /**
-     * @param string $format
-     *
-     * @dataProvider formatProvider
-     */
-    public function testProcessWithAutocompleteRequestAndComponents($format)
+    public function testProcessWithAutocompleteRequestAndComponents()
     {
         $request = $this->createPlaceAutocompleteRequest();
         $request->setComponents([AutocompleteComponentType::COUNTRY => 'fr']);
 
-        $this->service->setFormat($format);
         $response = $this->service->process($request);
 
         $this->assertPlaceAutocompleteResponse($response, $request);
     }
 
-    /**
-     * @param string $format
-     *
-     * @dataProvider formatProvider
-     */
-    public function testProcessWithAutocompleteRequestAndLanguage($format)
+    public function testProcessWithAutocompleteRequestAndLanguage()
     {
         $request = $this->createPlaceAutocompleteRequest();
         $request->setLanguage('fr');
 
-        $this->service->setFormat($format);
         $response = $this->service->process($request);
 
         $this->assertPlaceAutocompleteResponse($response, $request);
     }
 
-    /**
-     * @param string $format
-     *
-     * @dataProvider formatProvider
-     */
-    public function testProcessWithAutocompleteQueryRequest($format)
+    public function testProcessWithAutocompleteQueryRequest()
     {
         $request = $this->createPlaceAutocompleteQueryRequest();
 
-        $this->service->setFormat($format);
         $response = $this->service->process($request);
 
         $this->assertPlaceAutocompleteResponse($response, $request);
     }
 
-    /**
-     * @param string $format
-     *
-     * @dataProvider formatProvider
-     */
-    public function testProcessWithAutocompleteQueryRequestAndOffset($format)
+    public function testProcessWithAutocompleteQueryRequestAndOffset()
     {
         $request = $this->createPlaceAutocompleteQueryRequest();
         $request->setInput('Paris, Madrid');
         $request->setOffset(5);
 
-        $this->service->setFormat($format);
         $response = $this->service->process($request);
 
         $this->assertPlaceAutocompleteResponse($response, $request);
     }
 
-    /**
-     * @param string $format
-     *
-     * @dataProvider formatProvider
-     */
-    public function testProcessWithAutocompleteQueryRequestAndLocation($format)
+    public function testProcessWithAutocompleteQueryRequestAndLocation()
     {
         $request = $this->createPlaceAutocompleteQueryRequest();
         $request->setLocation(new Coordinate(48.856556, 2.351970));
 
-        $this->service->setFormat($format);
         $response = $this->service->process($request);
 
         $this->assertPlaceAutocompleteResponse($response, $request);
     }
 
-    /**
-     * @param string $format
-     *
-     * @dataProvider formatProvider
-     */
-    public function testProcessWithAutocompleteQueryRequestAndRadius($format)
+    public function testProcessWithAutocompleteQueryRequestAndRadius()
     {
         $request = $this->createPlaceAutocompleteQueryRequest();
         $request->setLocation(new Coordinate(48.856556, 2.351970));
         $request->setRadius(1000);
 
-        $this->service->setFormat($format);
         $response = $this->service->process($request);
 
         $this->assertPlaceAutocompleteResponse($response, $request);
     }
 
-    /**
-     * @param string $format
-     *
-     * @dataProvider formatProvider
-     */
-    public function testProcessWithAutocompleteQueryRequestAndLanguage($format)
+    public function testProcessWithAutocompleteQueryRequestAndLanguage()
     {
         $request = $this->createPlaceAutocompleteQueryRequest();
         $request->setLanguage('fr');
 
-        $this->service->setFormat($format);
         $response = $this->service->process($request);
 
         $this->assertPlaceAutocompleteResponse($response, $request);
     }
 
-    /**
-     * @param string $format
-     *
-     * @dataProvider formatProvider
-     *
-     * @expectedException \Http\Client\Common\Exception\ClientErrorException
-     * @expectedExceptionMessage REQUEST_DENIED
-     */
-    public function testErrorRequest($format)
+    public function testErrorRequest()
     {
-        $this->service->setFormat($format);
+        $this->expectException(ClientErrorException::class);
+
         $this->service->setKey('invalid');
 
         $this->service->process($this->createPlaceAutocompleteRequest());

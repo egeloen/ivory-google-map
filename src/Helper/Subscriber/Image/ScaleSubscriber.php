@@ -21,7 +21,7 @@ use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 class ScaleSubscriber implements EventSubscriberInterface
 {
     /**
-     * @param StaticMapEvent $event
+     * @return void
      */
     public function handleMap(StaticMapEvent $event)
     {
@@ -34,6 +34,7 @@ class ScaleSubscriber implements EventSubscriberInterface
 
     /**
      * {@inheritdoc}
+     * @return array<string,string>
      */
     public static function getSubscribedEvents()
     {

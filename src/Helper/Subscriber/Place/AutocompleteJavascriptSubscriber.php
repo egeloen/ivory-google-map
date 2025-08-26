@@ -21,8 +21,8 @@ use Ivory\GoogleMap\Helper\Renderer\Place\AutocompleteRenderer;
 use Ivory\GoogleMap\Helper\Renderer\Utility\CallbackRenderer;
 use Ivory\GoogleMap\Helper\Subscriber\AbstractDelegateSubscriber;
 use Ivory\GoogleMap\Place\Autocomplete;
-use Symfony\Component\EventDispatcher\Event;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
+use Symfony\Contracts\EventDispatcher\Event;
 
 /**
  * @author GeLo <geloen.eric@gmail.com>
@@ -44,12 +44,6 @@ class AutocompleteJavascriptSubscriber extends AbstractDelegateSubscriber
      */
     private $javascriptTagRenderer;
 
-    /**
-     * @param Formatter             $formatter
-     * @param AutocompleteRenderer  $autocompleteRenderer
-     * @param CallbackRenderer      $callbackRenderer
-     * @param JavascriptTagRenderer $javascriptTagRenderer
-     */
     public function __construct(
         Formatter $formatter,
         AutocompleteRenderer $autocompleteRenderer,
@@ -70,9 +64,8 @@ class AutocompleteJavascriptSubscriber extends AbstractDelegateSubscriber
     {
         return $this->autocompleteRenderer;
     }
-
     /**
-     * @param AutocompleteRenderer $autocompleteRenderer
+     * @return void
      */
     public function setAutocompleteRenderer(AutocompleteRenderer $autocompleteRenderer)
     {
@@ -86,9 +79,8 @@ class AutocompleteJavascriptSubscriber extends AbstractDelegateSubscriber
     {
         return $this->callbackRenderer;
     }
-
     /**
-     * @param CallbackRenderer $callbackRenderer
+     * @return void
      */
     public function setCallbackRenderer(CallbackRenderer $callbackRenderer)
     {
@@ -102,9 +94,8 @@ class AutocompleteJavascriptSubscriber extends AbstractDelegateSubscriber
     {
         return $this->javascriptTagRenderer;
     }
-
     /**
-     * @param JavascriptTagRenderer $javascriptTagRenderer
+     * @return void
      */
     public function setJavascriptTagRenderer(JavascriptTagRenderer $javascriptTagRenderer)
     {
@@ -140,9 +131,8 @@ class AutocompleteJavascriptSubscriber extends AbstractDelegateSubscriber
             ],
         ];
     }
-
     /**
-     * @param ApiEvent $event
+     * @return void
      */
     private function handleApi(ApiEvent $event)
     {
@@ -152,9 +142,8 @@ class AutocompleteJavascriptSubscriber extends AbstractDelegateSubscriber
             $event->addRequirement($autocomplete, $this->autocompleteRenderer->renderRequirement());
         }
     }
-
     /**
-     * @param PlaceAutocompleteEvent $event
+     * @return void
      */
     private function handleAutocomplete(PlaceAutocompleteEvent $event)
     {
@@ -168,8 +157,6 @@ class AutocompleteJavascriptSubscriber extends AbstractDelegateSubscriber
     }
 
     /**
-     * @param Autocomplete $autocomplete
-     *
      * @return string
      */
     private function renderCallback(Autocomplete $autocomplete)

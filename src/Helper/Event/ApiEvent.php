@@ -11,6 +11,9 @@
 
 namespace Ivory\GoogleMap\Helper\Event;
 
+use SplObjectStorage;
+
+
 /**
  * @author GeLo <geloen.eric@gmail.com>
  */
@@ -70,7 +73,7 @@ class ApiEvent extends AbstractEvent
      */
     public function getObjects($class = null)
     {
-        if ($class === null) {
+        if (null === $class) {
             return $this->objects;
         }
 
@@ -103,6 +106,7 @@ class ApiEvent extends AbstractEvent
 
     /**
      * @param string[] $sources
+     * @return void
      */
     public function setSources(array $sources)
     {
@@ -112,6 +116,7 @@ class ApiEvent extends AbstractEvent
 
     /**
      * @param string[] $sources
+     * @return void
      */
     public function addSources(array $sources)
     {
@@ -132,6 +137,7 @@ class ApiEvent extends AbstractEvent
 
     /**
      * @param string $source
+     * @return void
      */
     public function addSource($source)
     {
@@ -142,6 +148,7 @@ class ApiEvent extends AbstractEvent
 
     /**
      * @param string $source
+     * @return void
      */
     public function removeSource($source)
     {
@@ -167,6 +174,7 @@ class ApiEvent extends AbstractEvent
 
     /**
      * @param string[] $libraries
+     * @return void
      */
     public function setLibraries(array $libraries)
     {
@@ -176,6 +184,7 @@ class ApiEvent extends AbstractEvent
 
     /**
      * @param string[] $libraries
+     * @return void
      */
     public function addLibraries(array $libraries)
     {
@@ -196,6 +205,7 @@ class ApiEvent extends AbstractEvent
 
     /**
      * @param string $library
+     * @return void
      */
     public function addLibrary($library)
     {
@@ -206,6 +216,7 @@ class ApiEvent extends AbstractEvent
 
     /**
      * @param string $library
+     * @return void
      */
     public function removeLibrary($library)
     {
@@ -238,7 +249,7 @@ class ApiEvent extends AbstractEvent
     public function hasCallback($callback, $object = null)
     {
         foreach ($this->callbacks as $rawObject) {
-            if ($this->callbacks[$rawObject] === $callback && ($object === null || $object === $rawObject)) {
+            if ($this->callbacks[$rawObject] === $callback && (null === $object || $object === $rawObject)) {
                 return true;
             }
         }
@@ -254,7 +265,7 @@ class ApiEvent extends AbstractEvent
      */
     public function hasCallbackObject($object, $callback = null)
     {
-        return isset($this->callbacks[$object]) && ($callback === null || $this->callbacks[$object] === $callback);
+        return isset($this->callbacks[$object]) && (null === $callback || $this->callbacks[$object] === $callback);
     }
 
     /**
@@ -284,6 +295,7 @@ class ApiEvent extends AbstractEvent
     /**
      * @param object $object
      * @param string $callback
+     * @return void
      */
     public function addCallback($object, $callback)
     {
@@ -294,6 +306,7 @@ class ApiEvent extends AbstractEvent
 
     /**
      * @param object $object
+     * @return void
      */
     public function removeCallbackObject($object)
     {
@@ -302,6 +315,7 @@ class ApiEvent extends AbstractEvent
 
     /**
      * @param string $callback
+     * @return void
      */
     public function removeCallback($callback)
     {
@@ -317,7 +331,7 @@ class ApiEvent extends AbstractEvent
      */
     public function hasRequirements($object = null)
     {
-        if ($object === null) {
+        if (null === $object) {
             return count($this->requirements) > 0;
         }
 
@@ -347,6 +361,7 @@ class ApiEvent extends AbstractEvent
     /**
      * @param object   $object
      * @param string[] $requirements
+     * @return void
      */
     public function setRequirements($object, array $requirements)
     {
@@ -357,6 +372,7 @@ class ApiEvent extends AbstractEvent
     /**
      * @param object   $object
      * @param string[] $requirements
+     * @return void
      */
     public function addRequirements($object, array $requirements)
     {
@@ -374,12 +390,13 @@ class ApiEvent extends AbstractEvent
     public function hasRequirement($object, $requirement = null)
     {
         return isset($this->requirements[$object])
-            && ($requirement === null || in_array($requirement, $this->requirements[$object], true));
+            && (null === $requirement || in_array($requirement, $this->requirements[$object], true));
     }
 
     /**
      * @param object $object
      * @param string $requirement
+     * @return void
      */
     public function addRequirement($object, $requirement)
     {
@@ -398,10 +415,11 @@ class ApiEvent extends AbstractEvent
     /**
      * @param object      $object
      * @param string|null $requirement
+     * @return void
      */
     public function removeRequirement($object, $requirement = null)
     {
-        if ($requirement === null) {
+        if (null === $requirement) {
             unset($this->requirements[$object]);
 
             return;

@@ -16,8 +16,8 @@ use Ivory\GoogleMap\Helper\Event\ApiEvents;
 use Ivory\GoogleMap\Helper\Formatter\Formatter;
 use Ivory\GoogleMap\Helper\Renderer\ApiRenderer;
 use Ivory\GoogleMap\Helper\Renderer\Html\JavascriptTagRenderer;
-use Symfony\Component\EventDispatcher\Event;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
+use Symfony\Contracts\EventDispatcher\Event;
 
 /**
  * @author GeLo <geloen.eric@gmail.com>
@@ -34,11 +34,6 @@ class ApiJavascriptSubscriber extends AbstractDelegateSubscriber
      */
     private $javascriptTagRenderer;
 
-    /**
-     * @param Formatter             $formatter
-     * @param ApiRenderer           $apiRenderer
-     * @param JavascriptTagRenderer $javascriptTagRenderer
-     */
     public function __construct(
         Formatter $formatter,
         ApiRenderer $apiRenderer,
@@ -57,9 +52,8 @@ class ApiJavascriptSubscriber extends AbstractDelegateSubscriber
     {
         return $this->apiRenderer;
     }
-
     /**
-     * @param ApiRenderer $apiRenderer
+     * @return void
      */
     public function setApiRenderer(ApiRenderer $apiRenderer)
     {
@@ -73,9 +67,8 @@ class ApiJavascriptSubscriber extends AbstractDelegateSubscriber
     {
         return $this->javascriptTagRenderer;
     }
-
     /**
-     * @param JavascriptTagRenderer $javascriptTagRenderer
+     * @return void
      */
     public function setJavascriptTagRenderer(JavascriptTagRenderer $javascriptTagRenderer)
     {
@@ -106,9 +99,8 @@ class ApiJavascriptSubscriber extends AbstractDelegateSubscriber
             ],
         ];
     }
-
     /**
-     * @param ApiEvent $event
+     * @return void
      */
     private function handleApi(ApiEvent $event)
     {

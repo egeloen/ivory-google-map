@@ -16,12 +16,13 @@ use Ivory\GoogleMap\Helper\Renderer\AbstractJsonRenderer;
 use Ivory\GoogleMap\Helper\Renderer\Layer\KmlLayerRenderer;
 use Ivory\GoogleMap\Layer\KmlLayer;
 use Ivory\GoogleMap\Map;
-use Ivory\JsonBuilder\JsonBuilder;
+use Ivory\GoogleMap\Helper\Builder\JsonBuilder;
+use PHPUnit\Framework\TestCase;
 
 /**
  * @author GeLo <geloen.eric@gmail.com>
  */
-class KmlLayerRendererTest extends \PHPUnit_Framework_TestCase
+class KmlLayerRendererTest extends TestCase
 {
     /**
      * @var KmlLayerRenderer
@@ -31,7 +32,7 @@ class KmlLayerRendererTest extends \PHPUnit_Framework_TestCase
     /**
      * {@inheritdoc}
      */
-    protected function setUp()
+    protected function setUp(): void
     {
         $this->kmlLayerRenderer = new KmlLayerRenderer(new Formatter(), new JsonBuilder());
     }

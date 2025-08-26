@@ -14,7 +14,7 @@ namespace Ivory\GoogleMap\Helper\Renderer\Control;
 use Ivory\GoogleMap\Control\ZoomControl;
 use Ivory\GoogleMap\Helper\Formatter\Formatter;
 use Ivory\GoogleMap\Helper\Renderer\AbstractJsonRenderer;
-use Ivory\JsonBuilder\JsonBuilder;
+use Ivory\GoogleMap\Helper\Builder\JsonBuilder;
 
 /**
  * @author GeLo <geloen.eric@gmail.com>
@@ -31,12 +31,6 @@ class ZoomControlRenderer extends AbstractJsonRenderer implements ControlRendere
      */
     private $zoomControlStyleRenderer;
 
-    /**
-     * @param Formatter                $formatter
-     * @param JsonBuilder              $jsonBuilder
-     * @param ControlPositionRenderer  $controlPositionRenderer
-     * @param ZoomControlStyleRenderer $zoomControlStyleRenderer
-     */
     public function __construct(
         Formatter $formatter,
         JsonBuilder $jsonBuilder,
@@ -56,9 +50,8 @@ class ZoomControlRenderer extends AbstractJsonRenderer implements ControlRendere
     {
         return $this->controlPositionRenderer;
     }
-
     /**
-     * @param ControlPositionRenderer $controlPositionRenderer
+     * @return void
      */
     public function setControlPositionRenderer(ControlPositionRenderer $controlPositionRenderer)
     {
@@ -72,9 +65,8 @@ class ZoomControlRenderer extends AbstractJsonRenderer implements ControlRendere
     {
         return $this->zoomControlStyleRenderer;
     }
-
     /**
-     * @param ZoomControlStyleRenderer $zoomControlStyleRenderer
+     * @return void
      */
     public function setZoomControlStyleRenderer(ZoomControlStyleRenderer $zoomControlStyleRenderer)
     {
@@ -87,11 +79,7 @@ class ZoomControlRenderer extends AbstractJsonRenderer implements ControlRendere
     public function render($control)
     {
         if (!$control instanceof ZoomControl) {
-            throw new \InvalidArgumentException(sprintf(
-                'Expected a "%s", got "%s".',
-                ZoomControl::class,
-                is_object($control) ? get_class($control) : gettype($control)
-            ));
+            throw new \InvalidArgumentException(sprintf('Expected a "%s", got "%s".', ZoomControl::class, is_object($control) ? get_class($control) : gettype($control)));
         }
 
         return $this->getJsonBuilder()

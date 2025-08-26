@@ -49,6 +49,7 @@ class PositionalElevationRequest implements ElevationRequestInterface
 
     /**
      * @param LocationInterface[] $locations
+     * @return void
      */
     public function setLocations(array $locations)
     {
@@ -58,6 +59,7 @@ class PositionalElevationRequest implements ElevationRequestInterface
 
     /**
      * @param LocationInterface[] $locations
+     * @return void
      */
     public function addLocations(array $locations)
     {
@@ -67,17 +69,14 @@ class PositionalElevationRequest implements ElevationRequestInterface
     }
 
     /**
-     * @param LocationInterface $location
-     *
      * @return bool
      */
     public function hasLocation(LocationInterface $location)
     {
         return in_array($location, $this->locations, true);
     }
-
     /**
-     * @param LocationInterface $location
+     * @return void
      */
     public function addLocation(LocationInterface $location)
     {
@@ -85,9 +84,8 @@ class PositionalElevationRequest implements ElevationRequestInterface
             $this->locations[] = $location;
         }
     }
-
     /**
-     * @param LocationInterface $location
+     * @return void
      */
     public function removeLocation(LocationInterface $location)
     {

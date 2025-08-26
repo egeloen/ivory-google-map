@@ -44,7 +44,7 @@ class LayerManager
      */
     public function hasMap()
     {
-        return $this->map !== null;
+        return null !== $this->map;
     }
 
     /**
@@ -54,9 +54,8 @@ class LayerManager
     {
         return $this->map;
     }
-
     /**
-     * @param Map $map
+     * @return void
      */
     public function setMap(Map $map)
     {
@@ -85,6 +84,7 @@ class LayerManager
 
     /**
      * @param GeoJsonLayer[] $geoJsonLayers
+     * @return void
      */
     public function setGeoJsonLayers(array $geoJsonLayers)
     {
@@ -94,6 +94,7 @@ class LayerManager
 
     /**
      * @param GeoJsonLayer[] $geoJsonLayers
+     * @return void
      */
     public function addGeoJsonLayers(array $geoJsonLayers)
     {
@@ -103,17 +104,14 @@ class LayerManager
     }
 
     /**
-     * @param GeoJsonLayer $geoJsonLayer
-     *
      * @return bool
      */
     public function hasGeoJsonLayer(GeoJsonLayer $geoJsonLayer)
     {
         return in_array($geoJsonLayer, $this->geoJsonLayers, true);
     }
-
     /**
-     * @param GeoJsonLayer $geoJsonLayer
+     * @return void
      */
     public function addGeoJsonLayer(GeoJsonLayer $geoJsonLayer)
     {
@@ -121,9 +119,8 @@ class LayerManager
             $this->geoJsonLayers[] = $geoJsonLayer;
         }
     }
-
     /**
-     * @param GeoJsonLayer $geoJsonLayer
+     * @return void
      */
     public function removeGeoJsonLayer(GeoJsonLayer $geoJsonLayer)
     {
@@ -149,6 +146,7 @@ class LayerManager
 
     /**
      * @param HeatmapLayer[] $heatmapLayers
+     * @return void
      */
     public function setHeatmapLayers(array $heatmapLayers)
     {
@@ -161,6 +159,7 @@ class LayerManager
 
     /**
      * @param HeatmapLayer[] $heatmapLayers
+     * @return void
      */
     public function addHeatmapLayers(array $heatmapLayers)
     {
@@ -170,17 +169,14 @@ class LayerManager
     }
 
     /**
-     * @param HeatmapLayer $heatmapLayer
-     *
      * @return bool
      */
     public function hasHeatmapLayer(HeatmapLayer $heatmapLayer)
     {
         return in_array($heatmapLayer, $this->heatmapLayers, true);
     }
-
     /**
-     * @param HeatmapLayer $heatmapLayer
+     * @return void
      */
     public function addHeatmapLayer(HeatmapLayer $heatmapLayer)
     {
@@ -190,9 +186,8 @@ class LayerManager
 
         $this->addExtendable($heatmapLayer);
     }
-
     /**
-     * @param HeatmapLayer $heatmapLayer
+     * @return void
      */
     public function removeHeatmapLayer(HeatmapLayer $heatmapLayer)
     {
@@ -219,6 +214,7 @@ class LayerManager
 
     /**
      * @param KmlLayer[] $kmlLayers
+     * @return void
      */
     public function setKmlLayers(array $kmlLayers)
     {
@@ -231,6 +227,7 @@ class LayerManager
 
     /**
      * @param KmlLayer[] $kmlLayers
+     * @return void
      */
     public function addKmlLayers(array $kmlLayers)
     {
@@ -240,17 +237,14 @@ class LayerManager
     }
 
     /**
-     * @param KmlLayer $kmlLayer
-     *
      * @return bool
      */
     public function hasKmlLayer(KmlLayer $kmlLayer)
     {
         return in_array($kmlLayer, $this->kmlLayers, true);
     }
-
     /**
-     * @param KmlLayer $kmlLayer
+     * @return void
      */
     public function addKmlLayer(KmlLayer $kmlLayer)
     {
@@ -260,9 +254,8 @@ class LayerManager
 
         $this->addExtendable($kmlLayer);
     }
-
     /**
-     * @param KmlLayer $kmlLayer
+     * @return void
      */
     public function removeKmlLayer(KmlLayer $kmlLayer)
     {
@@ -270,9 +263,8 @@ class LayerManager
         $this->kmlLayers = empty($this->kmlLayers) ? [] : array_values($this->kmlLayers);
         $this->removeExtendable($kmlLayer);
     }
-
     /**
-     * @param ExtendableInterface $extendable
+     * @return void
      */
     private function addExtendable(ExtendableInterface $extendable)
     {
@@ -280,9 +272,8 @@ class LayerManager
             $this->getMap()->getBound()->addExtendable($extendable);
         }
     }
-
     /**
-     * @param ExtendableInterface $extendable
+     * @return void
      */
     private function removeExtendable(ExtendableInterface $extendable)
     {

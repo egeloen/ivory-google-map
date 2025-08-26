@@ -31,7 +31,7 @@ class AspectRating
      */
     public function hasType()
     {
-        return $this->type !== null;
+        return null !== $this->type;
     }
 
     /**
@@ -44,6 +44,7 @@ class AspectRating
 
     /**
      * @param string|null $type
+     * @return void
      */
     public function setType($type)
     {
@@ -55,7 +56,7 @@ class AspectRating
      */
     public function hasRating()
     {
-        return $this->rating !== null;
+        return null !== $this->rating;
     }
 
     /**
@@ -68,6 +69,7 @@ class AspectRating
 
     /**
      * @param float|null $rating
+     * @return void
      */
     public function setRating($rating)
     {

@@ -20,8 +20,6 @@ use Ivory\GoogleMap\Overlay\Icon;
 class IconRenderer extends AbstractJsonRenderer
 {
     /**
-     * @param Icon $icon
-     *
      * @return string
      */
     public function render(Icon $icon)
@@ -43,6 +41,10 @@ class IconRenderer extends AbstractJsonRenderer
 
         if ($icon->hasSize()) {
             $jsonBuilder->setValue('[size]', $icon->getScaledSize()->getVariable(), false);
+        }
+
+        if ($icon->hasLabelOrigin()) {
+            $jsonBuilder->setValue('[labelOrigin]', $icon->getLabelOrigin()->getVariable(), false);
         }
 
         return $this->getFormatter()->renderObjectAssignment($icon, $jsonBuilder->build());

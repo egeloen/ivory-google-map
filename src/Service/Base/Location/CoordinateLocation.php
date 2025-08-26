@@ -23,9 +23,6 @@ class CoordinateLocation implements LocationInterface
      */
     private $coordinate;
 
-    /**
-     * @param Coordinate $coordinate
-     */
     public function __construct(Coordinate $coordinate)
     {
         $this->setCoordinate($coordinate);
@@ -38,9 +35,8 @@ class CoordinateLocation implements LocationInterface
     {
         return $this->coordinate;
     }
-
     /**
-     * @param Coordinate $coordinate
+     * @return void
      */
     public function setCoordinate(Coordinate $coordinate)
     {

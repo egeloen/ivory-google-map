@@ -34,10 +34,6 @@ class PlaceSearchResponseIterator implements \Iterator
      */
     private $position = 0;
 
-    /**
-     * @param PlaceSearchService  $service
-     * @param PlaceSearchResponse $response
-     */
     public function __construct(PlaceSearchService $service, PlaceSearchResponse $response)
     {
         $this->service = $service;
@@ -47,17 +43,19 @@ class PlaceSearchResponseIterator implements \Iterator
     /**
      * {@inheritdoc}
      */
-    public function current()
+    public function current(): mixed
     {
         if ($this->valid()) {
             return $this->responses[$this->position];
         }
+
+        return null;
     }
 
-    /**
+    /**s
      * {@inheritdoc}
      */
-    public function next()
+    public function next(): void
     {
         if (!$this->valid()) {
             return;
@@ -82,7 +80,7 @@ class PlaceSearchResponseIterator implements \Iterator
     /**
      * {@inheritdoc}
      */
-    public function key()
+    public function key(): mixed
     {
         return $this->position;
     }
@@ -90,7 +88,7 @@ class PlaceSearchResponseIterator implements \Iterator
     /**
      * {@inheritdoc}
      */
-    public function valid()
+    public function valid(): bool
     {
         return $this->position < count($this->responses);
     }
@@ -98,7 +96,7 @@ class PlaceSearchResponseIterator implements \Iterator
     /**
      * {@inheritdoc}
      */
-    public function rewind()
+    public function rewind(): void
     {
         $this->position = 0;
     }

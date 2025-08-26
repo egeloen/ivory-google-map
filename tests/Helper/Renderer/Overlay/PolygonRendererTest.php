@@ -17,12 +17,13 @@ use Ivory\GoogleMap\Helper\Renderer\AbstractJsonRenderer;
 use Ivory\GoogleMap\Helper\Renderer\Overlay\PolygonRenderer;
 use Ivory\GoogleMap\Map;
 use Ivory\GoogleMap\Overlay\Polygon;
-use Ivory\JsonBuilder\JsonBuilder;
+use Ivory\GoogleMap\Helper\Builder\JsonBuilder;
+use PHPUnit\Framework\TestCase;
 
 /**
  * @author GeLo <geloen.eric@gmail.com>
  */
-class PolygonRendererTest extends \PHPUnit_Framework_TestCase
+class PolygonRendererTest extends TestCase
 {
     /**
      * @var PolygonRenderer
@@ -32,7 +33,7 @@ class PolygonRendererTest extends \PHPUnit_Framework_TestCase
     /**
      * {@inheritdoc}
      */
-    protected function setUp()
+    protected function setUp(): void
     {
         $this->polygonRenderer = new PolygonRenderer(new Formatter(), new JsonBuilder());
     }

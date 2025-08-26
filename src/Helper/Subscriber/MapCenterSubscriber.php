@@ -26,10 +26,6 @@ class MapCenterSubscriber extends AbstractSubscriber
      */
     private $mapCenterRenderer;
 
-    /**
-     * @param Formatter         $formatter
-     * @param MapCenterRenderer $mapCenterRenderer
-     */
     public function __construct(Formatter $formatter, MapCenterRenderer $mapCenterRenderer)
     {
         parent::__construct($formatter);
@@ -44,17 +40,15 @@ class MapCenterSubscriber extends AbstractSubscriber
     {
         return $this->mapCenterRenderer;
     }
-
     /**
-     * @param MapCenterRenderer $mapCenterRenderer
+     * @return void
      */
     public function setMapCenterRenderer(MapCenterRenderer $mapCenterRenderer)
     {
         $this->mapCenterRenderer = $mapCenterRenderer;
     }
-
     /**
-     * @param MapEvent $event
+     * @return void
      */
     public function handleMap(MapEvent $event)
     {
@@ -67,6 +61,7 @@ class MapCenterSubscriber extends AbstractSubscriber
 
     /**
      * {@inheritdoc}
+     * @return array<string,string>
      */
     public static function getSubscribedEvents()
     {

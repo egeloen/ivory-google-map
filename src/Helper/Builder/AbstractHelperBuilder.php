@@ -20,17 +20,18 @@ use Symfony\Component\EventDispatcher\EventSubscriberInterface;
  */
 abstract class AbstractHelperBuilder
 {
-    /**
-     * @var EventSubscriberInterface[]
-     */
+    /** @var EventSubscriberInterface[] */
     private $subscribers = [];
 
+    /** @var string|null */
+    protected $key;
+
     /**
-     * @return static
+     * @param string|null $key
      */
-    public static function create()
+    public static function create($key = null): AbstractHelperBuilder
     {
-        return new static();
+        return (new static())->setKey($key);
     }
 
     /**
@@ -77,8 +78,6 @@ abstract class AbstractHelperBuilder
     }
 
     /**
-     * @param EventSubscriberInterface $subscriber
-     *
      * @return bool
      */
     public function hasSubscriber(EventSubscriberInterface $subscriber)
@@ -87,8 +86,6 @@ abstract class AbstractHelperBuilder
     }
 
     /**
-     * @param EventSubscriberInterface $subscriber
-     *
      * @return $this
      */
     public function addSubscriber(EventSubscriberInterface $subscriber)
@@ -101,8 +98,6 @@ abstract class AbstractHelperBuilder
     }
 
     /**
-     * @param EventSubscriberInterface $subscriber
-     *
      * @return $this
      */
     public function removeSubscriber(EventSubscriberInterface $subscriber)
@@ -133,5 +128,30 @@ abstract class AbstractHelperBuilder
     protected function createSubscribers()
     {
         return $this->subscribers;
+    }
+
+    public function hasKey(): bool
+    {
+        return null !== $this->key;
+    }
+
+    /**
+     * @return string|null
+     */
+    public function getKey()
+    {
+        return $this->key;
+    }
+
+    /**
+     * @param string|null $key
+     *
+     * @return $this
+     */
+    public function setKey($key)
+    {
+        $this->key = $key;
+
+        return $this;
     }
 }

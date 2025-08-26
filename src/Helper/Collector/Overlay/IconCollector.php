@@ -25,9 +25,6 @@ class IconCollector extends AbstractCollector
      */
     private $markerCollector;
 
-    /**
-     * @param MarkerCollector $markerCollector
-     */
     public function __construct(MarkerCollector $markerCollector)
     {
         $this->setMarkerCollector($markerCollector);
@@ -40,9 +37,8 @@ class IconCollector extends AbstractCollector
     {
         return $this->markerCollector;
     }
-
     /**
-     * @param MarkerCollector $markerCollector
+     * @return void
      */
     public function setMarkerCollector(MarkerCollector $markerCollector)
     {
@@ -50,7 +46,6 @@ class IconCollector extends AbstractCollector
     }
 
     /**
-     * @param Map    $map
      * @param Icon[] $icons
      *
      * @return Icon[]

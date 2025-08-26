@@ -15,7 +15,7 @@ use Ivory\GoogleMap\Control\MapTypeControl;
 use Ivory\GoogleMap\Helper\Formatter\Formatter;
 use Ivory\GoogleMap\Helper\Renderer\AbstractJsonRenderer;
 use Ivory\GoogleMap\Helper\Renderer\MapTypeIdRenderer;
-use Ivory\JsonBuilder\JsonBuilder;
+use Ivory\GoogleMap\Helper\Builder\JsonBuilder;
 
 /**
  * @author GeLo <geloen.eric@gmail.com>
@@ -37,13 +37,6 @@ class MapTypeControlRenderer extends AbstractJsonRenderer implements ControlRend
      */
     private $mapTypeControlStyleRenderer;
 
-    /**
-     * @param Formatter                   $formatter
-     * @param JsonBuilder                 $jsonBuilder
-     * @param MapTypeIdRenderer           $mapTypeIdRenderer
-     * @param ControlPositionRenderer     $controlPositionRenderer
-     * @param MapTypeControlStyleRenderer $mapTypeControlStyleRenderer
-     */
     public function __construct(
         Formatter $formatter,
         JsonBuilder $jsonBuilder,
@@ -65,9 +58,8 @@ class MapTypeControlRenderer extends AbstractJsonRenderer implements ControlRend
     {
         return $this->mapTypeIdRenderer;
     }
-
     /**
-     * @param MapTypeIdRenderer $mapTypeIdRenderer
+     * @return void
      */
     public function setMapTypeIdRenderer(MapTypeIdRenderer $mapTypeIdRenderer)
     {
@@ -81,9 +73,8 @@ class MapTypeControlRenderer extends AbstractJsonRenderer implements ControlRend
     {
         return $this->controlPositionRenderer;
     }
-
     /**
-     * @param ControlPositionRenderer $controlPositionRenderer
+     * @return void
      */
     public function setControlPositionRenderer(ControlPositionRenderer $controlPositionRenderer)
     {
@@ -97,9 +88,8 @@ class MapTypeControlRenderer extends AbstractJsonRenderer implements ControlRend
     {
         return $this->mapTypeControlStyleRenderer;
     }
-
     /**
-     * @param MapTypeControlStyleRenderer $mapTypeControlStyleRenderer
+     * @return void
      */
     public function setMapTypeControlStyleRenderer(MapTypeControlStyleRenderer $mapTypeControlStyleRenderer)
     {
@@ -112,11 +102,7 @@ class MapTypeControlRenderer extends AbstractJsonRenderer implements ControlRend
     public function render($control)
     {
         if (!$control instanceof MapTypeControl) {
-            throw new \InvalidArgumentException(sprintf(
-                'Expected a "%s", got "%s".',
-                MapTypeControl::class,
-                is_object($control) ? get_class($control) : gettype($control)
-            ));
+            throw new \InvalidArgumentException(sprintf('Expected a "%s", got "%s".', MapTypeControl::class, is_object($control) ? get_class($control) : gettype($control)));
         }
 
         $jsonBuilder = $this->getJsonBuilder();

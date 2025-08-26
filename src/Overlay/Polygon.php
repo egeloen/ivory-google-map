@@ -59,6 +59,7 @@ class Polygon implements ExtendableInterface, OptionsAwareInterface
 
     /**
      * @param Coordinate[] $coordinates
+     * @return void
      */
     public function setCoordinates(array $coordinates)
     {
@@ -68,6 +69,7 @@ class Polygon implements ExtendableInterface, OptionsAwareInterface
 
     /**
      * @param Coordinate[] $coordinates
+     * @return void
      */
     public function addCoordinates(array $coordinates)
     {
@@ -77,25 +79,21 @@ class Polygon implements ExtendableInterface, OptionsAwareInterface
     }
 
     /**
-     * @param Coordinate $coordinate
-     *
      * @return bool
      */
     public function hasCoordinate(Coordinate $coordinate)
     {
         return in_array($coordinate, $this->coordinates, true);
     }
-
     /**
-     * @param Coordinate $coordinate
+     * @return void
      */
     public function addCoordinate(Coordinate $coordinate)
     {
         $this->coordinates[] = $coordinate;
     }
-
     /**
-     * @param Coordinate $coordinate
+     * @return void
      */
     public function removeCoordinate(Coordinate $coordinate)
     {

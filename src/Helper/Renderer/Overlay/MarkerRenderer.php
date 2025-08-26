@@ -15,7 +15,7 @@ use Ivory\GoogleMap\Helper\Formatter\Formatter;
 use Ivory\GoogleMap\Helper\Renderer\AbstractJsonRenderer;
 use Ivory\GoogleMap\Map;
 use Ivory\GoogleMap\Overlay\Marker;
-use Ivory\JsonBuilder\JsonBuilder;
+use Ivory\GoogleMap\Helper\Builder\JsonBuilder;
 
 /**
  * @author GeLo <geloen.eric@gmail.com>
@@ -27,11 +27,6 @@ class MarkerRenderer extends AbstractJsonRenderer
      */
     private $animationRenderer;
 
-    /**
-     * @param Formatter         $formatter
-     * @param JsonBuilder       $jsonBuilder
-     * @param AnimationRenderer $animationRenderer
-     */
     public function __construct(
         Formatter $formatter,
         JsonBuilder $jsonBuilder,
@@ -49,9 +44,8 @@ class MarkerRenderer extends AbstractJsonRenderer
     {
         return $this->animationRenderer;
     }
-
     /**
-     * @param AnimationRenderer $animationRenderer
+     * @return void
      */
     public function setAnimationRenderer(AnimationRenderer $animationRenderer)
     {
@@ -59,18 +53,15 @@ class MarkerRenderer extends AbstractJsonRenderer
     }
 
     /**
-     * @param Marker   $marker
-     * @param Map|null $map
-     *
      * @return string
      */
-    public function render(Marker $marker, Map $map = null)
+    public function render(Marker $marker, ?Map $map = null)
     {
         $formatter = $this->getFormatter();
         $jsonBuilder = $this->getJsonBuilder()
             ->setValue('[position]', $marker->getPosition()->getVariable(), false);
 
-        if ($map !== null) {
+        if (null !== $map) {
             $jsonBuilder->setValue('[map]', $map->getVariable(), false);
         }
 

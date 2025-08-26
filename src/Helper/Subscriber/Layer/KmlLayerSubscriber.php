@@ -33,11 +33,6 @@ class KmlLayerSubscriber extends AbstractSubscriber
      */
     private $kmlLayerRenderer;
 
-    /**
-     * @param Formatter         $formatter
-     * @param KmlLayerCollector $kmlLayerCollector
-     * @param KmlLayerRenderer  $kmlLayerRenderer
-     */
     public function __construct(
         Formatter $formatter,
         KmlLayerCollector $kmlLayerCollector,
@@ -56,9 +51,8 @@ class KmlLayerSubscriber extends AbstractSubscriber
     {
         return $this->kmlLayerCollector;
     }
-
     /**
-     * @param KmlLayerCollector $kmlLayerCollector
+     * @return void
      */
     public function setKmlLayerCollector(KmlLayerCollector $kmlLayerCollector)
     {
@@ -72,17 +66,15 @@ class KmlLayerSubscriber extends AbstractSubscriber
     {
         return $this->kmlLayerRenderer;
     }
-
     /**
-     * @param KmlLayerRenderer $kmlLayerRenderer
+     * @return void
      */
     public function setKmlLayerRenderer(KmlLayerRenderer $kmlLayerRenderer)
     {
         $this->kmlLayerRenderer = $kmlLayerRenderer;
     }
-
     /**
-     * @param MapEvent $event
+     * @return void
      */
     public function handleMap(MapEvent $event)
     {
@@ -101,6 +93,7 @@ class KmlLayerSubscriber extends AbstractSubscriber
 
     /**
      * {@inheritdoc}
+     * @return array<string,string>
      */
     public static function getSubscribedEvents()
     {

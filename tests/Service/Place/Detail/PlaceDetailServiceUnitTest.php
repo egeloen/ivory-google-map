@@ -14,13 +14,13 @@ namespace Ivory\Tests\GoogleMap\Service\Place\Detail;
 use Ivory\GoogleMap\Service\Place\Detail\PlaceDetailService;
 use Ivory\GoogleMap\Service\Place\Detail\Request\PlaceDetailRequestInterface;
 use Ivory\GoogleMap\Service\Place\Detail\Response\PlaceDetailResponse;
-use Ivory\Serializer\Context\Context;
-use Ivory\Tests\GoogleMap\Service\AbstractUnitServiceTest;
+use Ivory\Tests\GoogleMap\Service\AbstractUnitService;
+use PHPUnit\Framework\MockObject\MockObject;
 
 /**
  * @author GeLo <geloen.eric@gmail.com>
  */
-class PlaceDetailServiceUnitTest extends AbstractUnitServiceTest
+class PlaceDetailServiceUnitTest extends AbstractUnitService
 {
     /**
      * @var PlaceDetailService
@@ -30,7 +30,7 @@ class PlaceDetailServiceUnitTest extends AbstractUnitServiceTest
     /**
      * {@inheritdoc}
      */
-    protected function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
 
@@ -47,7 +47,7 @@ class PlaceDetailServiceUnitTest extends AbstractUnitServiceTest
         $request
             ->expects($this->once())
             ->method('buildQuery')
-            ->will($this->returnValue($query = ['foo' => 'bar']));
+            ->willReturn($query = ['foo' => 'bar']);
 
         $url = 'https://maps.googleapis.com/maps/api/place/details/json?foo=bar&signature=signature';
 
@@ -58,23 +58,23 @@ class PlaceDetailServiceUnitTest extends AbstractUnitServiceTest
                 $this->identicalTo('GET'),
                 $this->identicalTo($url)
             )
-            ->will($this->returnValue($httpRequest = $this->createHttpRequestMock()));
+            ->willReturn($httpRequest = $this->createHttpRequestMock());
 
         $this->client
             ->expects($this->once())
             ->method('sendRequest')
             ->with($this->identicalTo($httpRequest))
-            ->will($this->returnValue($httpResponse = $this->createHttpResponseMock()));
+            ->willReturn($httpResponse = $this->createHttpResponseMock());
 
         $httpResponse
             ->expects($this->once())
             ->method('getBody')
-            ->will($this->returnValue($httpStream = $this->createHttpStreamMock()));
+            ->willReturn($httpStream = $this->createHttpStreamMock());
 
         $httpStream
             ->expects($this->once())
             ->method('__toString')
-            ->will($this->returnValue($result = 'result'));
+            ->willReturn($result = 'result');
 
         $this->serializer
             ->expects($this->once())
@@ -82,10 +82,8 @@ class PlaceDetailServiceUnitTest extends AbstractUnitServiceTest
             ->with(
                 $this->identicalTo($result),
                 $this->identicalTo(PlaceDetailResponse::class),
-                $this->identicalTo($this->service->getFormat()),
-                $this->isInstanceOf(Context::class)
             )
-            ->will($this->returnValue($response = $this->createPlaceDetailResponseMock()));
+            ->willReturn($response = $this->createPlaceDetailResponseMock());
 
         $response
             ->expects($this->once())
@@ -97,7 +95,7 @@ class PlaceDetailServiceUnitTest extends AbstractUnitServiceTest
             ->expects($this->once())
             ->method('signUrl')
             ->with($this->equalTo('https://maps.googleapis.com/maps/api/place/details/json?foo=bar'))
-            ->will($this->returnValue($url));
+            ->willReturn($url);
 
         $this->service->setBusinessAccount($businessAccount);
 
@@ -105,7 +103,7 @@ class PlaceDetailServiceUnitTest extends AbstractUnitServiceTest
     }
 
     /**
-     * @return \PHPUnit_Framework_MockObject_MockObject|PlaceDetailRequestInterface
+     * @return MockObject|PlaceDetailRequestInterface
      */
     private function createPlaceDetailRequestMock()
     {
@@ -113,7 +111,7 @@ class PlaceDetailServiceUnitTest extends AbstractUnitServiceTest
     }
 
     /**
-     * @return \PHPUnit_Framework_MockObject_MockObject|PlaceDetailResponse
+     * @return MockObject|PlaceDetailResponse
      */
     private function createPlaceDetailResponseMock()
     {

@@ -14,13 +14,13 @@ namespace Ivory\Tests\GoogleMap\Service\Place\Autocomplete;
 use Ivory\GoogleMap\Service\Place\Autocomplete\PlaceAutocompleteService;
 use Ivory\GoogleMap\Service\Place\Autocomplete\Request\PlaceAutocompleteRequestInterface;
 use Ivory\GoogleMap\Service\Place\Autocomplete\Response\PlaceAutocompleteResponse;
-use Ivory\Serializer\Context\Context;
-use Ivory\Tests\GoogleMap\Service\AbstractUnitServiceTest;
+use Ivory\Tests\GoogleMap\Service\AbstractUnitService;
+use PHPUnit\Framework\MockObject\MockObject;
 
 /**
  * @author GeLo <geloen.eric@gmail.com>
  */
-class PlaceAutocompleteServiceUnitTest extends AbstractUnitServiceTest
+class PlaceAutocompleteServiceUnitTest extends AbstractUnitService
 {
     /**
      * @var PlaceAutocompleteService
@@ -30,7 +30,7 @@ class PlaceAutocompleteServiceUnitTest extends AbstractUnitServiceTest
     /**
      * {@inheritdoc}
      */
-    protected function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
 
@@ -47,12 +47,12 @@ class PlaceAutocompleteServiceUnitTest extends AbstractUnitServiceTest
         $request
             ->expects($this->once())
             ->method('buildContext')
-            ->will($this->returnValue($context = 'autocomplete'));
+            ->willReturn($context = 'autocomplete');
 
         $request
             ->expects($this->once())
             ->method('buildQuery')
-            ->will($this->returnValue($query = ['foo' => 'bar']));
+            ->willReturn($query = ['foo' => 'bar']);
 
         $url = 'https://maps.googleapis.com/maps/api/place/'.$context.'/json?foo=bar&signature=signature';
 
@@ -63,23 +63,23 @@ class PlaceAutocompleteServiceUnitTest extends AbstractUnitServiceTest
                 $this->identicalTo('GET'),
                 $this->identicalTo($url)
             )
-            ->will($this->returnValue($httpRequest = $this->createHttpRequestMock()));
+            ->willReturn($httpRequest = $this->createHttpRequestMock());
 
         $this->client
             ->expects($this->once())
             ->method('sendRequest')
             ->with($this->identicalTo($httpRequest))
-            ->will($this->returnValue($httpResponse = $this->createHttpResponseMock()));
+            ->willReturn($httpResponse = $this->createHttpResponseMock());
 
         $httpResponse
             ->expects($this->once())
             ->method('getBody')
-            ->will($this->returnValue($httpStream = $this->createHttpStreamMock()));
+            ->willReturn($httpStream = $this->createHttpStreamMock());
 
         $httpStream
             ->expects($this->once())
             ->method('__toString')
-            ->will($this->returnValue($result = 'result'));
+            ->willReturn($result = 'result');
 
         $this->serializer
             ->expects($this->once())
@@ -87,10 +87,8 @@ class PlaceAutocompleteServiceUnitTest extends AbstractUnitServiceTest
             ->with(
                 $this->identicalTo($result),
                 $this->identicalTo(PlaceAutocompleteResponse::class),
-                $this->identicalTo($this->service->getFormat()),
-                $this->isInstanceOf(Context::class)
             )
-            ->will($this->returnValue($response = $this->createPlaceAutocompleteResponseMock()));
+            ->willReturn($response = $this->createPlaceAutocompleteResponseMock());
 
         $response
             ->expects($this->once())
@@ -102,7 +100,7 @@ class PlaceAutocompleteServiceUnitTest extends AbstractUnitServiceTest
             ->expects($this->once())
             ->method('signUrl')
             ->with($this->equalTo('https://maps.googleapis.com/maps/api/place/'.$context.'/json?foo=bar'))
-            ->will($this->returnValue($url));
+            ->willReturn($url);
 
         $this->service->setBusinessAccount($businessAccount);
 
@@ -110,7 +108,7 @@ class PlaceAutocompleteServiceUnitTest extends AbstractUnitServiceTest
     }
 
     /**
-     * @return \PHPUnit_Framework_MockObject_MockObject|PlaceAutocompleteRequestInterface
+     * @return MockObject|PlaceAutocompleteRequestInterface
      */
     private function createPlaceAutocompleteRequestMock()
     {
@@ -118,7 +116,7 @@ class PlaceAutocompleteServiceUnitTest extends AbstractUnitServiceTest
     }
 
     /**
-     * @return \PHPUnit_Framework_MockObject_MockObject|PlaceAutocompleteResponse
+     * @return MockObject|PlaceAutocompleteResponse
      */
     private function createPlaceAutocompleteResponseMock()
     {

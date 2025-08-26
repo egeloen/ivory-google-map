@@ -20,8 +20,8 @@ use Ivory\GoogleMap\Helper\Renderer\Html\JavascriptTagRenderer;
 use Ivory\GoogleMap\Helper\Renderer\MapRenderer;
 use Ivory\GoogleMap\Helper\Renderer\Utility\CallbackRenderer;
 use Ivory\GoogleMap\Map;
-use Symfony\Component\EventDispatcher\Event;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
+use Symfony\Contracts\EventDispatcher\Event;
 
 /**
  * @author GeLo <geloen.eric@gmail.com>
@@ -43,12 +43,6 @@ class MapJavascriptSubscriber extends AbstractDelegateSubscriber
      */
     private $javascriptTagRenderer;
 
-    /**
-     * @param Formatter             $formatter
-     * @param MapRenderer           $mapRenderer
-     * @param CallbackRenderer      $callbackRenderer
-     * @param JavascriptTagRenderer $javascriptTagRenderer
-     */
     public function __construct(
         Formatter $formatter,
         MapRenderer $mapRenderer,
@@ -69,9 +63,8 @@ class MapJavascriptSubscriber extends AbstractDelegateSubscriber
     {
         return $this->mapRenderer;
     }
-
     /**
-     * @param MapRenderer $mapRenderer
+     * @return void
      */
     public function setMapRenderer(MapRenderer $mapRenderer)
     {
@@ -85,9 +78,8 @@ class MapJavascriptSubscriber extends AbstractDelegateSubscriber
     {
         return $this->callbackRenderer;
     }
-
     /**
-     * @param CallbackRenderer $callbackRenderer
+     * @return void
      */
     public function setCallbackRenderer(CallbackRenderer $callbackRenderer)
     {
@@ -101,9 +93,8 @@ class MapJavascriptSubscriber extends AbstractDelegateSubscriber
     {
         return $this->javascriptTagRenderer;
     }
-
     /**
-     * @param JavascriptTagRenderer $javascriptTagRenderer
+     * @return void
      */
     public function setJavascriptTagRenderer(JavascriptTagRenderer $javascriptTagRenderer)
     {
@@ -125,7 +116,7 @@ class MapJavascriptSubscriber extends AbstractDelegateSubscriber
     }
 
     /**
-     * @return string
+     * @return array
      */
     public static function getDelegatedSubscribedEvents()
     {
@@ -143,9 +134,8 @@ class MapJavascriptSubscriber extends AbstractDelegateSubscriber
             ],
         ];
     }
-
     /**
-     * @param ApiEvent $event
+     * @return void
      */
     private function handleApi(ApiEvent $event)
     {
@@ -155,9 +145,8 @@ class MapJavascriptSubscriber extends AbstractDelegateSubscriber
             $event->addRequirement($map, $this->mapRenderer->renderRequirement());
         }
     }
-
     /**
-     * @param MapEvent $event
+     * @return void
      */
     private function handleMap(MapEvent $event)
     {
@@ -171,8 +160,6 @@ class MapJavascriptSubscriber extends AbstractDelegateSubscriber
     }
 
     /**
-     * @param Map $map
-     *
      * @return string
      */
     private function renderCallback(Map $map)

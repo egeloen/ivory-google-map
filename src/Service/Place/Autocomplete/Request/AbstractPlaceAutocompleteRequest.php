@@ -61,6 +61,7 @@ abstract class AbstractPlaceAutocompleteRequest implements PlaceAutocompleteRequ
 
     /**
      * @param string $input
+     * @return void
      */
     public function setInput($input)
     {
@@ -72,7 +73,7 @@ abstract class AbstractPlaceAutocompleteRequest implements PlaceAutocompleteRequ
      */
     public function hasOffset()
     {
-        return $this->offset !== null;
+        return null !== $this->offset;
     }
 
     /**
@@ -85,6 +86,7 @@ abstract class AbstractPlaceAutocompleteRequest implements PlaceAutocompleteRequ
 
     /**
      * @param int|null $offset
+     * @return void
      */
     public function setOffset($offset)
     {
@@ -96,7 +98,7 @@ abstract class AbstractPlaceAutocompleteRequest implements PlaceAutocompleteRequ
      */
     public function hasLocation()
     {
-        return $this->location !== null;
+        return null !== $this->location;
     }
 
     /**
@@ -106,9 +108,8 @@ abstract class AbstractPlaceAutocompleteRequest implements PlaceAutocompleteRequ
     {
         return $this->location;
     }
-
     /**
-     * @param Coordinate|null $location
+     * @return void
      */
     public function setLocation(Coordinate $location = null)
     {
@@ -120,7 +121,7 @@ abstract class AbstractPlaceAutocompleteRequest implements PlaceAutocompleteRequ
      */
     public function hasRadius()
     {
-        return $this->radius !== null;
+        return null !== $this->radius;
     }
 
     /**
@@ -133,6 +134,7 @@ abstract class AbstractPlaceAutocompleteRequest implements PlaceAutocompleteRequ
 
     /**
      * @param float|null $radius
+     * @return void
      */
     public function setRadius($radius)
     {
@@ -144,7 +146,7 @@ abstract class AbstractPlaceAutocompleteRequest implements PlaceAutocompleteRequ
      */
     public function hasLanguage()
     {
-        return $this->language !== null;
+        return null !== $this->language;
     }
 
     /**
@@ -157,6 +159,7 @@ abstract class AbstractPlaceAutocompleteRequest implements PlaceAutocompleteRequ
 
     /**
      * @param string|null $language
+     * @return void
      */
     public function setLanguage($language)
     {
@@ -190,8 +193,6 @@ abstract class AbstractPlaceAutocompleteRequest implements PlaceAutocompleteRequ
     }
 
     /**
-     * @param Coordinate $coordinate
-     *
      * @return string
      */
     private function buildCoordinate(Coordinate $coordinate)

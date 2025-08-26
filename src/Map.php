@@ -112,6 +112,7 @@ class Map implements VariableAwareInterface, StaticOptionsAwareInterface
 
     /**
      * @param string $htmlId
+     * @return void
      */
     public function setHtmlId($htmlId)
     {
@@ -128,6 +129,7 @@ class Map implements VariableAwareInterface, StaticOptionsAwareInterface
 
     /**
      * @param bool $autoZoom
+     * @return void
      */
     public function setAutoZoom($autoZoom)
     {
@@ -141,9 +143,8 @@ class Map implements VariableAwareInterface, StaticOptionsAwareInterface
     {
         return $this->center;
     }
-
     /**
-     * @param Coordinate $center
+     * @return void
      */
     public function setCenter(Coordinate $center)
     {
@@ -157,9 +158,8 @@ class Map implements VariableAwareInterface, StaticOptionsAwareInterface
     {
         return $this->bound;
     }
-
     /**
-     * @param Bound $bound
+     * @return void
      */
     public function setBound(Bound $bound)
     {
@@ -173,9 +173,8 @@ class Map implements VariableAwareInterface, StaticOptionsAwareInterface
     {
         return $this->controlManager;
     }
-
     /**
-     * @param ControlManager $controlManager
+     * @return void
      */
     public function setControlManager(ControlManager $controlManager)
     {
@@ -189,9 +188,8 @@ class Map implements VariableAwareInterface, StaticOptionsAwareInterface
     {
         return $this->eventManager;
     }
-
     /**
-     * @param EventManager $eventManager
+     * @return void
      */
     public function setEventManager(EventManager $eventManager)
     {
@@ -205,9 +203,8 @@ class Map implements VariableAwareInterface, StaticOptionsAwareInterface
     {
         return $this->layerManager;
     }
-
     /**
-     * @param LayerManager $layerManager
+     * @return void
      */
     public function setLayerManager(LayerManager $layerManager)
     {
@@ -225,9 +222,8 @@ class Map implements VariableAwareInterface, StaticOptionsAwareInterface
     {
         return $this->overlayManager;
     }
-
     /**
-     * @param OverlayManager $overlayManager
+     * @return void
      */
     public function setOverlayManager(OverlayManager $overlayManager)
     {
@@ -256,6 +252,7 @@ class Map implements VariableAwareInterface, StaticOptionsAwareInterface
 
     /**
      * @param string[] $libraries
+     * @return void
      */
     public function setLibraries(array $libraries)
     {
@@ -265,6 +262,7 @@ class Map implements VariableAwareInterface, StaticOptionsAwareInterface
 
     /**
      * @param string[] $libraries
+     * @return void
      */
     public function addLibraries(array $libraries)
     {
@@ -285,6 +283,7 @@ class Map implements VariableAwareInterface, StaticOptionsAwareInterface
 
     /**
      * @param string $library
+     * @return void
      */
     public function addLibrary($library)
     {
@@ -295,6 +294,7 @@ class Map implements VariableAwareInterface, StaticOptionsAwareInterface
 
     /**
      * @param string $library
+     * @return void
      */
     public function removeLibrary($library)
     {
@@ -320,6 +320,7 @@ class Map implements VariableAwareInterface, StaticOptionsAwareInterface
 
     /**
      * @param mixed[] $mapOptions
+     * @return void
      */
     public function setMapOptions(array $mapOptions)
     {
@@ -329,6 +330,7 @@ class Map implements VariableAwareInterface, StaticOptionsAwareInterface
 
     /**
      * @param mixed[] $mapOptions
+     * @return void
      */
     public function addMapOptions(array $mapOptions)
     {
@@ -360,6 +362,7 @@ class Map implements VariableAwareInterface, StaticOptionsAwareInterface
     /**
      * @param string $mapOption
      * @param mixed  $value
+     * @return void
      */
     public function setMapOption($mapOption, $value)
     {
@@ -368,6 +371,7 @@ class Map implements VariableAwareInterface, StaticOptionsAwareInterface
 
     /**
      * @param string $mapOption
+     * @return void
      */
     public function removeMapOption($mapOption)
     {
@@ -392,6 +396,7 @@ class Map implements VariableAwareInterface, StaticOptionsAwareInterface
 
     /**
      * @param string[] $stylesheetOptions
+     * @return void
      */
     public function setStylesheetOptions(array $stylesheetOptions)
     {
@@ -401,6 +406,7 @@ class Map implements VariableAwareInterface, StaticOptionsAwareInterface
 
     /**
      * @param string[] $stylesheetOptions
+     * @return void
      */
     public function addStylesheetOptions(array $stylesheetOptions)
     {
@@ -432,6 +438,7 @@ class Map implements VariableAwareInterface, StaticOptionsAwareInterface
     /**
      * @param string $stylesheetOption
      * @param string $value
+     * @return void
      */
     public function setStylesheetOption($stylesheetOption, $value)
     {
@@ -440,6 +447,7 @@ class Map implements VariableAwareInterface, StaticOptionsAwareInterface
 
     /**
      * @param string $stylesheetOption
+     * @return void
      */
     public function removeStylesheetOption($stylesheetOption)
     {
@@ -464,6 +472,7 @@ class Map implements VariableAwareInterface, StaticOptionsAwareInterface
 
     /**
      * @param string[] $htmlAttributes
+     * @return void
      */
     public function setHtmlAttributes(array $htmlAttributes)
     {
@@ -473,6 +482,7 @@ class Map implements VariableAwareInterface, StaticOptionsAwareInterface
 
     /**
      * @param string[] $htmlAttributes
+     * @return void
      */
     public function addHtmlAttributes(array $htmlAttributes)
     {
@@ -504,6 +514,7 @@ class Map implements VariableAwareInterface, StaticOptionsAwareInterface
     /**
      * @param string $htmlAttribute
      * @param string $value
+     * @return void
      */
     public function setHtmlAttribute($htmlAttribute, $value)
     {
@@ -512,6 +523,7 @@ class Map implements VariableAwareInterface, StaticOptionsAwareInterface
 
     /**
      * @param string $htmlAttribute
+     * @return void
      */
     public function removeHtmlAttribute($htmlAttribute)
     {

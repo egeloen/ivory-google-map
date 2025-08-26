@@ -33,11 +33,6 @@ class PolylineSubscriber extends AbstractSubscriber
      */
     private $polylineRenderer;
 
-    /**
-     * @param Formatter         $formatter
-     * @param PolylineCollector $polylineCollector
-     * @param PolylineRenderer  $polylineRenderer
-     */
     public function __construct(
         Formatter $formatter,
         PolylineCollector $polylineCollector,
@@ -56,9 +51,8 @@ class PolylineSubscriber extends AbstractSubscriber
     {
         return $this->polylineCollector;
     }
-
     /**
-     * @param PolylineCollector $polylineCollector
+     * @return void
      */
     public function setPolylineCollector(PolylineCollector $polylineCollector)
     {
@@ -72,17 +66,15 @@ class PolylineSubscriber extends AbstractSubscriber
     {
         return $this->polylineRenderer;
     }
-
     /**
-     * @param PolylineRenderer $polylineRenderer
+     * @return void
      */
     public function setPolylineRenderer(PolylineRenderer $polylineRenderer)
     {
         $this->polylineRenderer = $polylineRenderer;
     }
-
     /**
-     * @param MapEvent $event
+     * @return void
      */
     public function handleMap(MapEvent $event)
     {
@@ -101,6 +93,7 @@ class PolylineSubscriber extends AbstractSubscriber
 
     /**
      * {@inheritdoc}
+     * @return array<string,string>
      */
     public static function getSubscribedEvents()
     {

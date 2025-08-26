@@ -14,13 +14,13 @@ namespace Ivory\Tests\GoogleMap\Service\TimeZone;
 use Ivory\GoogleMap\Service\TimeZone\Request\TimeZoneRequest;
 use Ivory\GoogleMap\Service\TimeZone\Response\TimeZoneResponse;
 use Ivory\GoogleMap\Service\TimeZone\TimeZoneService;
-use Ivory\Serializer\Context\Context;
-use Ivory\Tests\GoogleMap\Service\AbstractUnitServiceTest;
+use Ivory\Tests\GoogleMap\Service\AbstractUnitService;
+use PHPUnit\Framework\MockObject\MockObject;
 
 /**
  * @author GeLo <geloen.eric@gmail.com>
  */
-class TimeZoneServiceUnitTest extends AbstractUnitServiceTest
+class TimeZoneServiceUnitTest extends AbstractUnitService
 {
     /**
      * @var TimeZoneService
@@ -30,7 +30,7 @@ class TimeZoneServiceUnitTest extends AbstractUnitServiceTest
     /**
      * {@inheritdoc}
      */
-    protected function setUp()
+    protected function setUp(): void
     {
         parent::setUp();
 
@@ -47,7 +47,7 @@ class TimeZoneServiceUnitTest extends AbstractUnitServiceTest
         $request
             ->expects($this->once())
             ->method('buildQuery')
-            ->will($this->returnValue($query = ['foo' => 'bar']));
+            ->willReturn($query = ['foo' => 'bar']);
 
         $url = 'https://maps.googleapis.com/maps/api/timezone/json?foo=bar&signature=signature';
 
@@ -58,34 +58,32 @@ class TimeZoneServiceUnitTest extends AbstractUnitServiceTest
                 $this->identicalTo('GET'),
                 $this->identicalTo($url)
             )
-            ->will($this->returnValue($httpRequest = $this->createHttpRequestMock()));
+            ->willReturn($httpRequest = $this->createHttpRequestMock());
 
         $this->client
             ->expects($this->once())
             ->method('sendRequest')
             ->with($this->identicalTo($httpRequest))
-            ->will($this->returnValue($httpResponse = $this->createHttpResponseMock()));
+            ->willReturn($httpResponse = $this->createHttpResponseMock());
 
         $httpResponse
             ->expects($this->once())
             ->method('getBody')
-            ->will($this->returnValue($httpStream = $this->createHttpStreamMock()));
+            ->willReturn($httpStream = $this->createHttpStreamMock());
 
         $httpStream
             ->expects($this->once())
             ->method('__toString')
-            ->will($this->returnValue($result = 'result'));
+            ->willReturn($result = 'result');
 
         $this->serializer
             ->expects($this->once())
             ->method('deserialize')
             ->with(
                 $this->identicalTo($result),
-                $this->identicalTo(TimeZoneResponse::class),
-                $this->identicalTo($this->service->getFormat()),
-                $this->isInstanceOf(Context::class)
+                $this->identicalTo(TimeZoneResponse::class)
             )
-            ->will($this->returnValue($response = $this->createTimeZoneResponseMock()));
+            ->willReturn($response = $this->createTimeZoneResponseMock());
 
         $response
             ->expects($this->once())
@@ -97,7 +95,7 @@ class TimeZoneServiceUnitTest extends AbstractUnitServiceTest
             ->expects($this->once())
             ->method('signUrl')
             ->with($this->equalTo('https://maps.googleapis.com/maps/api/timezone/json?foo=bar'))
-            ->will($this->returnValue($url));
+            ->willReturn($url);
 
         $this->service->setBusinessAccount($businessAccount);
 
@@ -105,7 +103,7 @@ class TimeZoneServiceUnitTest extends AbstractUnitServiceTest
     }
 
     /**
-     * @return \PHPUnit_Framework_MockObject_MockObject|TimeZoneRequest
+     * @return MockObject|TimeZoneRequest
      */
     private function createTimeZoneRequestMock()
     {
@@ -113,7 +111,7 @@ class TimeZoneServiceUnitTest extends AbstractUnitServiceTest
     }
 
     /**
-     * @return \PHPUnit_Framework_MockObject_MockObject|TimeZoneResponse
+     * @return MockObject|TimeZoneResponse
      */
     private function createTimeZoneResponseMock()
     {

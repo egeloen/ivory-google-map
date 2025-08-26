@@ -33,11 +33,6 @@ class CircleSubscriber extends AbstractSubscriber
      */
     private $circleRenderer;
 
-    /**
-     * @param Formatter       $formatter
-     * @param CircleCollector $circleCollector
-     * @param CircleRenderer  $circleRenderer
-     */
     public function __construct(
         Formatter $formatter,
         CircleCollector $circleCollector,
@@ -56,9 +51,8 @@ class CircleSubscriber extends AbstractSubscriber
     {
         return $this->circleCollector;
     }
-
     /**
-     * @param CircleCollector $circleCollector
+     * @return void
      */
     public function setCircleCollector(CircleCollector $circleCollector)
     {
@@ -72,17 +66,15 @@ class CircleSubscriber extends AbstractSubscriber
     {
         return $this->circleRenderer;
     }
-
     /**
-     * @param CircleRenderer $circleRenderer
+     * @return void
      */
     public function setCircleRenderer(CircleRenderer $circleRenderer)
     {
         $this->circleRenderer = $circleRenderer;
     }
-
     /**
-     * @param MapEvent $event
+     * @return void
      */
     public function handleMap(MapEvent $event)
     {
@@ -101,6 +93,7 @@ class CircleSubscriber extends AbstractSubscriber
 
     /**
      * {@inheritdoc}
+     * @return array<string,string>
      */
     public static function getSubscribedEvents()
     {

@@ -14,7 +14,7 @@ namespace Ivory\GoogleMap\Helper\Renderer\Control;
 use Ivory\GoogleMap\Control\FullscreenControl;
 use Ivory\GoogleMap\Helper\Formatter\Formatter;
 use Ivory\GoogleMap\Helper\Renderer\AbstractJsonRenderer;
-use Ivory\JsonBuilder\JsonBuilder;
+use Ivory\GoogleMap\Helper\Builder\JsonBuilder;
 
 /**
  * @author GeLo <geloen.eric@gmail.com>
@@ -26,11 +26,6 @@ class FullscreenControlRenderer extends AbstractJsonRenderer implements ControlR
      */
     private $controlPositionRenderer;
 
-    /**
-     * @param Formatter               $formatter
-     * @param JsonBuilder             $jsonBuilder
-     * @param ControlPositionRenderer $controlPositionRenderer
-     */
     public function __construct(
         Formatter $formatter,
         JsonBuilder $jsonBuilder,
@@ -48,9 +43,8 @@ class FullscreenControlRenderer extends AbstractJsonRenderer implements ControlR
     {
         return $this->controlPositionRenderer;
     }
-
     /**
-     * @param ControlPositionRenderer $controlPositionRenderer
+     * @return void
      */
     public function setControlPositionRenderer(ControlPositionRenderer $controlPositionRenderer)
     {
@@ -63,11 +57,7 @@ class FullscreenControlRenderer extends AbstractJsonRenderer implements ControlR
     public function render($control)
     {
         if (!$control instanceof FullscreenControl) {
-            throw new \InvalidArgumentException(sprintf(
-                'Expected a "%s", got "%s".',
-                FullscreenControl::class,
-                is_object($control) ? get_class($control) : gettype($control)
-            ));
+            throw new \InvalidArgumentException(sprintf('Expected a "%s", got "%s".', FullscreenControl::class, is_object($control) ? get_class($control) : gettype($control)));
         }
 
         return $this->getJsonBuilder()

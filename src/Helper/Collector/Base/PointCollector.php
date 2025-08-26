@@ -26,9 +26,6 @@ class PointCollector extends AbstractCollector
      */
     private $markerCollector;
 
-    /**
-     * @param MarkerCollector $markerCollector
-     */
     public function __construct(MarkerCollector $markerCollector)
     {
         $this->setMarkerCollector($markerCollector);
@@ -41,9 +38,8 @@ class PointCollector extends AbstractCollector
     {
         return $this->markerCollector;
     }
-
     /**
-     * @param MarkerCollector $markerCollector
+     * @return void
      */
     public function setMarkerCollector(MarkerCollector $markerCollector)
     {
@@ -51,7 +47,6 @@ class PointCollector extends AbstractCollector
     }
 
     /**
-     * @param Map     $map
      * @param Point[] $points
      *
      * @return Point[]
@@ -68,6 +63,10 @@ class PointCollector extends AbstractCollector
 
                 if ($icon->hasOrigin()) {
                     $points = $this->collectValue($icon->getOrigin(), $points);
+                }
+
+                if ($icon->hasLabelOrigin()) {
+                    $points = $this->collectValue($icon->getLabelOrigin(), $points);
                 }
             }
         }

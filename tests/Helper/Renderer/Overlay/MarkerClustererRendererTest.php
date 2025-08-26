@@ -17,12 +17,14 @@ use Ivory\GoogleMap\Helper\Renderer\Overlay\MarkerClustererRenderer;
 use Ivory\GoogleMap\Helper\Renderer\Utility\RequirementRenderer;
 use Ivory\GoogleMap\Map;
 use Ivory\GoogleMap\Overlay\MarkerCluster;
-use Ivory\JsonBuilder\JsonBuilder;
+use Ivory\GoogleMap\Helper\Builder\JsonBuilder;
+use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\TestCase;
 
 /**
  * @author GeLo <geloen.eric@gmail.com>
  */
-class MarkerClustererRendererTest extends \PHPUnit_Framework_TestCase
+class MarkerClustererRendererTest extends TestCase
 {
     /**
      * @var MarkerClustererRenderer
@@ -32,7 +34,7 @@ class MarkerClustererRendererTest extends \PHPUnit_Framework_TestCase
     /**
      * {@inheritdoc}
      */
-    protected function setUp()
+    protected function setUp(): void
     {
         $this->markerClustererRenderer = new MarkerClustererRenderer(
             $formatter = new Formatter(),
@@ -86,7 +88,7 @@ class MarkerClustererRendererTest extends \PHPUnit_Framework_TestCase
     }
 
     /**
-     * @return \PHPUnit_Framework_MockObject_MockObject|RequirementRenderer
+     * @return MockObject|RequirementRenderer
      */
     private function createRequirementRendererMock()
     {

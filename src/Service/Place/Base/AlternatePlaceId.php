@@ -31,7 +31,7 @@ class AlternatePlaceId
      */
     public function hasPlaceId()
     {
-        return $this->placeId !== null;
+        return null !== $this->placeId;
     }
 
     /**
@@ -44,6 +44,7 @@ class AlternatePlaceId
 
     /**
      * @param string|null $placeId
+     * @return void
      */
     public function setPlaceId($placeId)
     {
@@ -55,7 +56,7 @@ class AlternatePlaceId
      */
     public function hasScope()
     {
-        return $this->scope !== null;
+        return null !== $this->scope;
     }
 
     /**
@@ -68,6 +69,7 @@ class AlternatePlaceId
 
     /**
      * @param string|null $scope
+     * @return void
      */
     public function setScope($scope)
     {

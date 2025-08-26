@@ -32,18 +32,13 @@ class ExtendableSubscriber implements EventSubscriberInterface
      */
     private $extendableRenderer;
 
-    /**
-     * @param ExtendableCollector $extendableCollector
-     * @param ExtendableRenderer  $extendableRenderer
-     */
     public function __construct(ExtendableCollector $extendableCollector, ExtendableRenderer $extendableRenderer)
     {
         $this->extendableCollector = $extendableCollector;
         $this->extendableRenderer = $extendableRenderer;
     }
-
     /**
-     * @param StaticMapEvent $event
+     * @return void
      */
     public function handleMap(StaticMapEvent $event)
     {
@@ -68,6 +63,7 @@ class ExtendableSubscriber implements EventSubscriberInterface
 
     /**
      * {@inheritdoc}
+     * @return array<string,string>
      */
     public static function getSubscribedEvents()
     {

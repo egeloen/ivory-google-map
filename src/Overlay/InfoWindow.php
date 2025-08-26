@@ -69,11 +69,10 @@ class InfoWindow implements ExtendableInterface, OptionsAwareInterface
     private $autoClose = true;
 
     /**
-     * @param string          $content
-     * @param string          $type
-     * @param Coordinate|null $position
+     * @param string $content
+     * @param string $type
      */
-    public function __construct($content, $type = InfoWindowType::DEFAULT_, Coordinate $position = null)
+    public function __construct($content, $type = InfoWindowType::DEFAULT_, ?Coordinate $position = null)
     {
         $this->setContent($content);
         $this->setType($type);
@@ -90,6 +89,7 @@ class InfoWindow implements ExtendableInterface, OptionsAwareInterface
 
     /**
      * @param string $content
+     * @return void
      */
     public function setContent($content)
     {
@@ -106,6 +106,7 @@ class InfoWindow implements ExtendableInterface, OptionsAwareInterface
 
     /**
      * @param string $type
+     * @return void
      */
     public function setType($type)
     {
@@ -117,7 +118,7 @@ class InfoWindow implements ExtendableInterface, OptionsAwareInterface
      */
     public function hasPosition()
     {
-        return $this->position !== null;
+        return null !== $this->position;
     }
 
     /**
@@ -127,11 +128,10 @@ class InfoWindow implements ExtendableInterface, OptionsAwareInterface
     {
         return $this->position;
     }
-
     /**
-     * @param Coordinate|null $position
+     * @return void
      */
-    public function setPosition(Coordinate $position = null)
+    public function setPosition(?Coordinate $position = null)
     {
         $this->position = $position;
     }
@@ -141,7 +141,7 @@ class InfoWindow implements ExtendableInterface, OptionsAwareInterface
      */
     public function hasPixelOffset()
     {
-        return $this->pixedOffset !== null;
+        return null !== $this->pixedOffset;
     }
 
     /**
@@ -151,11 +151,10 @@ class InfoWindow implements ExtendableInterface, OptionsAwareInterface
     {
         return $this->pixedOffset;
     }
-
     /**
-     * @param Size|null $pixelOffset
+     * @return void
      */
-    public function setPixelOffset(Size $pixelOffset = null)
+    public function setPixelOffset(?Size $pixelOffset = null)
     {
         $this->pixedOffset = $pixelOffset;
     }
@@ -170,6 +169,7 @@ class InfoWindow implements ExtendableInterface, OptionsAwareInterface
 
     /**
      * @param bool $open
+     * @return void
      */
     public function setOpen($open)
     {
@@ -186,6 +186,7 @@ class InfoWindow implements ExtendableInterface, OptionsAwareInterface
 
     /**
      * @param bool $autoOpen
+     * @return void
      */
     public function setAutoOpen($autoOpen)
     {
@@ -202,6 +203,7 @@ class InfoWindow implements ExtendableInterface, OptionsAwareInterface
 
     /**
      * @param string $openEvent
+     * @return void
      */
     public function setOpenEvent($openEvent)
     {
@@ -218,6 +220,7 @@ class InfoWindow implements ExtendableInterface, OptionsAwareInterface
 
     /**
      * @param bool $autoClose
+     * @return void
      */
     public function setAutoClose($autoClose)
     {

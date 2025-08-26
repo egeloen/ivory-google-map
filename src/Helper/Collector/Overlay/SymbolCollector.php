@@ -30,10 +30,6 @@ class SymbolCollector extends AbstractCollector
      */
     private $iconSequenceCollector;
 
-    /**
-     * @param MarkerCollector       $markerCollector
-     * @param IconSequenceCollector $iconSequenceCollector
-     */
     public function __construct(MarkerCollector $markerCollector, IconSequenceCollector $iconSequenceCollector)
     {
         $this->setMarkerCollector($markerCollector);
@@ -47,9 +43,8 @@ class SymbolCollector extends AbstractCollector
     {
         return $this->markerCollector;
     }
-
     /**
-     * @param MarkerCollector $markerCollector
+     * @return void
      */
     public function setMarkerCollector(MarkerCollector $markerCollector)
     {
@@ -63,9 +58,8 @@ class SymbolCollector extends AbstractCollector
     {
         return $this->iconSequenceCollector;
     }
-
     /**
-     * @param IconSequenceCollector $iconSequenceCollector
+     * @return void
      */
     public function setIconSequenceCollector(IconSequenceCollector $iconSequenceCollector)
     {
@@ -73,7 +67,6 @@ class SymbolCollector extends AbstractCollector
     }
 
     /**
-     * @param Map      $map
      * @param Symbol[] $symbols
      *
      * @return Symbol[]

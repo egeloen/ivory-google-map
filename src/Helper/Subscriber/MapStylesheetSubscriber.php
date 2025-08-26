@@ -26,10 +26,6 @@ class MapStylesheetSubscriber extends AbstractSubscriber
      */
     private $stylesheetTagRenderer;
 
-    /**
-     * @param Formatter             $formatter
-     * @param StylesheetTagRenderer $stylesheetTagRenderer
-     */
     public function __construct(Formatter $formatter, StylesheetTagRenderer $stylesheetTagRenderer)
     {
         parent::__construct($formatter);
@@ -44,17 +40,15 @@ class MapStylesheetSubscriber extends AbstractSubscriber
     {
         return $this->stylesheetTagRenderer;
     }
-
     /**
-     * @param StylesheetTagRenderer $stylesheetTagRenderer
+     * @return void
      */
     public function setStylesheetTagRenderer(StylesheetTagRenderer $stylesheetTagRenderer)
     {
         $this->stylesheetTagRenderer = $stylesheetTagRenderer;
     }
-
     /**
-     * @param MapEvent $event
+     * @return void
      */
     public function handleMap(MapEvent $event)
     {
@@ -67,6 +61,7 @@ class MapStylesheetSubscriber extends AbstractSubscriber
 
     /**
      * {@inheritdoc}
+     * @return array<string,string>
      */
     public static function getSubscribedEvents()
     {

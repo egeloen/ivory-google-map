@@ -14,153 +14,99 @@ namespace Ivory\GoogleMap\Service\DistanceMatrix\Response;
 use Ivory\GoogleMap\Service\Base\Distance;
 use Ivory\GoogleMap\Service\Base\Duration;
 use Ivory\GoogleMap\Service\Base\Fare;
+use Symfony\Component\Serializer\Annotation\SerializedName;
 
 /**
  * @author GeLo <geloen.eric@gmail.com>
  */
 class DistanceMatrixElement
 {
-    /**
-     * @var string|null
-     */
-    private $status;
+    #[SerializedName('status')]
+    private ?string $status = null;
 
-    /**
-     * @var Distance|null
-     */
-    private $distance;
+    #[SerializedName('distance')]
+    private ?Distance $distance = null;
 
-    /**
-     * @var Duration|null
-     */
-    private $duration;
+    #[SerializedName('duration')]
+    private ?Duration $duration = null;
 
-    /**
-     * @var Duration|null
-     */
-    private $durationInTraffic;
+    #[SerializedName('duration_in_traffic')]
+    private ?Duration $durationInTraffic= null;
 
-    /**
-     * @var Fare|null
-     */
-    private $fare;
+    #[SerializedName('fare')]
+    private ?Fare $fare = null;
 
-    /**
-     * @return bool
-     */
-    public function hasStatus()
+    public function hasStatus(): bool
     {
-        return  $this->status !== null;
+        return  null !== $this->status;
     }
 
-    /**
-     * @return string|null
-     */
-    public function getStatus()
+    public function getStatus(): ?string
     {
         return $this->status;
     }
 
-    /**
-     * @param string|null $status
-     */
-    public function setStatus($status)
+    public function setStatus(?string $status): void
     {
         $this->status = $status;
     }
 
-    /**
-     * @return bool
-     */
-    public function hasDistance()
+    public function hasDistance(): bool
     {
-        return $this->distance !== null;
+        return null !== $this->distance;
     }
 
-    /**
-     * @return Distance|null
-     */
-    public function getDistance()
+    public function getDistance(): ?Distance
     {
         return $this->distance;
     }
 
-    /**
-     * @param Distance|null $distance
-     */
-    public function setDistance(Distance $distance = null)
+    public function setDistance(Distance $distance = null): void
     {
         $this->distance = $distance;
     }
 
-    /**
-     * @return bool
-     */
-    public function hasDuration()
+    public function hasDuration(): bool
     {
-        return $this->duration !== null;
+        return null !== $this->duration;
     }
 
-    /**
-     * @return Duration|null
-     */
-    public function getDuration()
+    public function getDuration(): ?Duration
     {
         return $this->duration;
     }
 
-    /**
-     * @param Duration|null $duration
-     */
-    public function setDuration(Duration $duration = null)
+    public function setDuration(Duration $duration = null): void
     {
         $this->duration = $duration;
     }
 
-    /**
-     * @return bool
-     */
-    public function hasDurationInTraffic()
+    public function hasDurationInTraffic(): bool
     {
-        return $this->durationInTraffic !== null;
+        return null !== $this->durationInTraffic;
     }
 
-    /**
-     * @return Duration|null
-     */
-    public function getDurationInTraffic()
+    public function getDurationInTraffic(): ?Duration
     {
         return $this->durationInTraffic;
     }
 
-    /**
-     * @param Duration|null $durationInTraffic
-     */
-    public function setDurationInTraffic(Duration $durationInTraffic = null)
+    public function setDurationInTraffic(Duration $durationInTraffic = null): void
     {
         $this->durationInTraffic = $durationInTraffic;
     }
 
-    /**
-     * @return bool
-     */
-    public function hasFare()
+    public function hasFare(): bool
     {
-        return $this->fare !== null;
+        return null !== $this->fare;
     }
 
-    /**
-     * @return Fare|null
-     */
-    public function getFare()
+    public function getFare(): ?Fare
     {
         return $this->fare;
     }
 
-    /**
-     * @param Fare|null $fare
-     */
-    public function setFare(Fare $fare = null)
+    public function setFare(Fare $fare = null): void
     {
         $this->fare = $fare;
     }

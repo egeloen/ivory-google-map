@@ -11,7 +11,7 @@
 
 namespace Ivory\GoogleMap\Helper\Event;
 
-use Symfony\Component\EventDispatcher\Event;
+use Symfony\Contracts\EventDispatcher\Event;
 
 /**
  * @author GeLo <geloen.eric@gmail.com>
@@ -41,6 +41,7 @@ class AbstractEvent extends Event
 
     /**
      * @param string $code
+     * @return void
      */
     public function setCode($code)
     {
@@ -49,6 +50,7 @@ class AbstractEvent extends Event
 
     /**
      * @param string $code
+     * @return void
      */
     public function addCode($code)
     {

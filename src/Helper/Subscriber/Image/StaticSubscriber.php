@@ -13,8 +13,8 @@ namespace Ivory\GoogleMap\Helper\Subscriber\Image;
 
 use Ivory\GoogleMap\Helper\Event\StaticMapEvents;
 use Ivory\GoogleMap\Helper\Subscriber\DelegateSubscriberInterface;
-use Symfony\Component\EventDispatcher\Event;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
+use Symfony\Contracts\EventDispatcher\Event;
 
 /**
  * @author GeLo <geloen.eric@gmail.com>
@@ -22,9 +22,8 @@ use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 class StaticSubscriber implements DelegateSubscriberInterface
 {
     /**
-     * @param Event                    $event
-     * @param string                   $eventName
-     * @param EventDispatcherInterface $eventDispatcher
+     * @param string $eventName
+     * @return void
      */
     public function handle(Event $event, $eventName, EventDispatcherInterface $eventDispatcher)
     {
@@ -32,13 +31,14 @@ class StaticSubscriber implements DelegateSubscriberInterface
 
         if (isset($delegates[$eventName])) {
             foreach ($delegates[$eventName] as $delegate) {
-                $eventDispatcher->dispatch($delegate, $event);
+                $eventDispatcher->dispatch($event, $delegate);
             }
         }
     }
 
     /**
      * {@inheritdoc}
+     * @return array<<missing>,string>
      */
     public static function getSubscribedEvents()
     {

@@ -37,9 +37,8 @@ class Circle implements ExtendableInterface, OptionsAwareInterface
     private $radius;
 
     /**
-     * @param Coordinate $center
-     * @param float      $radius
-     * @param mixed[]    $options
+     * @param float   $radius
+     * @param mixed[] $options
      */
     public function __construct(Coordinate $center, $radius = 1.0, array $options = [])
     {
@@ -55,9 +54,8 @@ class Circle implements ExtendableInterface, OptionsAwareInterface
     {
         return $this->center;
     }
-
     /**
-     * @param Coordinate $center
+     * @return void
      */
     public function setCenter(Coordinate $center)
     {
@@ -74,6 +72,7 @@ class Circle implements ExtendableInterface, OptionsAwareInterface
 
     /**
      * @param float $radius
+     * @return void
      */
     public function setRadius($radius)
     {

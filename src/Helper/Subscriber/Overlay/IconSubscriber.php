@@ -33,11 +33,6 @@ class IconSubscriber extends AbstractSubscriber
      */
     private $iconRenderer;
 
-    /**
-     * @param Formatter     $formatter
-     * @param IconCollector $iconCollector
-     * @param IconRenderer  $iconRenderer
-     */
     public function __construct(
         Formatter $formatter,
         IconCollector $iconCollector,
@@ -56,9 +51,8 @@ class IconSubscriber extends AbstractSubscriber
     {
         return $this->iconCollector;
     }
-
     /**
-     * @param IconCollector $iconCollector
+     * @return void
      */
     public function setIconCollector(IconCollector $iconCollector)
     {
@@ -72,17 +66,15 @@ class IconSubscriber extends AbstractSubscriber
     {
         return $this->iconRenderer;
     }
-
     /**
-     * @param IconRenderer $iconRenderer
+     * @return void
      */
     public function setIconRenderer(IconRenderer $iconRenderer)
     {
         $this->iconRenderer = $iconRenderer;
     }
-
     /**
-     * @param MapEvent $event
+     * @return void
      */
     public function handleMap(MapEvent $event)
     {
@@ -101,6 +93,7 @@ class IconSubscriber extends AbstractSubscriber
 
     /**
      * {@inheritdoc}
+     * @return array<string,string>
      */
     public static function getSubscribedEvents()
     {

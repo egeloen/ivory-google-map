@@ -41,7 +41,7 @@ class DirectionTransitVehicle
      */
     public function hasName()
     {
-        return $this->name !== null;
+        return null !== $this->name;
     }
 
     /**
@@ -54,6 +54,7 @@ class DirectionTransitVehicle
 
     /**
      * @param string|null $name
+     * @return void
      */
     public function setName($name)
     {
@@ -65,7 +66,7 @@ class DirectionTransitVehicle
      */
     public function hasIcon()
     {
-        return $this->icon !== null;
+        return null !== $this->icon;
     }
 
     /**
@@ -78,6 +79,7 @@ class DirectionTransitVehicle
 
     /**
      * @param string|null $icon
+     * @return void
      */
     public function setIcon($icon)
     {
@@ -89,7 +91,7 @@ class DirectionTransitVehicle
      */
     public function hasType()
     {
-        return $this->type !== null;
+        return null !== $this->type;
     }
 
     /**
@@ -102,6 +104,7 @@ class DirectionTransitVehicle
 
     /**
      * @param string|null $type
+     * @return void
      */
     public function setType($type)
     {
@@ -113,7 +116,7 @@ class DirectionTransitVehicle
      */
     public function hasLocalIcon()
     {
-        return $this->localIcon !== null;
+        return null !== $this->localIcon;
     }
 
     /**
@@ -126,6 +129,7 @@ class DirectionTransitVehicle
 
     /**
      * @param string|null $localIcon
+     * @return void
      */
     public function setLocalIcon($localIcon)
     {

@@ -33,11 +33,6 @@ class MarkerShapeSubscriber extends AbstractSubscriber
      */
     private $markerShapeRenderer;
 
-    /**
-     * @param Formatter            $formatter
-     * @param MarkerShapeCollector $markerShapeCollector
-     * @param MarkerShapeRenderer  $markerShapeRenderer
-     */
     public function __construct(
         Formatter $formatter,
         MarkerShapeCollector $markerShapeCollector,
@@ -56,9 +51,8 @@ class MarkerShapeSubscriber extends AbstractSubscriber
     {
         return $this->markerShapeCollector;
     }
-
     /**
-     * @param MarkerShapeCollector $markerShapeCollector
+     * @return void
      */
     public function setMarkerShapeCollector(MarkerShapeCollector $markerShapeCollector)
     {
@@ -72,17 +66,15 @@ class MarkerShapeSubscriber extends AbstractSubscriber
     {
         return $this->markerShapeRenderer;
     }
-
     /**
-     * @param MarkerShapeRenderer $markerShapeRenderer
+     * @return void
      */
     public function setMarkerShapeRenderer(MarkerShapeRenderer $markerShapeRenderer)
     {
         $this->markerShapeRenderer = $markerShapeRenderer;
     }
-
     /**
-     * @param MapEvent $event
+     * @return void
      */
     public function handleMap(MapEvent $event)
     {
@@ -101,6 +93,7 @@ class MarkerShapeSubscriber extends AbstractSubscriber
 
     /**
      * {@inheritdoc}
+     * @return array<string,string>
      */
     public static function getSubscribedEvents()
     {

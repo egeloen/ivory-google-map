@@ -27,11 +27,6 @@ class MapHtmlRenderer extends AbstractTagRenderer
      */
     private $stylesheetRenderer;
 
-    /**
-     * @param Formatter          $formatter
-     * @param TagRenderer        $tagRenderer
-     * @param StylesheetRenderer $stylesheetRenderer
-     */
     public function __construct(Formatter $formatter, TagRenderer $tagRenderer, StylesheetRenderer $stylesheetRenderer)
     {
         parent::__construct($formatter, $tagRenderer);
@@ -46,9 +41,8 @@ class MapHtmlRenderer extends AbstractTagRenderer
     {
         return $this->stylesheetRenderer;
     }
-
     /**
-     * @param StylesheetRenderer $stylesheetRenderer
+     * @return void
      */
     public function setStylesheetRenderer(StylesheetRenderer $stylesheetRenderer)
     {
@@ -56,8 +50,6 @@ class MapHtmlRenderer extends AbstractTagRenderer
     }
 
     /**
-     * @param Map $map
-     *
      * @return string
      */
     public function render(Map $map)

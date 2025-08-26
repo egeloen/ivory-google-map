@@ -26,10 +26,6 @@ class MapHtmlSubscriber extends AbstractSubscriber
      */
     private $mapHtmlRenderer;
 
-    /**
-     * @param Formatter       $formatter
-     * @param MapHtmlRenderer $mapHtmlRenderer
-     */
     public function __construct(Formatter $formatter, MapHtmlRenderer $mapHtmlRenderer)
     {
         parent::__construct($formatter);
@@ -44,17 +40,15 @@ class MapHtmlSubscriber extends AbstractSubscriber
     {
         return $this->mapHtmlRenderer;
     }
-
     /**
-     * @param MapHtmlRenderer $mapHtmlRenderer
+     * @return void
      */
     public function setMapHtmlRenderer(MapHtmlRenderer $mapHtmlRenderer)
     {
         $this->mapHtmlRenderer = $mapHtmlRenderer;
     }
-
     /**
-     * @param MapEvent $event
+     * @return void
      */
     public function handleMap(MapEvent $event)
     {
@@ -63,6 +57,7 @@ class MapHtmlSubscriber extends AbstractSubscriber
 
     /**
      * {@inheritdoc}
+     * @return array<string,string>
      */
     public static function getSubscribedEvents()
     {

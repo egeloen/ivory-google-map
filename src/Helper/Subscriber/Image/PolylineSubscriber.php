@@ -32,18 +32,13 @@ class PolylineSubscriber implements EventSubscriberInterface
      */
     private $polylineRenderer;
 
-    /**
-     * @param PolylineCollector $polylineCollector
-     * @param PolylineRenderer  $polylineRenderer
-     */
     public function __construct(PolylineCollector $polylineCollector, PolylineRenderer $polylineRenderer)
     {
         $this->polylineCollector = $polylineCollector;
         $this->polylineRenderer = $polylineRenderer;
     }
-
     /**
-     * @param StaticMapEvent $event
+     * @return void
      */
     public function handleMap(StaticMapEvent $event)
     {
@@ -60,6 +55,7 @@ class PolylineSubscriber implements EventSubscriberInterface
 
     /**
      * {@inheritdoc}
+     * @return array<string,string>
      */
     public static function getSubscribedEvents()
     {

@@ -43,12 +43,9 @@ class Symbol implements OptionsAwareInterface, VariableAwareInterface
     private $labelOrigin;
 
     /**
-     * @param string     $path
-     * @param Point|null $anchor
-     * @param Point|null $labelOrigin
-     * @param array      $options
+     * @param string $path
      */
-    public function __construct($path, Point $anchor = null, Point $labelOrigin = null, array $options = [])
+    public function __construct($path, ?Point $anchor = null, ?Point $labelOrigin = null, array $options = [])
     {
         $this->setPath($path);
         $this->setAnchor($anchor);
@@ -66,6 +63,7 @@ class Symbol implements OptionsAwareInterface, VariableAwareInterface
 
     /**
      * @param string $path
+     * @return void
      */
     public function setPath($path)
     {
@@ -77,7 +75,7 @@ class Symbol implements OptionsAwareInterface, VariableAwareInterface
      */
     public function hasAnchor()
     {
-        return $this->anchor !== null;
+        return null !== $this->anchor;
     }
 
     /**
@@ -87,11 +85,10 @@ class Symbol implements OptionsAwareInterface, VariableAwareInterface
     {
         return $this->anchor;
     }
-
     /**
-     * @param Point|null $anchor
+     * @return void
      */
-    public function setAnchor(Point $anchor = null)
+    public function setAnchor(?Point $anchor = null)
     {
         $this->anchor = $anchor;
     }
@@ -101,7 +98,7 @@ class Symbol implements OptionsAwareInterface, VariableAwareInterface
      */
     public function hasLabelOrigin()
     {
-        return $this->labelOrigin !== null;
+        return null !== $this->labelOrigin;
     }
 
     /**
@@ -111,11 +108,10 @@ class Symbol implements OptionsAwareInterface, VariableAwareInterface
     {
         return $this->labelOrigin;
     }
-
     /**
-     * @param Point|null $labelOrigin
+     * @return void
      */
-    public function setLabelOrigin(Point $labelOrigin = null)
+    public function setLabelOrigin(?Point $labelOrigin = null)
     {
         $this->labelOrigin = $labelOrigin;
     }

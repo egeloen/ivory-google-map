@@ -12,7 +12,7 @@
 namespace Ivory\GoogleMap\Helper\Renderer;
 
 use Ivory\GoogleMap\Helper\Formatter\Formatter;
-use Ivory\JsonBuilder\JsonBuilder;
+use Ivory\GoogleMap\Helper\Builder\JsonBuilder;
 
 /**
  * @author GeLo <geloen.eric@gmail.com>
@@ -30,8 +30,6 @@ class LoaderRenderer extends AbstractJsonRenderer
     private $key;
 
     /**
-     * @param Formatter   $formatter
-     * @param JsonBuilder $jsonBuilder
      * @param string      $language
      * @param string|null $key
      */
@@ -53,6 +51,7 @@ class LoaderRenderer extends AbstractJsonRenderer
 
     /**
      * @param string $language
+     * @return void
      */
     public function setLanguage($language)
     {
@@ -64,7 +63,7 @@ class LoaderRenderer extends AbstractJsonRenderer
      */
     public function hasKey()
     {
-        return $this->key !== null;
+        return null !== $this->key;
     }
 
     /**
@@ -77,6 +76,7 @@ class LoaderRenderer extends AbstractJsonRenderer
 
     /**
      * @param string|null $key
+     * @return void
      */
     public function setKey($key)
     {
@@ -122,12 +122,23 @@ class LoaderRenderer extends AbstractJsonRenderer
     }
 
     /**
-     * @param string $callback
+     * @param string     $callback
+     * @param array|null $libraries
      *
      * @return string
      */
-    public function renderSource($callback)
+    public function renderSource($callback, $libraries = [])
     {
-        return 'https://www.google.com/jsapi?callback='.$callback;
+        if ($this->hasKey()) {
+            $arguments['key'] = $this->key;
+        }
+
+        if ($libraries) {
+            $arguments['libraries'] = implode(',', $libraries);
+        }
+
+        $arguments['callback'] = $callback;
+
+        return 'https://maps.googleapis.com/maps/api/js?'.http_build_query($arguments);
     }
 }

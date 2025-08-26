@@ -33,11 +33,6 @@ class SizeSubscriber extends AbstractSubscriber
      */
     private $sizeRenderer;
 
-    /**
-     * @param Formatter     $formatter
-     * @param SizeCollector $sizeCollector
-     * @param SizeRenderer  $sizeRenderer
-     */
     public function __construct(
         Formatter $formatter,
         SizeCollector $sizeCollector,
@@ -56,9 +51,8 @@ class SizeSubscriber extends AbstractSubscriber
     {
         return $this->sizeCollector;
     }
-
     /**
-     * @param SizeCollector $sizeCollector
+     * @return void
      */
     public function setSizeCollector(SizeCollector $sizeCollector)
     {
@@ -72,17 +66,15 @@ class SizeSubscriber extends AbstractSubscriber
     {
         return $this->sizeRenderer;
     }
-
     /**
-     * @param SizeRenderer $sizeRenderer
+     * @return void
      */
     public function setSizeRenderer(SizeRenderer $sizeRenderer)
     {
         $this->sizeRenderer = $sizeRenderer;
     }
-
     /**
-     * @param MapEvent $event
+     * @return void
      */
     public function handleMap(MapEvent $event)
     {
@@ -101,6 +93,7 @@ class SizeSubscriber extends AbstractSubscriber
 
     /**
      * {@inheritdoc}
+     * @return array<string,string>
      */
     public static function getSubscribedEvents()
     {

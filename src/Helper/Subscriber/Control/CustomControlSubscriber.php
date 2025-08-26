@@ -33,11 +33,6 @@ class CustomControlSubscriber extends AbstractSubscriber
      */
     private $customControlRenderer;
 
-    /**
-     * @param Formatter              $formatter
-     * @param CustomControlCollector $customControlCollector
-     * @param CustomControlRenderer  $customControlRenderer
-     */
     public function __construct(
         Formatter $formatter,
         CustomControlCollector $customControlCollector,
@@ -56,9 +51,8 @@ class CustomControlSubscriber extends AbstractSubscriber
     {
         return $this->customControlCollector;
     }
-
     /**
-     * @param CustomControlCollector $customControlCollector
+     * @return void
      */
     public function setCustomControlCollector(CustomControlCollector $customControlCollector)
     {
@@ -72,17 +66,15 @@ class CustomControlSubscriber extends AbstractSubscriber
     {
         return $this->customControlRenderer;
     }
-
     /**
-     * @param CustomControlRenderer $customControlRenderer
+     * @return void
      */
     public function setCustomControlRenderer(CustomControlRenderer $customControlRenderer)
     {
         $this->customControlRenderer = $customControlRenderer;
     }
-
     /**
-     * @param MapEvent $event
+     * @return void
      */
     public function handleMap(MapEvent $event)
     {
@@ -96,6 +88,7 @@ class CustomControlSubscriber extends AbstractSubscriber
 
     /**
      * {@inheritdoc}
+     * @return array<string,string>
      */
     public static function getSubscribedEvents()
     {

@@ -14,7 +14,7 @@ namespace Ivory\GoogleMap\Helper\Renderer\Control;
 use Ivory\GoogleMap\Control\RotateControl;
 use Ivory\GoogleMap\Helper\Formatter\Formatter;
 use Ivory\GoogleMap\Helper\Renderer\AbstractJsonRenderer;
-use Ivory\JsonBuilder\JsonBuilder;
+use Ivory\GoogleMap\Helper\Builder\JsonBuilder;
 
 /**
  * @author GeLo <geloen.eric@gmail.com>
@@ -26,11 +26,6 @@ class RotateControlRenderer extends AbstractJsonRenderer implements ControlRende
      */
     private $controlPositionRenderer;
 
-    /**
-     * @param Formatter               $formatter
-     * @param JsonBuilder             $jsonBuilder
-     * @param ControlPositionRenderer $controlPositionRenderer
-     */
     public function __construct(
         Formatter $formatter,
         JsonBuilder $jsonBuilder,
@@ -48,9 +43,8 @@ class RotateControlRenderer extends AbstractJsonRenderer implements ControlRende
     {
         return $this->controlPositionRenderer;
     }
-
     /**
-     * @param ControlPositionRenderer $controlPositionRenderer
+     * @return void
      */
     public function setControlPositionRenderer(ControlPositionRenderer $controlPositionRenderer)
     {
@@ -63,11 +57,7 @@ class RotateControlRenderer extends AbstractJsonRenderer implements ControlRende
     public function render($control)
     {
         if (!$control instanceof RotateControl) {
-            throw new \InvalidArgumentException(sprintf(
-                'Expected a "%s", got "%s".',
-                RotateControl::class,
-                is_object($control) ? get_class($control) : gettype($control)
-            ));
+            throw new \InvalidArgumentException(sprintf('Expected a "%s", got "%s".', RotateControl::class, is_object($control) ? get_class($control) : gettype($control)));
         }
 
         return $this->getJsonBuilder()

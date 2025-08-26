@@ -61,7 +61,7 @@ class DirectionTransitLine
      */
     public function hasName()
     {
-        return $this->name !== null;
+        return null !== $this->name;
     }
 
     /**
@@ -74,6 +74,7 @@ class DirectionTransitLine
 
     /**
      * @param string|null $name
+     * @return void
      */
     public function setName($name)
     {
@@ -85,7 +86,7 @@ class DirectionTransitLine
      */
     public function hasShortName()
     {
-        return $this->shortName !== null;
+        return null !== $this->shortName;
     }
 
     /**
@@ -98,6 +99,7 @@ class DirectionTransitLine
 
     /**
      * @param string|null $shortName
+     * @return void
      */
     public function setShortName($shortName)
     {
@@ -109,7 +111,7 @@ class DirectionTransitLine
      */
     public function hasColor()
     {
-        return $this->color !== null;
+        return null !== $this->color;
     }
 
     /**
@@ -122,6 +124,7 @@ class DirectionTransitLine
 
     /**
      * @param string|null $color
+     * @return void
      */
     public function setColor($color)
     {
@@ -133,7 +136,7 @@ class DirectionTransitLine
      */
     public function hasUrl()
     {
-        return $this->url !== null;
+        return null !== $this->url;
     }
 
     /**
@@ -146,6 +149,7 @@ class DirectionTransitLine
 
     /**
      * @param string|null $url
+     * @return void
      */
     public function setUrl($url)
     {
@@ -157,7 +161,7 @@ class DirectionTransitLine
      */
     public function hasIcon()
     {
-        return $this->icon !== null;
+        return null !== $this->icon;
     }
 
     /**
@@ -170,6 +174,7 @@ class DirectionTransitLine
 
     /**
      * @param string|null $icon
+     * @return void
      */
     public function setIcon($icon)
     {
@@ -181,7 +186,7 @@ class DirectionTransitLine
      */
     public function hasTextColor()
     {
-        return $this->textColor !== null;
+        return null !== $this->textColor;
     }
 
     /**
@@ -194,6 +199,7 @@ class DirectionTransitLine
 
     /**
      * @param string|null $textColor
+     * @return void
      */
     public function setTextColor($textColor)
     {
@@ -205,7 +211,7 @@ class DirectionTransitLine
      */
     public function hasVehicle()
     {
-        return $this->vehicle !== null;
+        return null !== $this->vehicle;
     }
 
     /**
@@ -215,9 +221,8 @@ class DirectionTransitLine
     {
         return $this->vehicle;
     }
-
     /**
-     * @param DirectionTransitVehicle|null $vehicle
+     * @return void
      */
     public function setVehicle(DirectionTransitVehicle $vehicle = null)
     {
@@ -242,6 +247,7 @@ class DirectionTransitLine
 
     /**
      * @param DirectionTransitAgency[] $agencies
+     * @return void
      */
     public function setAgencies(array $agencies)
     {
@@ -251,6 +257,7 @@ class DirectionTransitLine
 
     /**
      * @param DirectionTransitAgency[] $agencies
+     * @return void
      */
     public function addAgencies(array $agencies)
     {
@@ -260,17 +267,14 @@ class DirectionTransitLine
     }
 
     /**
-     * @param DirectionTransitAgency $agency
-     *
      * @return bool
      */
     public function hasAgency(DirectionTransitAgency $agency)
     {
         return in_array($agency, $this->agencies, true);
     }
-
     /**
-     * @param DirectionTransitAgency $agency
+     * @return void
      */
     public function addAgency(DirectionTransitAgency $agency)
     {
@@ -278,9 +282,8 @@ class DirectionTransitLine
             $this->agencies[] = $agency;
         }
     }
-
     /**
-     * @param DirectionTransitAgency $agency
+     * @return void
      */
     public function removeAgency(DirectionTransitAgency $agency)
     {

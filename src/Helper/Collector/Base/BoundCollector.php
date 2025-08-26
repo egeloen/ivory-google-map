@@ -32,10 +32,6 @@ class BoundCollector extends AbstractCollector
      */
     private $rectangleCollector;
 
-    /**
-     * @param GroundOverlayCollector $groundOverlayCollector
-     * @param RectangleCollector     $rectangleCollector
-     */
     public function __construct(GroundOverlayCollector $groundOverlayCollector, RectangleCollector $rectangleCollector)
     {
         $this->setGroundOverlayCollector($groundOverlayCollector);
@@ -49,9 +45,8 @@ class BoundCollector extends AbstractCollector
     {
         return $this->groundOverlayCollector;
     }
-
     /**
-     * @param GroundOverlayCollector $groundOverlayCollector
+     * @return void
      */
     public function setGroundOverlayCollector(GroundOverlayCollector $groundOverlayCollector)
     {
@@ -65,9 +60,8 @@ class BoundCollector extends AbstractCollector
     {
         return $this->rectangleCollector;
     }
-
     /**
-     * @param RectangleCollector $rectangleCollector
+     * @return void
      */
     public function setRectangleCollector(RectangleCollector $rectangleCollector)
     {
@@ -75,7 +69,6 @@ class BoundCollector extends AbstractCollector
     }
 
     /**
-     * @param Map     $map
      * @param Bound[] $bounds
      *
      * @return Bound[]

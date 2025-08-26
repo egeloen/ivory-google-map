@@ -33,11 +33,6 @@ class PolygonSubscriber extends AbstractSubscriber
      */
     private $polygonRenderer;
 
-    /**
-     * @param Formatter        $formatter
-     * @param PolygonCollector $polygonCollector
-     * @param PolygonRenderer  $polygonRenderer
-     */
     public function __construct(
         Formatter $formatter,
         PolygonCollector $polygonCollector,
@@ -56,9 +51,8 @@ class PolygonSubscriber extends AbstractSubscriber
     {
         return $this->polygonCollector;
     }
-
     /**
-     * @param PolygonCollector $polygonCollector
+     * @return void
      */
     public function setPolygonCollector(PolygonCollector $polygonCollector)
     {
@@ -72,17 +66,15 @@ class PolygonSubscriber extends AbstractSubscriber
     {
         return $this->polygonRenderer;
     }
-
     /**
-     * @param PolygonRenderer $polygonRenderer
+     * @return void
      */
     public function setPolygonRenderer(PolygonRenderer $polygonRenderer)
     {
         $this->polygonRenderer = $polygonRenderer;
     }
-
     /**
-     * @param MapEvent $event
+     * @return void
      */
     public function handleMap(MapEvent $event)
     {
@@ -101,6 +93,7 @@ class PolygonSubscriber extends AbstractSubscriber
 
     /**
      * {@inheritdoc}
+     * @return array<string,string>
      */
     public static function getSubscribedEvents()
     {

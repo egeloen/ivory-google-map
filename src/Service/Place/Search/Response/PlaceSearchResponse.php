@@ -49,7 +49,7 @@ class PlaceSearchResponse
      */
     public function hasStatus()
     {
-        return $this->status !== null;
+        return null !== $this->status;
     }
 
     /**
@@ -62,6 +62,7 @@ class PlaceSearchResponse
 
     /**
      * @param string|null $status
+     * @return void
      */
     public function setStatus($status)
     {
@@ -73,7 +74,7 @@ class PlaceSearchResponse
      */
     public function hasRequest()
     {
-        return $this->request !== null;
+        return null !== $this->request;
     }
 
     /**
@@ -83,9 +84,8 @@ class PlaceSearchResponse
     {
         return $this->request;
     }
-
     /**
-     * @param PlaceSearchRequestInterface|null $request
+     * @return void
      */
     public function setRequest(PlaceSearchRequestInterface $request = null)
     {
@@ -110,6 +110,7 @@ class PlaceSearchResponse
 
     /**
      * @param Place[] $results
+     * @return void
      */
     public function setResults(array $results)
     {
@@ -119,6 +120,7 @@ class PlaceSearchResponse
 
     /**
      * @param Place[] $results
+     * @return void
      */
     public function addResults(array $results)
     {
@@ -128,17 +130,14 @@ class PlaceSearchResponse
     }
 
     /**
-     * @param Place $result
-     *
      * @return bool
      */
     public function hasResult(Place $result)
     {
         return in_array($result, $this->results, true);
     }
-
     /**
-     * @param Place $result
+     * @return void
      */
     public function addResult(Place $result)
     {
@@ -146,9 +145,8 @@ class PlaceSearchResponse
             $this->results[] = $result;
         }
     }
-
     /**
-     * @param Place $result
+     * @return void
      */
     public function removeResult(Place $result)
     {
@@ -174,6 +172,7 @@ class PlaceSearchResponse
 
     /**
      * @param string[] $htmlAttributions
+     * @return void
      */
     public function setHtmlAttributions(array $htmlAttributions)
     {
@@ -183,6 +182,7 @@ class PlaceSearchResponse
 
     /**
      * @param string[] $htmlAttributions
+     * @return void
      */
     public function addHtmlAttributions(array $htmlAttributions)
     {
@@ -203,6 +203,7 @@ class PlaceSearchResponse
 
     /**
      * @param string $htmlAttribution
+     * @return void
      */
     public function addHtmlAttribution($htmlAttribution)
     {
@@ -213,6 +214,7 @@ class PlaceSearchResponse
 
     /**
      * @param string $htmlAttribution
+     * @return void
      */
     public function removeHtmlAttribution($htmlAttribution)
     {
@@ -225,7 +227,7 @@ class PlaceSearchResponse
      */
     public function hasNextPageToken()
     {
-        return $this->nextPageToken !== null;
+        return null !== $this->nextPageToken;
     }
 
     /**
@@ -238,6 +240,7 @@ class PlaceSearchResponse
 
     /**
      * @param string|null $nextPageToken
+     * @return void
      */
     public function setNextPageToken($nextPageToken)
     {

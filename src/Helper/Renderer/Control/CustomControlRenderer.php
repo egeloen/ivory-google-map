@@ -26,10 +26,6 @@ class CustomControlRenderer extends AbstractRenderer
      */
     private $controlPositionRenderer;
 
-    /**
-     * @param Formatter               $formatter
-     * @param ControlPositionRenderer $controlPositionRenderer
-     */
     public function __construct(Formatter $formatter, ControlPositionRenderer $controlPositionRenderer)
     {
         parent::__construct($formatter);
@@ -44,9 +40,8 @@ class CustomControlRenderer extends AbstractRenderer
     {
         return $this->controlPositionRenderer;
     }
-
     /**
-     * @param ControlPositionRenderer $controlPositionRenderer
+     * @return void
      */
     public function setControlPositionRenderer(ControlPositionRenderer $controlPositionRenderer)
     {
@@ -54,9 +49,6 @@ class CustomControlRenderer extends AbstractRenderer
     }
 
     /**
-     * @param CustomControl $customControl
-     * @param Map           $map
-     *
      * @return string
      */
     public function render(CustomControl $customControl, Map $map)

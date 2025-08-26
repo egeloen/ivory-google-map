@@ -60,19 +60,15 @@ class Marker implements ExtendableInterface, OptionsAwareInterface, StaticOption
     private $infoWindow;
 
     /**
-     * @param Coordinate       $position
-     * @param string|null      $animation
-     * @param Icon|null        $icon
-     * @param MarkerShape|null $shape
-     * @param Symbol|null      $symbol
-     * @param mixed[]          $options
+     * @param string|null $animation
+     * @param mixed[]     $options
      */
     public function __construct(
         Coordinate $position,
         $animation = null,
-        Icon $icon = null,
-        Symbol $symbol = null,
-        MarkerShape $shape = null,
+        ?Icon $icon = null,
+        ?Symbol $symbol = null,
+        ?MarkerShape $shape = null,
         array $options = []
     ) {
         $this->setPosition($position);
@@ -80,9 +76,9 @@ class Marker implements ExtendableInterface, OptionsAwareInterface, StaticOption
         $this->setShape($shape);
         $this->addOptions($options);
 
-        if ($icon !== null) {
+        if (null !== $icon) {
             $this->setIcon($icon);
-        } elseif ($symbol !== null) {
+        } elseif (null !== $symbol) {
             $this->setSymbol($symbol);
         }
     }
@@ -94,9 +90,8 @@ class Marker implements ExtendableInterface, OptionsAwareInterface, StaticOption
     {
         return $this->position;
     }
-
     /**
-     * @param Coordinate $position
+     * @return void
      */
     public function setPosition(Coordinate $position)
     {
@@ -108,7 +103,7 @@ class Marker implements ExtendableInterface, OptionsAwareInterface, StaticOption
      */
     public function hasAnimation()
     {
-        return $this->animation !== null;
+        return null !== $this->animation;
     }
 
     /**
@@ -121,6 +116,7 @@ class Marker implements ExtendableInterface, OptionsAwareInterface, StaticOption
 
     /**
      * @param string|null $animation
+     * @return void
      */
     public function setAnimation($animation = null)
     {
@@ -132,7 +128,7 @@ class Marker implements ExtendableInterface, OptionsAwareInterface, StaticOption
      */
     public function hasIcon()
     {
-        return $this->icon !== null;
+        return null !== $this->icon;
     }
 
     /**
@@ -142,15 +138,14 @@ class Marker implements ExtendableInterface, OptionsAwareInterface, StaticOption
     {
         return $this->icon;
     }
-
     /**
-     * @param Icon|null $icon
+     * @return void
      */
-    public function setIcon(Icon $icon = null)
+    public function setIcon(?Icon $icon = null)
     {
         $this->icon = $icon;
 
-        if ($icon !== null) {
+        if (null !== $icon) {
             $this->setSymbol(null);
         }
     }
@@ -160,7 +155,7 @@ class Marker implements ExtendableInterface, OptionsAwareInterface, StaticOption
      */
     public function hasSymbol()
     {
-        return $this->symbol !== null;
+        return null !== $this->symbol;
     }
 
     /**
@@ -170,15 +165,14 @@ class Marker implements ExtendableInterface, OptionsAwareInterface, StaticOption
     {
         return $this->symbol;
     }
-
     /**
-     * @param Symbol|null $symbol
+     * @return void
      */
-    public function setSymbol(Symbol $symbol = null)
+    public function setSymbol(?Symbol $symbol = null)
     {
         $this->symbol = $symbol;
 
-        if ($symbol !== null) {
+        if (null !== $symbol) {
             $this->setIcon(null);
         }
     }
@@ -188,7 +182,7 @@ class Marker implements ExtendableInterface, OptionsAwareInterface, StaticOption
      */
     public function hasShape()
     {
-        return $this->shape !== null;
+        return null !== $this->shape;
     }
 
     /**
@@ -198,11 +192,10 @@ class Marker implements ExtendableInterface, OptionsAwareInterface, StaticOption
     {
         return $this->shape;
     }
-
     /**
-     * @param MarkerShape|null $shape
+     * @return void
      */
-    public function setShape(MarkerShape $shape = null)
+    public function setShape(?MarkerShape $shape = null)
     {
         $this->shape = $shape;
     }
@@ -212,7 +205,7 @@ class Marker implements ExtendableInterface, OptionsAwareInterface, StaticOption
      */
     public function hasInfoWindow()
     {
-        return $this->infoWindow !== null;
+        return null !== $this->infoWindow;
     }
 
     /**
@@ -222,11 +215,10 @@ class Marker implements ExtendableInterface, OptionsAwareInterface, StaticOption
     {
         return $this->infoWindow;
     }
-
     /**
-     * @param InfoWindow|null $infoWindow
+     * @return void
      */
-    public function setInfoWindow(InfoWindow $infoWindow = null)
+    public function setInfoWindow(?InfoWindow $infoWindow = null)
     {
         $this->infoWindow = $infoWindow;
     }

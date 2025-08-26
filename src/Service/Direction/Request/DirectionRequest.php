@@ -11,6 +11,7 @@
 
 namespace Ivory\GoogleMap\Service\Direction\Request;
 
+use DateTime;
 use Ivory\GoogleMap\Service\Base\Location\LocationInterface;
 
 /**
@@ -95,10 +96,6 @@ class DirectionRequest implements DirectionRequestInterface
      */
     private $language;
 
-    /**
-     * @param LocationInterface $origin
-     * @param LocationInterface $destination
-     */
     public function __construct(LocationInterface $origin, LocationInterface $destination)
     {
         $this->setOrigin($origin);
@@ -112,9 +109,8 @@ class DirectionRequest implements DirectionRequestInterface
     {
         return $this->origin;
     }
-
     /**
-     * @param LocationInterface $origin
+     * @return void
      */
     public function setOrigin(LocationInterface $origin)
     {
@@ -128,9 +124,8 @@ class DirectionRequest implements DirectionRequestInterface
     {
         return $this->destination;
     }
-
     /**
-     * @param LocationInterface $destination
+     * @return void
      */
     public function setDestination(LocationInterface $destination)
     {
@@ -142,7 +137,7 @@ class DirectionRequest implements DirectionRequestInterface
      */
     public function hasDepartureTime()
     {
-        return $this->departureTime !== null;
+        return null !== $this->departureTime;
     }
 
     /**
@@ -152,9 +147,8 @@ class DirectionRequest implements DirectionRequestInterface
     {
         return $this->departureTime;
     }
-
     /**
-     * @param \DateTime|null $departureTime
+     * @return void
      */
     public function setDepartureTime(\DateTime $departureTime = null)
     {
@@ -166,7 +160,7 @@ class DirectionRequest implements DirectionRequestInterface
      */
     public function hasArrivalTime()
     {
-        return $this->arrivalTime !== null;
+        return null !== $this->arrivalTime;
     }
 
     /**
@@ -176,9 +170,8 @@ class DirectionRequest implements DirectionRequestInterface
     {
         return $this->arrivalTime;
     }
-
     /**
-     * @param \DateTime|null $arrivalTime
+     * @return void
      */
     public function setArrivalTime(\DateTime $arrivalTime = null)
     {
@@ -203,6 +196,7 @@ class DirectionRequest implements DirectionRequestInterface
 
     /**
      * @param DirectionWaypoint[] $waypoints
+     * @return void
      */
     public function setWaypoints(array $waypoints)
     {
@@ -212,6 +206,7 @@ class DirectionRequest implements DirectionRequestInterface
 
     /**
      * @param DirectionWaypoint[] $waypoints
+     * @return void
      */
     public function addWaypoints(array $waypoints)
     {
@@ -221,17 +216,14 @@ class DirectionRequest implements DirectionRequestInterface
     }
 
     /**
-     * @param DirectionWaypoint $waypoint
-     *
      * @return bool
      */
     public function hasWaypoint(DirectionWaypoint $waypoint)
     {
         return in_array($waypoint, $this->waypoints, true);
     }
-
     /**
-     * @param DirectionWaypoint $waypoint
+     * @return void
      */
     public function addWaypoint(DirectionWaypoint $waypoint)
     {
@@ -239,9 +231,8 @@ class DirectionRequest implements DirectionRequestInterface
             $this->waypoints[] = $waypoint;
         }
     }
-
     /**
-     * @param DirectionWaypoint $waypoint
+     * @return void
      */
     public function removeWaypoint(DirectionWaypoint $waypoint)
     {
@@ -254,7 +245,7 @@ class DirectionRequest implements DirectionRequestInterface
      */
     public function hasOptimizeWaypoints()
     {
-        return $this->optimizeWaypoints !== null;
+        return null !== $this->optimizeWaypoints;
     }
 
     /**
@@ -267,6 +258,7 @@ class DirectionRequest implements DirectionRequestInterface
 
     /**
      * @param bool|null $optimizeWaypoints
+     * @return void
      */
     public function setOptimizeWaypoints($optimizeWaypoints = null)
     {
@@ -278,7 +270,7 @@ class DirectionRequest implements DirectionRequestInterface
      */
     public function hasTravelMode()
     {
-        return $this->travelMode !== null;
+        return null !== $this->travelMode;
     }
 
     /**
@@ -291,6 +283,7 @@ class DirectionRequest implements DirectionRequestInterface
 
     /**
      * @param string|null $travelMode
+     * @return void
      */
     public function setTravelMode($travelMode = null)
     {
@@ -302,7 +295,7 @@ class DirectionRequest implements DirectionRequestInterface
      */
     public function hasAvoid()
     {
-        return $this->avoid !== null;
+        return null !== $this->avoid;
     }
 
     /**
@@ -315,6 +308,7 @@ class DirectionRequest implements DirectionRequestInterface
 
     /**
      * @param string|null $avoid
+     * @return void
      */
     public function setAvoid($avoid = null)
     {
@@ -326,7 +320,7 @@ class DirectionRequest implements DirectionRequestInterface
      */
     public function hasProvideRouteAlternatives()
     {
-        return $this->provideRouteAlternatives !== null;
+        return null !== $this->provideRouteAlternatives;
     }
 
     /**
@@ -339,6 +333,7 @@ class DirectionRequest implements DirectionRequestInterface
 
     /**
      * @param bool|null $provideRouteAlternatives
+     * @return void
      */
     public function setProvideRouteAlternatives($provideRouteAlternatives = null)
     {
@@ -350,7 +345,7 @@ class DirectionRequest implements DirectionRequestInterface
      */
     public function hasTrafficModel()
     {
-        return $this->trafficModel !== null;
+        return null !== $this->trafficModel;
     }
 
     /**
@@ -363,6 +358,7 @@ class DirectionRequest implements DirectionRequestInterface
 
     /**
      * @param string|null $trafficModel
+     * @return void
      */
     public function setTrafficModel($trafficModel)
     {
@@ -387,6 +383,7 @@ class DirectionRequest implements DirectionRequestInterface
 
     /**
      * @param string[] $transitModes
+     * @return void
      */
     public function setTransitModes(array $transitModes)
     {
@@ -396,6 +393,7 @@ class DirectionRequest implements DirectionRequestInterface
 
     /**
      * @param string[] $transitModes
+     * @return void
      */
     public function addTransitModes(array $transitModes)
     {
@@ -416,6 +414,7 @@ class DirectionRequest implements DirectionRequestInterface
 
     /**
      * @param string $transitMode
+     * @return void
      */
     public function addTransitMode($transitMode)
     {
@@ -426,6 +425,7 @@ class DirectionRequest implements DirectionRequestInterface
 
     /**
      * @param string $transitMode
+     * @return void
      */
     public function removeTransitMode($transitMode)
     {
@@ -438,7 +438,7 @@ class DirectionRequest implements DirectionRequestInterface
      */
     public function hasTransitRoutingPreference()
     {
-        return $this->transitRoutingPreference !== null;
+        return null !== $this->transitRoutingPreference;
     }
 
     /**
@@ -451,6 +451,7 @@ class DirectionRequest implements DirectionRequestInterface
 
     /**
      * @param string|null $transitRoutingPreference
+     * @return void
      */
     public function setTransitRoutingPreference($transitRoutingPreference)
     {
@@ -462,7 +463,7 @@ class DirectionRequest implements DirectionRequestInterface
      */
     public function hasRegion()
     {
-        return $this->region !== null;
+        return null !== $this->region;
     }
 
     /**
@@ -475,6 +476,7 @@ class DirectionRequest implements DirectionRequestInterface
 
     /**
      * @param string|null $region
+     * @return void
      */
     public function setRegion($region = null)
     {
@@ -486,7 +488,7 @@ class DirectionRequest implements DirectionRequestInterface
      */
     public function hasUnitSystem()
     {
-        return $this->unitSystem !== null;
+        return null !== $this->unitSystem;
     }
 
     /**
@@ -499,6 +501,7 @@ class DirectionRequest implements DirectionRequestInterface
 
     /**
      * @param string|null $unitSystem
+     * @return void
      */
     public function setUnitSystem($unitSystem = null)
     {
@@ -510,7 +513,7 @@ class DirectionRequest implements DirectionRequestInterface
      */
     public function hasLanguage()
     {
-        return $this->language !== null;
+        return null !== $this->language;
     }
 
     /**
@@ -523,6 +526,7 @@ class DirectionRequest implements DirectionRequestInterface
 
     /**
      * @param string|null $language
+     * @return void
      */
     public function setLanguage($language = null)
     {

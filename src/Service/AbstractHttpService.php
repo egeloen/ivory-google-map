@@ -20,22 +20,10 @@ use Psr\Http\Message\RequestInterface as PsrRequestInterface;
  */
 abstract class AbstractHttpService extends AbstractService
 {
-    /**
-     * @var HttpClient
-     */
-    private $client;
+    private HttpClient $client;
+    private MessageFactory $messageFactory;
 
-    /**
-     * @var MessageFactory
-     */
-    private $messageFactory;
-
-    /**
-     * @param string         $url
-     * @param HttpClient     $client
-     * @param MessageFactory $messageFactory
-     */
-    public function __construct($url, HttpClient $client, MessageFactory $messageFactory)
+    public function __construct(string $url, HttpClient $client, MessageFactory $messageFactory)
     {
         parent::__construct($url);
 
@@ -50,9 +38,8 @@ abstract class AbstractHttpService extends AbstractService
     {
         return $this->client;
     }
-
     /**
-     * @param HttpClient $client
+     * @return void
      */
     public function setClient(HttpClient $client)
     {
@@ -66,9 +53,8 @@ abstract class AbstractHttpService extends AbstractService
     {
         return $this->messageFactory;
     }
-
     /**
-     * @param MessageFactory $messageFactory
+     * @return void
      */
     public function setMessageFactory(MessageFactory $messageFactory)
     {
@@ -76,8 +62,6 @@ abstract class AbstractHttpService extends AbstractService
     }
 
     /**
-     * @param RequestInterface $request
-     *
      * @return PsrRequestInterface
      */
     protected function createRequest(RequestInterface $request)

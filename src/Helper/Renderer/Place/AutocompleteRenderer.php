@@ -15,7 +15,7 @@ use Ivory\GoogleMap\Helper\Formatter\Formatter;
 use Ivory\GoogleMap\Helper\Renderer\AbstractJsonRenderer;
 use Ivory\GoogleMap\Helper\Renderer\Utility\RequirementRenderer;
 use Ivory\GoogleMap\Place\Autocomplete;
-use Ivory\JsonBuilder\JsonBuilder;
+use Ivory\GoogleMap\Helper\Builder\JsonBuilder;
 
 /**
  * @author GeLo <geloen.eric@gmail.com>
@@ -27,11 +27,6 @@ class AutocompleteRenderer extends AbstractJsonRenderer
      */
     private $requirementRenderer;
 
-    /**
-     * @param Formatter           $formatter
-     * @param JsonBuilder         $jsonBuilder
-     * @param RequirementRenderer $requirementRenderer
-     */
     public function __construct(
         Formatter $formatter,
         JsonBuilder $jsonBuilder,
@@ -49,9 +44,8 @@ class AutocompleteRenderer extends AbstractJsonRenderer
     {
         return $this->requirementRenderer;
     }
-
     /**
-     * @param RequirementRenderer $requirementRenderer
+     * @return void
      */
     public function setRequirementRenderer(RequirementRenderer $requirementRenderer)
     {
@@ -59,8 +53,6 @@ class AutocompleteRenderer extends AbstractJsonRenderer
     }
 
     /**
-     * @param Autocomplete $autocomplete
-     *
      * @return string
      */
     public function render(Autocomplete $autocomplete)

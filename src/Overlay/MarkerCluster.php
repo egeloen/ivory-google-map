@@ -44,7 +44,7 @@ class MarkerCluster implements OptionsAwareInterface, VariableAwareInterface
      */
     public function hasOverlayManager()
     {
-        return $this->overlayManager !== null;
+        return null !== $this->overlayManager;
     }
 
     /**
@@ -54,9 +54,8 @@ class MarkerCluster implements OptionsAwareInterface, VariableAwareInterface
     {
         return $this->overlayManager;
     }
-
     /**
-     * @param OverlayManager $overlayManager
+     * @return void
      */
     public function setOverlayManager(OverlayManager $overlayManager)
     {
@@ -77,6 +76,7 @@ class MarkerCluster implements OptionsAwareInterface, VariableAwareInterface
 
     /**
      * @param string $type
+     * @return void
      */
     public function setType($type)
     {
@@ -101,6 +101,7 @@ class MarkerCluster implements OptionsAwareInterface, VariableAwareInterface
 
     /**
      * @param Marker[] $markers
+     * @return void
      */
     public function setMarkers(array $markers)
     {
@@ -113,6 +114,7 @@ class MarkerCluster implements OptionsAwareInterface, VariableAwareInterface
 
     /**
      * @param Marker[] $markers
+     * @return void
      */
     public function addMarkers(array $markers)
     {
@@ -122,17 +124,14 @@ class MarkerCluster implements OptionsAwareInterface, VariableAwareInterface
     }
 
     /**
-     * @param Marker $marker
-     *
      * @return bool
      */
     public function hasMarker(Marker $marker)
     {
         return in_array($marker, $this->markers, true);
     }
-
     /**
-     * @param Marker $marker
+     * @return void
      */
     public function addMarker(Marker $marker)
     {
@@ -142,9 +141,8 @@ class MarkerCluster implements OptionsAwareInterface, VariableAwareInterface
 
         $this->addExtendable($marker);
     }
-
     /**
-     * @param Marker $marker
+     * @return void
      */
     public function removeMarker(Marker $marker)
     {
@@ -152,9 +150,8 @@ class MarkerCluster implements OptionsAwareInterface, VariableAwareInterface
         $this->markers = empty($this->markers) ? [] : array_values($this->markers);
         $this->removeExtendable($marker);
     }
-
     /**
-     * @param ExtendableInterface $extendable
+     * @return void
      */
     private function addExtendable(ExtendableInterface $extendable)
     {
@@ -162,9 +159,8 @@ class MarkerCluster implements OptionsAwareInterface, VariableAwareInterface
             $this->getOverlayManager()->getMap()->getBound()->addExtendable($extendable);
         }
     }
-
     /**
-     * @param ExtendableInterface $extendable
+     * @return void
      */
     private function removeExtendable(ExtendableInterface $extendable)
     {

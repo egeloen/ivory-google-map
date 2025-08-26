@@ -14,7 +14,7 @@ namespace Ivory\GoogleMap\Service\Place;
 use Http\Client\HttpClient;
 use Http\Message\MessageFactory;
 use Ivory\GoogleMap\Service\AbstractSerializableService;
-use Ivory\Serializer\SerializerInterface;
+use Symfony\Component\Serializer\SerializerInterface;
 
 /**
  * @author GeLo <geloen.eric@gmail.com>
@@ -22,18 +22,15 @@ use Ivory\Serializer\SerializerInterface;
 abstract class AbstractPlaceSerializableService extends AbstractSerializableService
 {
     /**
-     * @param HttpClient               $client
-     * @param MessageFactory           $messageFactory
-     * @param SerializerInterface|null $serializer
-     * @param string|null              $context
+     * @param string|null $context
      */
     public function __construct(
         HttpClient $client,
         MessageFactory $messageFactory,
-        SerializerInterface $serializer = null,
+        ?SerializerInterface $serializer = null,
         $context = null
     ) {
-        if ($context !== null) {
+        if (null !== $context) {
             $context = '/'.$context;
         }
 

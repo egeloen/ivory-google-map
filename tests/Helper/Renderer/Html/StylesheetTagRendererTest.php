@@ -16,11 +16,13 @@ use Ivory\GoogleMap\Helper\Renderer\Html\AbstractTagRenderer;
 use Ivory\GoogleMap\Helper\Renderer\Html\StylesheetRenderer;
 use Ivory\GoogleMap\Helper\Renderer\Html\StylesheetTagRenderer;
 use Ivory\GoogleMap\Helper\Renderer\Html\TagRenderer;
+use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\TestCase;
 
 /**
  * @author GeLo <geloen.eric@gmail.com>
  */
-class StylesheetTagRendererTest extends \PHPUnit_Framework_TestCase
+class StylesheetTagRendererTest extends TestCase
 {
     /**
      * @var StylesheetTagRenderer
@@ -30,7 +32,7 @@ class StylesheetTagRendererTest extends \PHPUnit_Framework_TestCase
     /**
      * {@inheritdoc}
      */
-    protected function setUp()
+    protected function setUp(): void
     {
         $this->stylesheetTagRenderer = new StylesheetTagRenderer(
             $formatter = new Formatter(),
@@ -82,23 +84,23 @@ class StylesheetTagRendererTest extends \PHPUnit_Framework_TestCase
     {
         return [
             // Debug disabled
-            ['<style type="test/css">name{}</style>', 'name'],
-            ['<style type="test/css">name{foo:bar;}</style>', 'name', ['foo' => 'bar']],
-            ['<style type="test/css" foo="bar">name{}</style>', 'name', [], ['foo' => 'bar']],
-            ['<style type="test/css">name{}</style>', 'name', [], [], false],
-            ['<style type="test/css" baz="bat">name{foo:bar;}</style>', 'name', ['foo' => 'bar'], ['baz' => 'bat'], false],
+            ['<style type="text/css">name{}</style>', 'name'],
+            ['<style type="text/css">name{foo:bar;}</style>', 'name', ['foo' => 'bar']],
+            ['<style type="text/css" foo="bar">name{}</style>', 'name', [], ['foo' => 'bar']],
+            ['<style type="text/css">name{}</style>', 'name', [], [], false],
+            ['<style type="text/css" baz="bat">name{foo:bar;}</style>', 'name', ['foo' => 'bar'], ['baz' => 'bat'], false],
 
             // Debug enabled
-            ['<style type="test/css">'."\n".'    name {}'."\n".'</style>'."\n", 'name', [], [], true, true],
-            ['<style type="test/css">'."\n".'    name {'."\n".'        foo: bar;'."\n".'    }'."\n".'</style>'."\n", 'name', ['foo' => 'bar'], [], true, true],
-            ['<style type="test/css" foo="bar">'."\n".'    name {}'."\n".'</style>'."\n", 'name', [], ['foo' => 'bar'], true, true],
-            ['<style type="test/css">'."\n".'    name {}'."\n".'</style>', 'name', [], [], false, true],
-            ['<style type="test/css" baz="bat">'."\n".'    name {'."\n".'        foo: bar;'."\n".'    }'."\n".'</style>', 'name', ['foo' => 'bar'], ['baz' => 'bat'], false, true],
+            ['<style type="text/css">'."\n".'    name {}'."\n".'</style>'."\n", 'name', [], [], true, true],
+            ['<style type="text/css">'."\n".'    name {'."\n".'        foo: bar;'."\n".'    }'."\n".'</style>'."\n", 'name', ['foo' => 'bar'], [], true, true],
+            ['<style type="text/css" foo="bar">'."\n".'    name {}'."\n".'</style>'."\n", 'name', [], ['foo' => 'bar'], true, true],
+            ['<style type="text/css">'."\n".'    name {}'."\n".'</style>', 'name', [], [], false, true],
+            ['<style type="text/css" baz="bat">'."\n".'    name {'."\n".'        foo: bar;'."\n".'    }'."\n".'</style>', 'name', ['foo' => 'bar'], ['baz' => 'bat'], false, true],
         ];
     }
 
     /**
-     * @return \PHPUnit_Framework_MockObject_MockObject|StylesheetRenderer
+     * @return MockObject|StylesheetRenderer
      */
     private function createStylesheetRendererMock()
     {

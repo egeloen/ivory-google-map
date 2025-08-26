@@ -69,6 +69,7 @@ class Polyline implements ExtendableInterface, OptionsAwareInterface, StaticOpti
 
     /**
      * @param Coordinate[] $coordinates
+     * @return void
      */
     public function setCoordinates($coordinates)
     {
@@ -78,6 +79,7 @@ class Polyline implements ExtendableInterface, OptionsAwareInterface, StaticOpti
 
     /**
      * @param Coordinate[] $coordinates
+     * @return void
      */
     public function addCoordinates($coordinates)
     {
@@ -87,25 +89,21 @@ class Polyline implements ExtendableInterface, OptionsAwareInterface, StaticOpti
     }
 
     /**
-     * @param Coordinate $coordinate
-     *
      * @return bool
      */
     public function hasCoordinate(Coordinate $coordinate)
     {
         return in_array($coordinate, $this->coordinates, true);
     }
-
     /**
-     * @param Coordinate $coordinate
+     * @return void
      */
     public function addCoordinate(Coordinate $coordinate)
     {
         $this->coordinates[] = $coordinate;
     }
-
     /**
-     * @param Coordinate $coordinate
+     * @return void
      */
     public function removeCoordinate(Coordinate $coordinate)
     {
@@ -131,6 +129,7 @@ class Polyline implements ExtendableInterface, OptionsAwareInterface, StaticOpti
 
     /**
      * @param IconSequence[] $iconSequences
+     * @return void
      */
     public function setIconSequences($iconSequences)
     {
@@ -140,6 +139,7 @@ class Polyline implements ExtendableInterface, OptionsAwareInterface, StaticOpti
 
     /**
      * @param IconSequence[] $iconSequences
+     * @return void
      */
     public function addIconSequences($iconSequences)
     {
@@ -149,25 +149,21 @@ class Polyline implements ExtendableInterface, OptionsAwareInterface, StaticOpti
     }
 
     /**
-     * @param IconSequence $iconSequence
-     *
      * @return bool
      */
     public function hasIconSequence(IconSequence $iconSequence)
     {
         return in_array($iconSequence, $this->iconSequences, true);
     }
-
     /**
-     * @param IconSequence $iconSequence
+     * @return void
      */
     public function addIconSequence(IconSequence $iconSequence)
     {
         $this->iconSequences[] = $iconSequence;
     }
-
     /**
-     * @param IconSequence $iconSequence
+     * @return void
      */
     public function removeIconSequence(IconSequence $iconSequence)
     {

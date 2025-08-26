@@ -19,4 +19,6 @@ if (isset($_SERVER['CACHE_PATH'])) {
 
 require_once __DIR__.'/../vendor/autoload.php';
 
-\PHPUnit_Extensions_Selenium2TestCase::shareSession(true);
+use PHPUnit\Extensions\Selenium2TestCase;
+
+Selenium2TestCase::shareSession(true);

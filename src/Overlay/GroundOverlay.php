@@ -38,7 +38,6 @@ class GroundOverlay implements ExtendableInterface, OptionsAwareInterface
 
     /**
      * @param string  $url
-     * @param Bound   $bound
      * @param mixed[] $options
      */
     public function __construct($url, Bound $bound, array $options = [])
@@ -58,6 +57,7 @@ class GroundOverlay implements ExtendableInterface, OptionsAwareInterface
 
     /**
      * @param string $url
+     * @return void
      */
     public function setUrl($url)
     {
@@ -71,9 +71,8 @@ class GroundOverlay implements ExtendableInterface, OptionsAwareInterface
     {
         return $this->bound;
     }
-
     /**
-     * @param Bound $bound
+     * @return void
      */
     public function setBound(Bound $bound)
     {

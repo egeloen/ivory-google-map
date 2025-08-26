@@ -32,7 +32,6 @@ class IconSequence implements OptionsAwareInterface, VariableAwareInterface
     private $symbol;
 
     /**
-     * @param Symbol  $symbol
      * @param mixed[] $options
      */
     public function __construct(Symbol $symbol, array $options = [])
@@ -48,9 +47,8 @@ class IconSequence implements OptionsAwareInterface, VariableAwareInterface
     {
         return $this->symbol;
     }
-
     /**
-     * @param Symbol $symbol
+     * @return void
      */
     public function setSymbol(Symbol $symbol)
     {

@@ -12,7 +12,7 @@
 namespace Ivory\GoogleMap\Helper\Renderer;
 
 use Ivory\GoogleMap\Helper\Formatter\Formatter;
-use Ivory\JsonBuilder\JsonBuilder;
+use Ivory\GoogleMap\Helper\Builder\JsonBuilder;
 
 /**
  * @author GeLo <geloen.eric@gmail.com>
@@ -24,10 +24,6 @@ abstract class AbstractJsonRenderer extends AbstractRenderer
      */
     private $jsonBuilder;
 
-    /**
-     * @param Formatter   $formatter
-     * @param JsonBuilder $jsonBuilder
-     */
     public function __construct(Formatter $formatter, JsonBuilder $jsonBuilder)
     {
         parent::__construct($formatter);
@@ -52,9 +48,8 @@ abstract class AbstractJsonRenderer extends AbstractRenderer
             ->reset()
             ->setJsonEncodeOptions($jsonEncodeOptions);
     }
-
     /**
-     * @param JsonBuilder $jsonBuilder
+     * @return void
      */
     public function setJsonBuilder(JsonBuilder $jsonBuilder)
     {

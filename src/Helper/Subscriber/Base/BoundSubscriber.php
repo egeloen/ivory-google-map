@@ -33,11 +33,6 @@ class BoundSubscriber extends AbstractSubscriber
      */
     private $boundRenderer;
 
-    /**
-     * @param Formatter      $formatter
-     * @param BoundCollector $boundCollector
-     * @param BoundRenderer  $boundRenderer
-     */
     public function __construct(
         Formatter $formatter,
         BoundCollector $boundCollector,
@@ -56,9 +51,8 @@ class BoundSubscriber extends AbstractSubscriber
     {
         return $this->boundCollector;
     }
-
     /**
-     * @param BoundCollector $boundCollector
+     * @return void
      */
     public function setBoundCollector(BoundCollector $boundCollector)
     {
@@ -72,17 +66,15 @@ class BoundSubscriber extends AbstractSubscriber
     {
         return $this->boundRenderer;
     }
-
     /**
-     * @param BoundRenderer $boundRenderer
+     * @return void
      */
     public function setBoundRenderer(BoundRenderer $boundRenderer)
     {
         $this->boundRenderer = $boundRenderer;
     }
-
     /**
-     * @param MapEvent $event
+     * @return void
      */
     public function handleMap(MapEvent $event)
     {
@@ -101,6 +93,7 @@ class BoundSubscriber extends AbstractSubscriber
 
     /**
      * {@inheritdoc}
+     * @return array<string,string>
      */
     public static function getSubscribedEvents()
     {

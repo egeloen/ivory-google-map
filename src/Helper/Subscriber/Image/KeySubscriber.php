@@ -32,19 +32,19 @@ class KeySubscriber implements EventSubscriberInterface
     {
         $this->key = $key;
     }
-
     /**
-     * @param StaticMapEvent $event
+     * @return void
      */
     public function handleMap(StaticMapEvent $event)
     {
-        if ($this->key !== null) {
+        if (null !== $this->key) {
             $event->setParameter('key', $this->key);
         }
     }
 
     /**
      * {@inheritdoc}
+     * @return array<string,string>
      */
     public static function getSubscribedEvents()
     {

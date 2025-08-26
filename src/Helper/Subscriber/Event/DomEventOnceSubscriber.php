@@ -33,11 +33,6 @@ class DomEventOnceSubscriber extends AbstractSubscriber
      */
     private $domEventOnceRenderer;
 
-    /**
-     * @param Formatter             $formatter
-     * @param DomEventOnceCollector $domEventOnceCollector
-     * @param DomEventOnceRenderer  $domEventOnceRenderer
-     */
     public function __construct(
         Formatter $formatter,
         DomEventOnceCollector $domEventOnceCollector,
@@ -56,9 +51,8 @@ class DomEventOnceSubscriber extends AbstractSubscriber
     {
         return $this->domEventOnceCollector;
     }
-
     /**
-     * @param DomEventOnceCollector $domEventOnceCollector
+     * @return void
      */
     public function setDomEventOnceCollector(DomEventOnceCollector $domEventOnceCollector)
     {
@@ -72,17 +66,15 @@ class DomEventOnceSubscriber extends AbstractSubscriber
     {
         return $this->domEventOnceRenderer;
     }
-
     /**
-     * @param DomEventOnceRenderer $domEventOnceRenderer
+     * @return void
      */
     public function setDomEventOnceRenderer(DomEventOnceRenderer $domEventOnceRenderer)
     {
         $this->domEventOnceRenderer = $domEventOnceRenderer;
     }
-
     /**
-     * @param MapEvent $event
+     * @return void
      */
     public function handleMap(MapEvent $event)
     {
@@ -101,6 +93,7 @@ class DomEventOnceSubscriber extends AbstractSubscriber
 
     /**
      * {@inheritdoc}
+     * @return array<string,string>
      */
     public static function getSubscribedEvents()
     {

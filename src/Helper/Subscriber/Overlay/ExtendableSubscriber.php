@@ -33,11 +33,6 @@ class ExtendableSubscriber extends AbstractSubscriber
      */
     private $extendableRenderer;
 
-    /**
-     * @param Formatter           $formatter
-     * @param ExtendableCollector $extendableCollector
-     * @param ExtendableRenderer  $extendableRenderer
-     */
     public function __construct(
         Formatter $formatter,
         ExtendableCollector $extendableCollector,
@@ -56,9 +51,8 @@ class ExtendableSubscriber extends AbstractSubscriber
     {
         return $this->extendableCollector;
     }
-
     /**
-     * @param ExtendableCollector $extendableCollector
+     * @return void
      */
     public function setExtendableCollector(ExtendableCollector $extendableCollector)
     {
@@ -72,17 +66,15 @@ class ExtendableSubscriber extends AbstractSubscriber
     {
         return $this->extendableRenderer;
     }
-
     /**
-     * @param ExtendableRenderer $extendableRenderer
+     * @return void
      */
     public function setExtendableRenderer(ExtendableRenderer $extendableRenderer)
     {
         $this->extendableRenderer = $extendableRenderer;
     }
-
     /**
-     * @param MapEvent $event
+     * @return void
      */
     public function handleMap(MapEvent $event)
     {
@@ -96,6 +88,7 @@ class ExtendableSubscriber extends AbstractSubscriber
 
     /**
      * {@inheritdoc}
+     * @return array<string,string>
      */
     public static function getSubscribedEvents()
     {

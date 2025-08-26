@@ -33,11 +33,6 @@ class AutocompleteBoundSubscriber extends AbstractSubscriber
      */
     private $boundRenderer;
 
-    /**
-     * @param Formatter                  $formatter
-     * @param AutocompleteBoundCollector $boundCollector
-     * @param BoundRenderer              $boundRenderer
-     */
     public function __construct(
         Formatter $formatter,
         AutocompleteBoundCollector $boundCollector,
@@ -56,9 +51,8 @@ class AutocompleteBoundSubscriber extends AbstractSubscriber
     {
         return $this->boundCollector;
     }
-
     /**
-     * @param AutocompleteBoundCollector $boundCollector
+     * @return void
      */
     public function setBoundCollector(AutocompleteBoundCollector $boundCollector)
     {
@@ -72,17 +66,15 @@ class AutocompleteBoundSubscriber extends AbstractSubscriber
     {
         return $this->boundRenderer;
     }
-
     /**
-     * @param BoundRenderer $boundRenderer
+     * @return void
      */
     public function setBoundRenderer(BoundRenderer $boundRenderer)
     {
         $this->boundRenderer = $boundRenderer;
     }
-
     /**
-     * @param PlaceAutocompleteEvent $event
+     * @return void
      */
     public function handleAutocomplete(PlaceAutocompleteEvent $event)
     {
@@ -101,6 +93,7 @@ class AutocompleteBoundSubscriber extends AbstractSubscriber
 
     /**
      * {@inheritdoc}
+     * @return array<string,string>
      */
     public static function getSubscribedEvents()
     {

@@ -26,7 +26,7 @@ abstract class AbstractTextualPlaceSearchRequest extends AbstractPlaceSearchRequ
      */
     public function hasKeyword()
     {
-        return $this->keyword !== null;
+        return null !== $this->keyword;
     }
 
     /**
@@ -39,6 +39,7 @@ abstract class AbstractTextualPlaceSearchRequest extends AbstractPlaceSearchRequ
 
     /**
      * @param string|null $keyword
+     * @return void
      */
     public function setKeyword($keyword)
     {

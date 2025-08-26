@@ -27,10 +27,6 @@ class ObjectToArraySubscriber extends AbstractSubscriber
      */
     private $objectToArrayRenderer;
 
-    /**
-     * @param Formatter             $formatter
-     * @param ObjectToArrayRenderer $objectToArrayRenderer
-     */
     public function __construct(Formatter $formatter, ObjectToArrayRenderer $objectToArrayRenderer)
     {
         parent::__construct($formatter);
@@ -45,17 +41,15 @@ class ObjectToArraySubscriber extends AbstractSubscriber
     {
         return $this->objectToArrayRenderer;
     }
-
     /**
-     * @param ObjectToArrayRenderer $objectToArrayRenderer
+     * @return void
      */
     public function setObjectToArrayRenderer(ObjectToArrayRenderer $objectToArrayRenderer)
     {
         $this->objectToArrayRenderer = $objectToArrayRenderer;
     }
-
     /**
-     * @param MapEvent $event
+     * @return void
      */
     public function handleMap(MapEvent $event)
     {
@@ -68,6 +62,7 @@ class ObjectToArraySubscriber extends AbstractSubscriber
 
     /**
      * {@inheritdoc}
+     * @return array<string,string>
      */
     public static function getSubscribedEvents()
     {

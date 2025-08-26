@@ -25,9 +25,6 @@ class IconSequenceCollector extends AbstractCollector
      */
     private $polylineCollector;
 
-    /**
-     * @param PolylineCollector $polylineCollector
-     */
     public function __construct(PolylineCollector $polylineCollector)
     {
         $this->setPolylineCollector($polylineCollector);
@@ -40,9 +37,8 @@ class IconSequenceCollector extends AbstractCollector
     {
         return $this->polylineCollector;
     }
-
     /**
-     * @param PolylineCollector $polylineCollector
+     * @return void
      */
     public function setPolylineCollector(PolylineCollector $polylineCollector)
     {
@@ -50,7 +46,6 @@ class IconSequenceCollector extends AbstractCollector
     }
 
     /**
-     * @param Map            $map
      * @param IconSequence[] $icons
      *
      * @return IconSequence[]

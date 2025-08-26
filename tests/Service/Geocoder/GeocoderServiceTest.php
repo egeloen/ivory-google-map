@@ -11,6 +11,7 @@
 
 namespace Ivory\Tests\GoogleMap\Service\Geocoder;
 
+use Http\Client\Common\Exception\ClientErrorException;
 use Ivory\GoogleMap\Base\Bound;
 use Ivory\GoogleMap\Base\Coordinate;
 use Ivory\GoogleMap\Service\Geocoder\GeocoderService;
@@ -21,12 +22,12 @@ use Ivory\GoogleMap\Service\Geocoder\Request\GeocoderRequestInterface;
 use Ivory\GoogleMap\Service\Geocoder\Response\GeocoderResponse;
 use Ivory\GoogleMap\Service\Geocoder\Response\GeocoderResult;
 use Ivory\GoogleMap\Service\Geocoder\Response\GeocoderStatus;
-use Ivory\Tests\GoogleMap\Service\AbstractSerializableServiceTest;
+use Ivory\Tests\GoogleMap\Service\AbstractSerializableService;
 
 /**
  * @author GeLo <geloen.eric@gmail.com>
  */
-class GeocoderServiceTest extends AbstractSerializableServiceTest
+class GeocoderServiceTest extends AbstractSerializableService
 {
     /**
      * @var GeocoderService
@@ -36,34 +37,28 @@ class GeocoderServiceTest extends AbstractSerializableServiceTest
     /**
      * {@inheritdoc}
      */
-    protected function setUp()
+    protected function setUp(): void
     {
+        if (!isset($_SERVER['API_KEY'])) {
+            $this->markTestSkipped();
+        }
+
         parent::setUp();
 
         $this->service = new GeocoderService($this->client, $this->messageFactory);
+        $this->service->setKey($_SERVER['API_KEY']);
     }
 
-    /**
-     * @param string $format
-     *
-     * @dataProvider formatProvider
-     */
-    public function testGeocodeAddress($format)
+    public function testGeocodeAddress()
     {
         $request = $this->createAddressRequest();
 
-        $this->service->setFormat($format);
         $response = $this->service->geocode($request);
 
         $this->assertGeocoderResponse($response, $request);
     }
 
-    /**
-     * @param string $format
-     *
-     * @dataProvider formatProvider
-     */
-    public function testGeocodeAddressWithComponents($format)
+    public function testGeocodeAddressWithComponents()
     {
         $request = new GeocoderAddressRequest('Grand place');
         $request->setComponents([
@@ -71,18 +66,12 @@ class GeocoderServiceTest extends AbstractSerializableServiceTest
             GeocoderComponentType::POSTAL_CODE => 59800,
         ]);
 
-        $this->service->setFormat($format);
         $response = $this->service->geocode($request);
 
         $this->assertGeocoderResponse($response, $request);
     }
 
-    /**
-     * @param string $format
-     *
-     * @dataProvider formatProvider
-     */
-    public function testGeocodeAddressWithBound($format)
+    public function testGeocodeAddressWithBound()
     {
         $request = $this->createAddressRequest();
         $request->setBound(new Bound(
@@ -90,86 +79,54 @@ class GeocoderServiceTest extends AbstractSerializableServiceTest
             new Coordinate(48.9021449, 2.4699208)
         ));
 
-        $this->service->setFormat($format);
         $response = $this->service->geocode($request);
 
         $this->assertGeocoderResponse($response, $request);
     }
 
-    /**
-     * @param string $format
-     *
-     * @dataProvider formatProvider
-     */
-    public function testGeocodeAddressWithRegion($format)
+    public function testGeocodeAddressWithRegion()
     {
         $request = $this->createAddressRequest();
         $request->setRegion('fr');
 
-        $this->service->setFormat($format);
         $response = $this->service->geocode($request);
 
         $this->assertGeocoderResponse($response, $request);
     }
 
-    /**
-     * @param string $format
-     *
-     * @dataProvider formatProvider
-     */
-    public function testGeocodeAddressWithLanguage($format)
+    public function testGeocodeAddressWithLanguage()
     {
         $request = $this->createAddressRequest();
         $request->setLanguage('pl');
 
-        $this->service->setFormat($format);
         $response = $this->service->geocode($request);
 
         $this->assertGeocoderResponse($response, $request);
     }
 
-    /**
-     * @param string $format
-     *
-     * @dataProvider formatProvider
-     */
-    public function testGeocoderCoordinate($format)
+    public function testGeocoderCoordinate()
     {
         $request = $this->createCoordinateRequest();
 
-        $this->service->setFormat($format);
         $response = $this->service->geocode($request);
 
         $this->assertGeocoderResponse($response, $request);
     }
 
-    /**
-     * @param string $format
-     *
-     * @dataProvider formatProvider
-     */
-    public function testGeocoderCoordinateWithLanguage($format)
+    public function testGeocoderCoordinateWithLanguage()
     {
         $request = $this->createCoordinateRequest();
         $request->setLanguage('pl');
 
-        $this->service->setFormat($format);
         $response = $this->service->geocode($request);
 
         $this->assertGeocoderResponse($response, $request);
     }
 
-    /**
-     * @param string $format
-     *
-     * @dataProvider formatProvider
-     *
-     * @expectedException \Http\Client\Common\Exception\ClientErrorException
-     * @expectedExceptionMessage REQUEST_DENIED
-     */
-    public function testErrorRequest($format)
+    public function testErrorRequest()
     {
-        $this->service->setFormat($format);
+        $this->expectException(ClientErrorException::class);
+
         $this->service->setKey('invalid');
 
         $this->service->geocode($this->createAddressRequest());

@@ -56,6 +56,7 @@ class PathElevationRequest implements ElevationRequestInterface
 
     /**
      * @param LocationInterface[] $paths
+     * @return void
      */
     public function setPaths(array $paths)
     {
@@ -65,6 +66,7 @@ class PathElevationRequest implements ElevationRequestInterface
 
     /**
      * @param LocationInterface[] $paths
+     * @return void
      */
     public function addPaths(array $paths)
     {
@@ -74,17 +76,14 @@ class PathElevationRequest implements ElevationRequestInterface
     }
 
     /**
-     * @param LocationInterface $path
-     *
      * @return bool
      */
     public function hasPath(LocationInterface $path)
     {
         return in_array($path, $this->paths, true);
     }
-
     /**
-     * @param LocationInterface $path
+     * @return void
      */
     public function addPath(LocationInterface $path)
     {
@@ -92,9 +91,8 @@ class PathElevationRequest implements ElevationRequestInterface
             $this->paths[] = $path;
         }
     }
-
     /**
-     * @param LocationInterface $path
+     * @return void
      */
     public function removePath(LocationInterface $path)
     {
@@ -112,6 +110,7 @@ class PathElevationRequest implements ElevationRequestInterface
 
     /**
      * @param int $samples
+     * @return void
      */
     public function setSamples($samples)
     {

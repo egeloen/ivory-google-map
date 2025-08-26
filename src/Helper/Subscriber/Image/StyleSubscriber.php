@@ -26,16 +26,12 @@ class StyleSubscriber implements EventSubscriberInterface
      */
     private $styleRenderer;
 
-    /**
-     * @param StyleRenderer $styleRenderer
-     */
     public function __construct(StyleRenderer $styleRenderer)
     {
         $this->styleRenderer = $styleRenderer;
     }
-
     /**
-     * @param StaticMapEvent $event
+     * @return void
      */
     public function handleMap(StaticMapEvent $event)
     {
@@ -58,6 +54,7 @@ class StyleSubscriber implements EventSubscriberInterface
 
     /**
      * {@inheritdoc}
+     * @return array<string,string>
      */
     public static function getSubscribedEvents()
     {
